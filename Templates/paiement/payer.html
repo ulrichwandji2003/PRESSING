@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://demo.campay.net/sdk/js?app-id=B-ygVr1H-2YMcnzCzmoeYnfz4p8O6PI0lVC-3klc5x9RmReOZQMaHO4_V2lJAty55dp8Mb_F78hvZqrDv58nfA"></script>
+    <title>Document</title>
+    <style>
+        .success { color: green; }
+        .failure { color: red; }
+        .info { color: blue; }
+    </style>
+</head>
+
+<body>
+    <form method="POST" onsubmit="return false;">
+        {% csrf_token %}
+        <label>Nom:</label><br>
+        <input type="text" name="nom"><br>
+        <label>Prénom:</label><br>
+        <input type="text" name="prenom"><br>
+        <label>Montant (XOF):</label><br>
+        <input type="text" id="montant" name="montant"><br><br>
+        <button id="payButton">Payer</button>
+    </form>
+
+    <div id="payment-feedback"></div>
+
+    <script>
+        const paymentFeedback = document.getElementById('payment-feedback');
+
+        // Gestion du clic sur le bouton de paiement
+        document.getElementById('payButton').addEventListener('click', function (e) {
+            e.preventDefault(); // Empêche le formulaire de se soumettre
+
+            const montant = document.getElementById("montant").value;
+
+            if (!montant || isNaN(montant)) {
+                paymentFeedback.className = "failure";
+                paymentFeedback.textContent = "Veuillez entrer un montant valide.";
+                return;
+            }
+
+            paymentFeedback.className = "info";
+            paymentFeedback.textContent = "Traitement en cours...";
+
+            // Configuration dynamique de CamPay
+            campay.options({
+                payButtonId: "payButton",
+                description: "Paiement de votre commande",
+                amount: montant, // Montant dynamique
+                currency: "XAF",
+                externalReference: "REF-" + Date.now(),
+                redirectUrl: "",
+            });
+
+            campay.openPaymentModal();
+        });
+
+        // Gestion du succès du paiement
+        campay.onSuccess = function (data) {
+            console.log("Paiement réussi :", data);
+            paymentFeedback.className = "success";
+            paymentFeedback.textContent = `Paiement réussi ! Référence : ${data.reference}, Status: ${data.status}`;
+        };
+
+        // Gestion de l'échec du paiement
+        campay.onFail = function (data) {
+            console.error("Paiement échoué :", data);
+            paymentFeedback.className = "failure";
+            paymentFeedback.textContent = `Paiement échoué. Référence : ${data.reference}, Status: ${data.status}`;
+        };
+
+        // Gestion de la fermeture du modal
+        campay.onModalClose = function (data) {
+            console.log("Modal fermé :", data);
+            paymentFeedback.className = "info";
+            paymentFeedback.textContent = `Paiement annulé. Status: ${data.status}`;
+        };
+    </script>
+
+</body>
+
+</html>

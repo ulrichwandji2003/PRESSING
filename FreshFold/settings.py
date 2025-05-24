@@ -1,0 +1,148 @@
+from pathlib import Path
+import os
+
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+SECRET_KEY = 'django-insecure-kge!7m^hl54wi28%dd9hxqb2e5!_bp(*%%1-6$d)m$x)s*84_l'
+
+DEBUG = True
+
+ALLOWED_HOSTS = []
+
+
+CAMPAY_API_KEY = "n0HaXjWyGPueoSvEPuVcm6Z79PojGIfEDYLcr8t9p1WnxoGWCdbYYl4wfdNKVZE6CvQetJvY7X2xD63e2JDDGw"
+CAMPAY_SECRET_KEY = "rD4NHr1VJKP0qMP91lqNN_VCzKYHeEmUNY5YoPYX5GoeWFog2PPXCwHs5wS5ufgJDnbHAkKtmun6XAGBiTjgAg"
+CAMPAY_BASE_URL = "https://api.campay.net/api/token/" 
+
+# Application definition
+
+INSTALLED_APPS = [
+    'AUTH',
+    'PRESSING',
+    'allauth',
+    'allauth.account',
+    'allauth.socialaccount',
+    'allauth.socialaccount.providers.google',
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+]
+SITE_ID = 1
+
+MIDDLEWARE = [
+    'django.middleware.security.SecurityMiddleware',
+    'django.contrib.sessions.middleware.SessionMiddleware',
+    'django.middleware.common.CommonMiddleware',
+    'django.middleware.csrf.CsrfViewMiddleware',
+    'django.contrib.auth.middleware.AuthenticationMiddleware',
+    'django.contrib.messages.middleware.MessageMiddleware',
+    'django.middleware.clickjacking.XFrameOptionsMiddleware',
+
+    'allauth.account.middleware.AccountMiddleware',
+]
+
+ROOT_URLCONF = 'FreshFold.urls'
+
+TEMPLATES = [
+    {
+        'BACKEND': 'django.template.backends.django.DjangoTemplates',
+        'DIRS': [os.path.join(BASE_DIR, 'Templates')],
+        'APP_DIRS': True,
+        'OPTIONS': {
+            'context_processors': [
+                'django.template.context_processors.debug',
+                'django.template.context_processors.request',
+                'django.contrib.auth.context_processors.auth',
+                'django.contrib.messages.context_processors.messages',
+            ],
+        },
+    },
+]
+
+WSGI_APPLICATION = 'FreshFold.wsgi.application'
+
+ASGI_APPLICATION = 'FreshFold.asgi.application'
+
+CHANNEL_LAYERS = {
+    'default': {
+        'BACKEND': 'channels.layers.InMemoryChannelLayer'
+        # Pour la prod, utilise Redis :
+        # 'BACKEND': 'channels_redis.core.RedisChannelLayer',
+        # 'CONFIG': {"hosts": [('127.0.0.1', 6379)]},
+    },
+}
+
+
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
+    }
+}
+
+
+AUTH_PASSWORD_VALIDATORS = [
+    {
+        'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
+    },
+    {
+        'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',
+    },
+    {
+        'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator',
+    },
+    {
+        'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
+    },
+]
+
+
+
+
+
+AUTHENTICATION_BACKENDS = [
+    'django.contrib.auth.backends.ModelBackend',
+    # 'allauth.account.auth_backends.AuthenticationBackend',
+]
+
+LOGIN_REDIRECT_URL = '127.0.0.1:8000/dashboard'  # Redirection après connexion réussie
+ACCOUNT_LOGOUT_REDIRECT_URL = ''  # Redirection après déconnexion
+
+SOCIALACCOUNT_PROVIDERS = {
+    'google': {
+        'APP': {
+            'client_id': '24837645471-mkkvvvijg1im37evh4b609m0a6m8dhqf.apps.googleusercontent.com',
+            'secret': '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',
+            'key': ''
+        }
+    }
+}
+
+
+
+
+
+LANGUAGE_CODE = 'en-us'
+
+TIME_ZONE = 'UTC'
+
+USE_I18N = True
+
+USE_TZ = True
+
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+STATIC_URL = 'static/'
+STATICFILES_DIRS =[BASE_DIR,'static']
+MEDIA_URL ='media/'
+MEDIA_ROOT= os.path.join(BASE_DIR, 'media')
+
+
+
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+

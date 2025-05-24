@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+
+<style>
+    header {
+        background-color: #2c3e50;
+        color: white;
+        padding: 20px;
+        text-align: center;
+    }
+
+    h1 {
+        margin: 0;
+    }
+
+    main {
+        padding: 30px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    th,
+    td {
+        padding: 15px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+    }
+
+    th {
+        background-color: #34495e;
+        color: white;
+    }
+
+
+    .total {
+        text-align: right;
+        font-size: 1.2em;
+        margin-top: 20px;
+    }
+</style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Liste des vêtements à repasser - Pressing Royal Clean</h1>
+    </header>
+
+
+    <form action="" method="post">
+
+        <main>
+            <table>
+                <thead>
+                    <tr>
+                        <th>CLIENT</th>
+                        <th>TYPE</th>
+                        <th>QUANTITE</th>
+                        <th>PRIX</th>
+                        <th>SERVICE</th>
+                        <th>STATUT</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    {% for repasse in repasse %}
+                    <tr>
+                        <td>{{repasse.name}}</td>
+                        <td>{{repasse.type_Vetement}}</td>
+                        <td>{{repasse.quantity}}</td>
+                        <td>{{repasse.prix_total}}</td>
+                        <td>{{repasse.service}}</td>
+                        <td class="action-buttons">
+                            <select name="statut_{{ repasse.id }}">
+                                <option value="en attente" {% if repasse.statut == "en attente" %}selected{% endif %}>en
+                                    attente</option>
+                                <option value="traitement" {% if repasse.statut == "traitement" %}selected{% endif %}>
+                                    traitement</option>
+                                <option value="livreson" {% if repasse.statut == "livreson" %}selected{% endif %}>livreson
+                                </option>
+                            </select>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+
+            <button type="submit">sauvegarde</button>
+        </main>
+
+    </form>
+
+
+    <script>
+
+    </script>
+
+</body>
+
+
+{% endblock %}

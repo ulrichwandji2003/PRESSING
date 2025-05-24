@@ -1,0 +1,206 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="https://demo.campay.net/sdk/js?app-id=B-ygVr1H-2YMcnzCzmoeYnfz4p8O6PI0lVC-3klc5x9RmReOZQMaHO4_V2lJAty55dp8Mb_F78hvZqrDv58nfA"></script>
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/repassage.css' %}">
+    <title>Demande de Repassage</title>
+
+</head>
+
+<body>
+
+    <div class="form-container">
+        <h2>Demande de Blanchissage</h2>
+        <form id="repassageForm" method="POST">
+
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="nom">Nom complet</label>
+                <input type="text" id="nom" name="nom" required>
+            </div>
+            <div class="form-group">
+                <label for="telephone">Téléphone</label>
+                <input type="tel" id="telephone" name="telephone" required placeholder="0612345678">
+            </div>
+            <div class="form-group">
+                <label for="adresse">Adresse de collecte</label>
+                <textarea id="adresse" name="adresse" rows="3" required></textarea>
+            </div>
+            <div class="form-group">
+                <label for="typeVetement">Type de vêtement</label>
+                <select id="typeVetement" name="typeVetement" required>
+                    <option value="">-- Sélectionnez --</option>
+                    <option value="Chemises">Chemises</option>
+                    <option value="Pantalons">Pantalons</option>
+                    <option value="Robes">Robes</option>
+                    <option value="Costumes">Costumes</option>
+                    <option value="Mixte">Mixte</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="quantite">Quantité</label>
+                <input type="number" id="quantite" name="quantite" min="1" required>
+            </div>
+
+            <div class="form-group">
+                <label for="service">Choisissez le service :</label>
+                <select id="service" name="service" required>
+                    <option value="">-- Sélectionner --</option>
+                    <option value="normal">Normal</option>
+                    <option value="express">Express</option>
+                </select>
+            </div>
+
+
+            <div class="form-group">
+                <label for="collecte">Préférence de collecte <span class="required">*</span></label>
+                <select id="collecte" name="pickup" required>
+                    <option value="">Sélectionnez une option</option>
+                    <option value="dropoff">Je déposerai les articles</option>
+                    <option value="pickup">Je souhaite une collecte à domicile</option>
+                </select>
+                <div class="error-message" id="pickupError"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea id="description" name="description" rows="3"></textarea>
+            </div>
+
+            <input type="text" id="totalPrice" name="prix_total" value="Prix Total : 0 XAF" readonly>
+
+
+            <button id="payButton">Envoyer la demande</button>
+            <div class="success-message" id="successMessage">Votre demande a été envoyée avec succès !</div>
+        </form>
+    </div>
+
+    <script>
+        // Définir les prix de base par type de vêtement
+        const basePrices = {
+            "Chemises": 250,
+            "Pantalons": 500,
+            "Robes": 350,
+            "Costumes": 750,
+            "Mixte": 500
+        };
+
+        // Ecouter les changements sur les champs pour recalculer
+        document.querySelectorAll('#typeVetement, #quantite, #service, #collecte').forEach(element => {
+            element.addEventListener('change', calculateTotal);
+        });
+
+        function calculateTotal() {
+            const typeVetement = document.getElementById('typeVetement').value;
+            const quantite = parseInt(document.getElementById('quantite').value) || 1;
+            const service = document.getElementById('service').value;
+            const collecte = document.getElementById('collecte').value;
+
+            if (!typeVetement || !service || !collecte) {
+                document.getElementById('totalPrice').textContent = "Prix Total : 0 XAF";
+                return;
+            }
+
+            let prixUnitaire = basePrices[typeVetement] || 0;
+
+            // Modifier le prix selon le service choisi
+            if (service === "express") {
+                prixUnitaire *= 1.5; // 50% plus cher pour express
+                prixUnitaire *= quantite
+            }
+
+            if (service === "normal") {
+                prixUnitaire *= 1; // 50% plus cher pour express
+                prixUnitaire *= quantite
+            }
+
+            // Modifier selon la préférence de collecte
+            if (collecte === "pickup") {
+                prixUnitaire += 1000; // 2€ supplémentaire pour domicile
+            }
+
+            const total = prixUnitaire += 350;
+
+            document.getElementById('totalPrice').value = `Prix Total : ${total.toFixed(2)} XAF`;
+        }
+
+        // Empêcher l'envoi réel du formulaire pour tester
+        document.getElementById('repassageForm').addEventListener('submit', function (event) {
+            // event.preventDefault();
+            document.getElementById('successMessage').style.display = 'block';
+        });
+
+
+
+
+
+
+
+        const totalPriceElement = document.getElementById('totalPrice');
+        const prixTotalInput = document.getElementById('prix_total_input');
+
+        function getPrixTotal() {
+            const text = totalPriceElement.textContent;
+            const parts = text.split(':');
+            if (parts.length > 1) {
+                return parts[1].trim().split(' ')[0]; // Récupère la valeur numérique
+            }
+            return '0';
+        }
+        document.querySelector('form').addEventListener('submit', function () {
+            prixTotalInput.value = getPrixTotal();
+        });
+
+
+
+        const paymentFeedback = document.getElementById('payment-feedback');
+
+        // Configuration de CamPay
+        campay.options({
+            payButtonId: "payButton", // Required - ID du bouton de paiement
+            description: "Paiement de votre commande", // Required - Description de la transaction
+            amount: "50", // Optional - Montant du paiement (modifiable)
+            currency: "XAF", // Required - Devise
+            externalReference: "REF-" + Date.now(), // Optional - Votre référence unique
+            redirectUrl: "", // Optional - URL de redirection après paiement
+        });
+
+        // Gestion du succès du paiement
+        campay.onSuccess = function (data) {
+            console.log("Paiement réussi :", data);
+            paymentFeedback.className = "success";
+            paymentFeedback.textContent = `Paiement réussi ! Référence : ${data.reference}, Status: ${data.status}`;
+        };
+
+        // Gestion de l'échec du paiement
+        campay.onFail = function (data) {
+            console.error("Paiement échoué :", data);
+            paymentFeedback.className = "failure";
+            paymentFeedback.textContent = `Paiement échoué. Référence : ${data.reference}, Status: ${data.status}`;
+        };
+
+        // Gestion de la fermeture du modal
+        campay.onModalClose = function (data) {
+            console.log("Modal fermé :", data);
+            paymentFeedback.className = "info";
+            paymentFeedback.textContent = `Paiement annulé. Status: ${data.status}`;
+        };
+
+        // Vous pouvez aussi déclencher le paiement en cliquant sur le bouton
+        document.getElementById('payButton').addEventListener('click', function () {
+            paymentFeedback.className = "info";
+            paymentFeedback.textContent = "Traitement en cours...";
+            campay.openPaymentModal(); // Déclenche l'ouverture du modal de paiement
+        });
+    </script>
+
+</body>
+
+</html>

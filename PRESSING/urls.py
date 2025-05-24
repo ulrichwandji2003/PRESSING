@@ -1,0 +1,20 @@
+from django.contrib import admin
+from django.urls import path
+from .views import *
+
+
+urlpatterns = [
+    path('dashboard',dashboard,name='dashboard'),
+    path('dashboard_client',dashboard_client,name='dashboard_client'),
+    path('formulaire',formulaire,name='formulaire'),
+    path('repassage',repassage,name='repassage'),
+    path('blanchissage',blanchissage,name='blanchissage'),
+    path('suivie',suivie,name='suivie'),
+    path('historique',historique,name='historique'),
+    path('messagerie',messagerie,name='messagerie'),
+    path('paiement',paiement,name='paiement'),
+
+    path('lessivage',lessivage,name='lessivage'),
+    path('blanchi',blanchi,name='blanchi'),
+    path('repass',repass,name='repass'),
+]
