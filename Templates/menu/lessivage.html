@@ -79,17 +79,21 @@
                     <td>{{lessive.prix_total}}</td>
                     <td>{{lessive.service}}</td>
                     <td class="action-buttons">
-                        <select name="statut" id="">
-                            <option value="en attente" style="color: red;">en attente</option>
-                            <option value="traitement" style="color: yellow;">traitement</option>
-                            <option value="livreson" style="color: green;">livreson</option>
-                        </select>
+                        <select name="statut_{{ repasse.id }}">
+                                <option value="en attente" style="color: red;" {% if repasse.statut == "en attente" %}selected{% endif %}>En
+                                    attente</option>
+                                <option value="traitement" style="color: yellow;" {% if repasse.statut == "traitement" %}selected{% endif %}>
+                                    Traitement</option>
+                                <option value="livreson" style="color: green;" {% if repasse.statut == "livreson" %}selected{% endif %}>Livreson
+                                </option>
+                            </select>
                     </td>
                 </tr>
                 {% endfor %}
             </tbody>
 
         </table>
+        <button type="submit">soumettre</button>
     </main>
 
     <script>

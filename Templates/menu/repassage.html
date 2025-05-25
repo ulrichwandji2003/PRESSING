@@ -83,11 +83,11 @@
                         <td>{{repasse.service}}</td>
                         <td class="action-buttons">
                             <select name="statut_{{ repasse.id }}">
-                                <option value="en attente" {% if repasse.statut == "en attente" %}selected{% endif %}>En
+                                <option value="en attente" style="color: red;" {% if repasse.statut == "en attente" %}selected{% endif %}>En
                                     attente</option>
-                                <option value="traitement" {% if repasse.statut == "traitement" %}selected{% endif %}>
+                                <option value="traitement" style="color: yellow;" {% if repasse.statut == "traitement" %}selected{% endif %}>
                                     Traitement</option>
-                                <option value="livreson" {% if repasse.statut == "livreson" %}selected{% endif %}>Livreson
+                                <option value="livreson" style="color: green;" {% if repasse.statut == "livreson" %}selected{% endif %}>Livreson
                                 </option>
                             </select>
                         </td>

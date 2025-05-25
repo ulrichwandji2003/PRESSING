@@ -234,6 +234,16 @@ def paiement(request):
 
 
 def lessivage(request):
+
+    if request.method == 'POST':
+        for repasse in Repassage.objects.all():
+            statut_key = f"statut_{repasse.id}"
+            nouveau_statut = request.POST.get(statut_key)
+            if nouveau_statut and repasse.statut != nouveau_statut:
+                repasse.statut = nouveau_statut
+                repasse.save()
+        return redirect('lessivage')
+    
     lessive = Donation.objects.all()
     context = {
        'lessive' : lessive,
@@ -241,6 +251,16 @@ def lessivage(request):
     return render(request, "menu/lessivage.html", context)
 
 def blanchi(request):
+
+    if request.method == 'POST':
+        for repasse in Repassage.objects.all():
+            statut_key = f"statut_{repasse.id}"
+            nouveau_statut = request.POST.get(statut_key)
+            if nouveau_statut and repasse.statut != nouveau_statut:
+                repasse.statut = nouveau_statut
+                repasse.save()
+        return redirect('blanchi')
+    
     blanchire = Blanchissage.objects.all()
     context = {
        'blanchire' : blanchire,
