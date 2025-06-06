@@ -1,17 +1,11 @@
-<!-- {% load static %} -->
+{% extends "base2.html" %}
 
-<!DOCTYPE html>
-<html lang="fr">
+{% block title %}Dashboard{% endblock %}
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="{% static 'css/repassage.css' %}">
-    <script
-        src="https://demo.campay.net/sdk/js?app-id=B-ygVr1H-2YMcnzCzmoeYnfz4p8O6PI0lVC-3klc5x9RmReOZQMaHO4_V2lJAty55dp8Mb_F78hvZqrDv58nfA"></script>
-    <title>Demande de Repassage</title>
+{% block content %}
 
-</head>
+    
+
 
 <body>
 
@@ -194,8 +188,6 @@
         });
     </script>
 
-
-
 </body>
 
-</html>
+{% endblock %}

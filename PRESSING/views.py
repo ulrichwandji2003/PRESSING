@@ -5,6 +5,7 @@ from AUTH.models import UserProfile
 from django.contrib.auth.models import User
 from .models import Donation, Repassage, Blanchissage
 from django.contrib import messages
+from .models import Message
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 from cinetpay_sdk.s_d_k import Cinetpay
@@ -30,9 +31,17 @@ def dashboard(request):
 
 def dashboard_client(request):
     if request.user.is_authenticated:
-        username = request.user.username
-    
-    return render(request, "dashboard/dashboard_client.html")
+        pro = Donation.objects.filter(utilisateur=request.user)
+        repass = Repassage.objects.filter(utilisateur=request.user)
+        blanch = Blanchissage.objects.filter(utilisateur=request.user)
+        context = {
+            'pro': pro,
+            'repass': repass,
+            'blanch': blanch,
+        }
+        return render(request, "dashboard/dashboard_client.html", context)
+    else:
+        return redirect('login')  # Redirige vers la page de connexion si non authentifié
 
 @login_required
 def formulaire(request):
@@ -52,6 +61,7 @@ def formulaire(request):
         service = request.POST.get('service')
         consent = request.POST.get('consent') == 'on'
         prix = request.POST.get('prix_total')
+        code_unique = generer_code_unique('L')  # Génère le code
          
 
         donation = Donation(
@@ -69,6 +79,7 @@ def formulaire(request):
             service=service,
             consent=consent,
             prix_total=prix,
+            code_unique=code_unique,
            
         )
         donation.save()
@@ -91,6 +102,7 @@ def repassage(request):
         description = request.POST.get('description')
         service = request.POST.get('service')
         prix = request.POST.get('prix_total')
+        code_unique = generer_code_unique('R')
 
         repassage = Repassage(
             utilisateur=request.user,
@@ -104,6 +116,7 @@ def repassage(request):
             description=description,
             service=service,
             prix_total=prix,
+            code_unique=code_unique,
         )
         repassage.save()
         messages.success(request, 'Votre don a été enregistré avec succès !')
@@ -178,6 +191,7 @@ def blanchissage(request):
         description = request.POST.get('description')
         service = request.POST.get('service')
         prix = request.POST.get('prix_total')
+        code_unique = generer_code_unique('B')
 
         blanchissage = Blanchissage(
             utilisateur=request.user,
@@ -189,7 +203,8 @@ def blanchissage(request):
             quantity=quantite,
             description=description,
             service=service,
-            prix_total=prix,  
+            prix_total=prix, 
+            code_unique=code_unique, 
         )
         blanchissage.save()
         messages.success(request, 'Votre don a été enregistré avec succès !')
@@ -284,3 +299,36 @@ def repass(request):
     }
 
     return render(request, "menu/repassage.html",context)
+
+
+
+
+def envoyer_message(request):
+    if request.method == 'POST':
+        print("Requête POST reçue")
+
+        texte = request.POST.get('texte')
+        receiver_id = request.POST.get('receiver_id')
+        fichier = request.FILES.get('fichier')
+        print(texte)
+        
+        receiver = User.objects.get(id=receiver_id)
+        Message.objects.create(
+            sender=request.user,
+            receiver=receiver,
+            texte=texte,
+            fichier=fichier
+        )
+        return redirect('repass')  # remplace par le nom de ta vue actuelle
+
+    return render(request, "menu/repassage.html")
+
+
+
+
+def generer_code_unique(prefixe, longueur=5):
+    import string
+    import random
+    caracteres = string.ascii_uppercase + string.digits
+    code = ''.join(random.choices(caracteres, k=longueur-1))
+    return f"{prefixe}{code}"

@@ -48,6 +48,155 @@
         font-size: 1.2em;
         margin-top: 20px;
     }
+
+
+
+
+
+
+    .chat-button {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: #2b6777;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      font-size: 24px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    .chat-form {
+      padding: 1rem;
+      background: #fff;
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .chat-form input {
+      flex: 1;
+      padding: 0.5rem;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    .chat-form button {
+      padding: 0.5rem 1rem;
+      background: #2b6777;
+      color: white;
+      border: none;
+      border-radius: 5px;
+    }
+
+    .file-upload-label {
+      cursor: pointer;
+      font-size: 1.5rem;
+      color: #3498db;
+      margin-left: 10px;
+    }
+
+    .file-upload-label:hover {
+      color: #1d6fa5;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+
+    #chat-box {
+      position: fixed;
+      top: 10%;
+      right: 0;
+      height: 90%;
+      width: 350px;
+      background: #fff;
+      box-shadow: -2px 0 10px rgba(0, 0, 0, 0.2);
+      display: flex;
+      flex-direction: column;
+      z-index: 1000;
+    }
+
+    .chat-header {
+      background: #2b6777;
+      color: #fff;
+      padding: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    #messages-container {
+      flex: 1;
+      padding: 1rem;
+      overflow-y: auto;
+      background: #f0f2f5;
+    }
+
+    .client,
+    .admin {
+      margin-bottom: 10px;
+      padding: 10px;
+      border-radius: 10px;
+      max-width: 80%;
+    }
+
+    .client {
+      background: #d1e7dd;
+      align-self: flex-end;
+    }
+
+    .admin {
+      background: #f8d7da;
+      align-self: flex-start;
+    }
+
+    .timestamp {
+      font-size: 0.7rem;
+      color: #666;
+    }
+
+    .chat-form {
+      padding: 1rem;
+      background: #fff;
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .chat-form input {
+      flex: 1;
+      padding: 0.5rem;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    .chat-form button {
+      padding: 0.5rem 1rem;
+      background: #2b6777;
+      color: white;
+      border: none;
+      border-radius: 5px;
+    }
+
+    .file-upload-label {
+      cursor: pointer;
+      font-size: 1.5rem;
+      color: #34a1db;
+      margin-left: 10px;
+    }
+
+    .file-upload-label:hover {
+      color: #1d6fa5;
+    }
 </style>
 </head>
 
@@ -70,6 +219,7 @@
                         <th>PRIX</th>
                         <th>SERVICE</th>
                         <th>STATUT</th>
+                        <th>SMS</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -82,15 +232,16 @@
                         <td>{{repasse.prix_total}}</td>
                         <td>{{repasse.service}}</td>
                         <td class="action-buttons">
-                            <select name="statut_{{ repasse.id }}">
+                             <select name="statut_{{ repasse.id }}">
                                 <option value="en attente" style="color: red;" {% if repasse.statut == "en attente" %}selected{% endif %}>En
                                     attente</option>
-                                <option value="traitement" style="color: yellow;" {% if repasse.statut == "traitement" %}selected{% endif %}>
+                                <option value="traitement" style="color: rgb(255, 255, 0);" {% if repasse.statut == "traitement" %}selected{% endif %}>
                                     Traitement</option>
                                 <option value="livreson" style="color: green;" {% if repasse.statut == "livreson" %}selected{% endif %}>Livreson
                                 </option>
                             </select>
                         </td>
+                        <td><a href="#" onclick="ouvrirChat('{{ repasse.utilisateur.id }}')">Discuter</a></td>
                     </tr>
                     {% endfor %}
                 </tbody>
@@ -100,10 +251,46 @@
             <button type="submit">soumettre</button>
         </main>
 
+
+        <div id="chat-box" style="display: none;">
+            <div class="chat-header">
+                <span>💬 Discussion </span>
+                <button onclick="fermerChat()">✖</button>
+            </div>
+            <div id="messages-container">
+                <!-- Messages dynamiques ici -->
+
+                <div class="">
+                    <p></p>
+                    <span class="timestamp"></span>
+                </div>
+
+            </div>
+            <form method="POST" class="chat-form" action="{% url 'message' %}">
+                {% csrf_token %}
+                <input type="hidden" name="receiver_id" id="receiver-id">
+                <input type="text" name="texte" placeholder="Écrire un message..." required>
+                <label for="file-upload" class="file-upload-label">
+                    📎
+                </label>
+                <input type="file" name="fichier" id="file-upload" style="display: none;">
+                <a href="{% url 'message' %}">envoiyer</a>
+                <!-- <button type="submit">Envoyer</button> -->
+            </form>
+        </div>
+
     </form>
 
 
     <script>
+
+        function ouvrirChat(receiverId) {
+    document.getElementById('chat-box').style.display = 'block';
+    document.getElementById('receiver-id').value = receiverId;
+}
+function fermerChat() {
+    document.getElementById('chat-box').style.display = 'none';
+}
 
     </script>
 

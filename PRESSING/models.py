@@ -29,6 +29,7 @@ class Donation(models.Model):
     date = models.DateTimeField(auto_now_add=True)
     prix_total = models.CharField(default=0)
     statut = models.CharField(default="en attente")
+    code_unique = models.CharField(max_length=5, default="default=generate_code_unique")
 
     def __str__(self):
         return f"Donation de {self.name} du {self.date.strftime('%d/%m/%Y')}"
@@ -57,6 +58,7 @@ class Repassage(models.Model):
     date = models.DateTimeField(auto_now_add=True)
     prix_total = models.CharField(default=0)
     statut = models.CharField(default="en attente")
+    code_unique = models.CharField(max_length=5,default="default=generate_code_unique")
 
     def __str__(self):
         return f"Repassage de {self.name} du {self.date.strftime('%d/%m/%Y')}"
@@ -84,6 +86,23 @@ class Blanchissage(models.Model):
     date = models.DateTimeField(auto_now_add=True)
     prix_total = models.CharField(default=0)
     statut = models.CharField(default="en attente")
+    code_unique = models.CharField(max_length=5, default="default=generate_code_unique")
 
     def __str__(self):
         return f"Repassage de {self.name} du {self.date.strftime('%d/%m/%Y')}"
+    
+
+
+
+
+
+
+class Message(models.Model):
+    sender = models.ForeignKey(User, on_delete = models.CASCADE, related_name = 'sent_messages')
+    receiver = models.ForeignKey(User, on_delete=models.CASCADE, related_name='received_messages')
+    texte = models.TextField()
+    fichier = models.FileField(upload_to='messages/', null=True, blank=True)
+    date_envoye = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"De {self.sender} à {self.receiver}"

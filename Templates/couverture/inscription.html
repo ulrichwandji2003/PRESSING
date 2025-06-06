@@ -1,113 +1,235 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Inscription</title>
+  <meta charset="UTF-8">
+  <title>Travel Landing Page</title>
   <style>
-    body {
-      font-family: 'Segoe UI', sans-serif;
-      background: linear-gradient(to right, #4facfe, #00f2fe);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
+    * {
       margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body,
+    html {
+      height: 100%;
+      font-family: 'Arial', sans-serif;
+      color: #fff;
+    }
+
+    body {
+      background: url('../../media/img/7eb0097b4d303a3e445e9ba6267955f6.jpg') no-repeat center center/cover;
+      position: relative;
+    }
+
+    .overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 0;
+    }
+
+    header {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      background: red;
+      padding: 5px 10px;
+      border-radius: 5px;
+    }
+
+    nav a {
+      color: #fff;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: 500;
     }
 
     .container {
-      background: white;
-      padding: 30px;
-      border-radius: 15px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-      width: 100%;
-      max-width: 400px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 80%;
+      padding: 0 50px;
+      position: relative;
+      z-index: 2;
     }
 
-    form h2 {
-      text-align: center;
+    .left {
+      max-width: 40%;
+    }
+
+    .left h2 {
+      font-size: 35px;
+      margin-bottom: 10px;
+    }
+
+    .left h1 {
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    .left h1 span {
+      color: red;
+    }
+
+    .left p {
+      font-size: 14px;
+      color: #ccc;
       margin-bottom: 20px;
     }
 
-    .input-group {
-      margin-bottom: 15px;
+    .left .buttons {
+      display: flex;
+      gap: 15px;
     }
 
-    .input-group label {
-      display: block;
-      font-weight: bold;
-      margin-bottom: 5px;
+    .left .buttons button,
+    .right button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 20px;
+      font-size: 14px;
+      cursor: pointer;
     }
 
-    .input-group input {
+    .left .buttons .explore {
+      background: transparent;
+      border: 1px solid #fff;
+      color: #fff;
+    }
+
+    .left .buttons .join {
+      background: red;
+      color: #fff;
+    }
+
+    .right {
+      background: rgba(0, 0, 0, 0.5);
+      padding: 30px;
+      border-radius: 15px;
+      max-width: 350px;
+    }
+
+    .right h2 {
+      font-size: 15px;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+
+    .right input {
       width: 100%;
       padding: 10px;
-      border: 1px solid #ccc;
-      border-radius: 8px;
-    }
-
-    button {
-      width: 100%;
-      padding: 12px;
-      background-color: #4facfe;
+      margin-bottom: 15px;
       border: none;
-      color: white;
-      font-size: 16px;
-      border-radius: 8px;
+      border-radius: 10px;
+      background: #222;
+      color: #fff;
+    }
+
+    .right input::placeholder {
+      color: #aaa;
+    }
+
+    .right .create-btn {
+      background: red;
+      color: #fff;
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 20px;
       cursor: pointer;
-      transition: background 0.3s;
+      font-weight: bold;
     }
 
-    button:hover {
-      background-color: #00c3ff;
-    }
-
-    .message {
+    .right .login-link {
       text-align: center;
+      font-size: 12px;
+      margin-top: 10px;
+    }
+
+    .right .login-link span {
       color: red;
-      margin-top: 15px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 900px) {
+      .container {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 100px;
+      }
+
+      .left,
+      .right {
+        max-width: 100%;
+        margin-bottom: 40px;
+      }
     }
   </style>
 </head>
 
 <body>
+  <div class="overlay"></div>
+
+  <header>
+    <div class="logo">
+      <img src="" alt="">
+    </div>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Log in</a>
+      <a href="#">Join</a>
+      <a href="#">About us</a>
+    </nav>
+  </header>
+
   <div class="container">
-    <form id="signup-form" method="POST">
-      {% csrf_token %}
-
-      <h2>Inscription</h2>
-
-      <div class="input-group">
-        <label for="fullname">Nom complet</label>
-        <input type="text" id="fullname" name="fullname" required />
+    <div class="left">
+      <h2>JOIN FOR FREE</h2>
+      <h1>As you grow older, you learn a few things.<br>
+        <span>One of them</span> is to actually take the time<br>
+        you’ve allotted for vacation
+      </h1>
+      <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Distinctio ea vero, dolor impedit porro.</p>
+      <div class="buttons">
+        <button class="explore">Explore</button>
+        <button class="join">Join Now</button>
       </div>
+    </div>
 
-      <div class="input-group">
-        <label for="email">Adresse Email</label>
-        <input type="email" id="email" name="email" required />
-      </div>
+    <div class="right">
 
-      <div class="input-group">
-        <label for="password">Mot de passe</label>
-        <input type="password" id="password" name="password" required />
-      </div>
+      <form id="signup-form" method="POST">
+        {% csrf_token %}
 
-      <div class="input-group">
-        <label>Confirmer le mot de passe</label>
-        <input type="file" name="photo" required />
-      </div>
 
-      <div class="input-group">
-        <label for="confirm-password">Confirmer le mot de passe</label>
-        <input type="password" id="confirm-password" name="confirm-password" required />
-      </div>
+        <h2>create new account</h2>
+        <input type="text" placeholder="Username" id="fullname" name="fullname" required>
+        <input type="email" placeholder="Email" id="email" name="email" required>
+        <input type="password" placeholder="Password" id="password" name="password" required>
+        <input type="password" placeholder="Password" id="confirm-password" name="confirm-password" required>
+        <button class="create-btn">Create Account</button>
+        <div class="login-link">Already a Member? <span><a href="{% url 'connexion' %}">Log in</a></span></div>
 
-      <button type="submit">S'inscrire</button>
+      </form>
 
-      <p class="message" id="message"></p>
-    </form>
+    </div>
+
   </div>
+
 
   <script>
     document.getElementById("signup-form").addEventListener("submit", function (e) {
@@ -129,6 +251,7 @@
       }
     });
   </script>
+
 </body>
 
 </html>

@@ -104,10 +104,10 @@ AUTH_PASSWORD_VALIDATORS = [
 
 
 
-AUTHENTICATION_BACKENDS = [
-    'django.contrib.auth.backends.ModelBackend',
-    # 'allauth.account.auth_backends.AuthenticationBackend',
-]
+# AUTHENTICATION_BACKENDS = [
+#     'django.contrib.auth.backends.ModelBackend',
+#     'allauth.account.auth_backends.AuthenticationBackend',
+# ]
 
 LOGIN_REDIRECT_URL = '127.0.0.1:8000/dashboard'  # Redirection après connexion réussie
 ACCOUNT_LOGOUT_REDIRECT_URL = ''  # Redirection après déconnexion
