@@ -126,22 +126,50 @@
                 <tr>
                     <th>ID</th>
                     <th>Nom</th>
-                    <th>Email</th>
-                    <th>Password</th>
+                    <th>Phone</th>
+                    <th>Service</th>
+                    <th>Methode</th>
+                    <th>Date</th>
                     <th>Total</th>
                     <!-- <th>Actions</th> -->
                 </tr>
             </thead>
             <tbody>
-                {% for dashboard in dashboard %}
+                {% for repass in repass %}
                 <tr>
-                    <td>#1001</td>
-                    <td>{{dashboard.fullname}}</td>
-                    <td>{{dashboard.email}}</td>
-                    <td>{{dashboard.password}}</td>
-                    <td>2500 XAF</td>
+                    <td>R001</td>
+                    <td>{{repass.name}}</td>
+                    <td>{{repass.phone}}</td>
+                    <td>{{repass.service}}</td>
+                    <td>{{repass.pickup_preference}}</td>
+                    <td>{{repass.date}}</td>
+                    <td>{{repass.prix_total}}</td>
                     <!-- <td class="action-buttons">
                     </td> -->
+                </tr>
+                {% endfor %}
+
+                {% for blan in blan %}
+                <tr>
+                    <td>B001</td>
+                    <td>{{blan.name}}</td>
+                    <td>{{blan.phone}}</td>
+                    <td>{{blan.service}}</td>
+                    <td>{{blan.pickup_preference}}</td>
+                    <td>{{blan.date}}</td>
+                    <td>{{blan.prix_total}}</td>
+                </tr>
+                {% endfor %}
+
+                {% for lavage in lavage %}
+                <tr>
+                    <td>L001</td>
+                    <td>{{lavage.name}}</td>
+                    <td>{{lavage.phone}}</td>
+                    <td>{{lavage.service}}</td>
+                    <td>{{lavage.pickup_preference}}</td>
+                    <td>{{lavage.date}}</td>
+                    <td>{{lavage.prix_total}}</td>
                 </tr>
                 {% endfor %}
                 

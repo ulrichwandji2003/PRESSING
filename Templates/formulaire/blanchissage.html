@@ -55,8 +55,8 @@
                 <label for="collecte">Préférence de collecte <span class="required">*</span></label>
                 <select id="collecte" name="pickup" required>
                     <option value="">Sélectionnez une option</option>
-                    <option value="dropoff">Je déposerai les articles</option>
-                    <option value="pickup">Je souhaite une collecte à domicile</option>
+                    <option value="dépôt">Je déposerai les articles</option>
+                    <option value="collecte">Je souhaite une collecte à domicile</option>
                 </select>
                 <div class="error-message" id="pickupError"></div>
             </div>
@@ -114,7 +114,7 @@
             }
 
             // Modifier selon la préférence de collecte
-            if (collecte === "pickup") {
+            if (collecte === "collecte") {
                 prixUnitaire += 1000; // 2€ supplémentaire pour domicile
             }
 

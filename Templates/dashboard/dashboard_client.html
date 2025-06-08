@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 
@@ -5,7 +6,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Recruitment Dashboard</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/repassage.css' %}">
+    <script src="../static/fontawesome/js/all.min.js"></script>
+    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"> -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
         rel="stylesheet">
     <style>
@@ -23,15 +26,14 @@
             /* Lighter orange for bars */
             --chart-bar-active: var(--primary-purple);
             /* Purple for active bars */
-            --sidebar-width: 200px;
+            --sidebar-width: 180px;
             --sidebar-collapsed-width: 80px;
         }
 
         * {
             margin: 0;
             padding: 0;
-            /* box-sizing: border-box;
-            font-family: 'Poppins', sans-serif; */
+            font-family: 'Times New Roman', Times, serif;
         }
 
         body {
@@ -172,7 +174,6 @@
             margin-right: 15px;
             font-size: 20px;
             width: 25px;
-            /* Fixed width for icon */
             text-align: center;
         }
 
@@ -270,7 +271,7 @@
             background-color: var(--card-background);
             border-radius: 10px;
             padding: 10px 15px;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 2px 5px red;
         }
 
         .top-bar .search-box input {
@@ -292,8 +293,7 @@
             gap: 20px;
         }
 
-        .top-bar .date-picker,
-        .top-bar .language-selector {
+        .top-bar .date-picker {
             background-color: var(--card-background);
             border-radius: 10px;
             padding: 10px 15px;
@@ -302,24 +302,20 @@
             box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
         }
 
-        .top-bar .date-picker i,
-        .top-bar .language-selector i {
+        .top-bar .date-picker i{
             color: var(--text-gray);
             margin-right: 8px;
         }
 
-        .top-bar .date-picker span,
-        .top-bar .language-selector span {
+        .top-bar .date-picker span
+        {
             font-weight: 500;
         }
 
-        .top-bar .language-selector i.fa-angle-down {
-            margin-left: 8px;
-        }
-
+        
         /* Dashboard Cards */
         .dashboard-grid {
-            display: grid;
+            /* display: grid; */
             grid-template-columns: 2fr 1fr;
             /* Two columns: main content and sidebar (calendar, "You need to hire") */
             gap: 30px;
@@ -1079,52 +1075,51 @@
                 <img src="https://via.placeholder.com/60x60/FFDDC1/FF8C00?text=Jess" alt="Jess Avatar">
             </div>
             <span class="user-name">{{request.user}}</span>
-            <span class="user-role">Recruiter</span>
         </div>
         <nav class="sidebar-menu">
             <ul>
-                <li class="active">
+                <li class="{% if request.resolver_match.url_name == 'dashboard_client' %}active{% endif %}">
                     <a href="{% url 'dashboard_client' %}">
-                        <i class="fas fa-th-large"></i>
+                        <i class="fas fa-th-large" style="margin-right: 10px;"></i>
                         <span>Dashboard</span>
-                        <span class="icon-label">9</span>
+                        <!-- <span class="icon-label">9</span> -->
                     </a>
                 </li>
-                <li>
+                <li class="{% if request.resolver_match.url_name == 'formulaire' %}active{% endif %}">
                     <a href="{% url 'formulaire' %}">
-                        <i class="fas fa-folder"></i>
+                        <i class="fas fa-folder" style="margin-right: 10px;"></i>
                         <span>Netoyage</span>
                     </a>
                 </li>
-                <li>
+                <li class="{% if request.resolver_match.url_name == 'repassage' %}active{% endif %}">
                     <a href="{% url 'repassage' %}">
-                        <i class="fas fa-user-friends"></i>
+                        <i class="fas fa-user-friends" style="margin-right: 10px;"></i>
                         <span>Repassage</span>
                     </a>
                 </li>
-                <li>
+                <li class="{% if request.resolver_match.url_name == 'blanchissage' %}active{% endif %}">
                     <a href="{% url 'blanchissage' %}">
-                        <i class="fas fa-building"></i>
+                        <i class="fas fa-building" style="margin-right: 10px;"></i>
                         <span>Blanchissage</span>
                     </a>
                 </li>
-                <li>
+                <li class="{% if request.resolver_match.url_name == 'historique' %}active{% endif %}">
                     <a href="{% url 'historique' %}">
-                        <i class="fas fa-calendar-alt"></i>
+                        <i class="fas fa-calendar-alt" style="margin-right: 10px;"></i>
                         <span>Historique</span>
                     </a>
                 </li>
-                <li>
+                <li class="{% if request.resolver_match.url_name == 'messagerie' %}active{% endif %}">
                     <a href="{% url 'messagerie' %}">
-                        <i class="fas fa-cog"></i>
-                        <span>Message</span>
+                        <i class="fas fa-cog" style="margin-right: 10px;"></i>
+                        <span>ChatBot</span>
                     </a>
                 </li>
             </ul>
         </nav>
         <div class="logout">
-            <a href="#">
-                <i class="fas fa-sign-out-alt"></i>
+            <a href="{% url 'logout_user' %}">
+                <i class="fas fa-sign-out-alt" style="margin-right: 10px;"></i>
                 <span>Logout</span>
             </a>
         </div>
@@ -1142,10 +1137,6 @@
                     <i class="fas fa-calendar-alt"></i>
                     <span>October 12, 2020</span>
                 </div>
-                <!-- <div class="language-selector">
-                    <span>EN</span>
-                    <i class="fas fa-angle-down"></i>
-                </div> -->
             </div>
         </header>
 
@@ -1168,11 +1159,12 @@
                     <table class="recruitment-table">
                         <thead>
                             <tr>
-                                <th>Full Name</th>
-                                <th>Profession</th>
-                                <th>Scheduled at</th>
+                                <th>Full Id</th>
+                                <th>Service</th>
+                                <th>Quantite</th>
+                                <th>Mode</th>
                                 <th>Status</th>
-                                <th>Actions</th>
+                                
                             </tr>
                         </thead>
                         <tbody>
@@ -1183,9 +1175,44 @@
                                     <td>
                                         <span>{{repass.code_unique}}</span>
                                     </td>
-                                    <td>{{repass.address}}</td>
-                                    <td>October 11, 2020 <br> 11:05 AM</td>
-                                    <td>{{repass.statut}}<span class="status-badge interview">Final Interview</span></td>
+                                    <td>{{repass.service}}</td>
+                                    <td>{{repass.quantity}}</td>
+                                    <td>{{repass.pickup_preference}}</td>
+                                    <td><span class="status-badge interview">{{repass.statut}}</span></td>
+                                    <td>
+                                        <button><i class="fas fa-ellipsis-h"></i></button>
+                                    </td>
+                                </tr>
+
+                                {% endfor %}
+
+                                {% for blanch in blanch %}
+                                <tr>
+                                    <td>
+                                        <span>{{blanch.code_unique}}</span>
+                                    </td>
+                                    
+                                    <td>{{blanch.service}}</td>
+                                    <td>{{blanch.quantity}}</td>
+                                    <td>{{blanch.pickup_preference}}</td>
+                                    <td><span class="status-badge interview">{{blanch.statut}}</span></td>
+                                    <td>
+                                        <button><i class="fas fa-ellipsis-h"></i></button>
+                                    </td>
+                                </tr>
+
+                                {% endfor %}
+
+                                {% for pro in pro %}
+                                <tr>
+                                    <td>
+                                        <span>{{pro.code_unique}}</span>
+                                    </td>
+                                    
+                                    <td>{{pro.service}}</td>
+                                    <td>{{pro.quantity}}</td>
+                                    <td>{{pro.pickup_preference}}</td>
+                                    <td><span class="status-badge interview">{{pro.statut}}</span></td>
                                     <td>
                                         <button><i class="fas fa-ellipsis-h"></i></button>
                                     </td>

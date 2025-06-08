@@ -71,8 +71,8 @@
                             <label for="pickup">Préférence de collecte <span class="required">*</span></label>
                             <select id="pickup" name="pickup" required>
                                 <option value="">Sélectionnez une option</option>
-                                <option value="dropoff">Je déposerai les articles</option>
-                                <option value="pickup">Je souhaite une collecte à domicile</option>
+                                <option value="dépôt">Je déposerai les articles</option>
+                                <option value="collecte">Je souhaite une collecte à domicile</option>
                             </select>
                             <div class="error-message" id="pickupError"></div>
                         </div>
@@ -160,8 +160,8 @@
                         <h3>Choisissez votre service <span class="required">*</span></h3>
                         <select name="service" id="">
                             <option value="">Sélectionnez un service</option>
-                            <option value="premium">Express</option>
-                            <option value="express">Normal</option>
+                            <option value="express">Express</option>
+                            <option value="normal">Normal</option>
                         </select>
 
                         <div class="form-buttons">
@@ -391,15 +391,15 @@
 
             // Frais supplémentaires pour la préférence de collecte
             let pickupCost = 0;
-            if (pickupPreference === "pickup") {
+            if (pickupPreference === "collecte") {
                 pickupCost = 1000; // Exemple de coût de collecte à domicile
             }
 
             // Multiplicateur pour le service choisi
             let serviceMultiplier = 1.0;
-            if (service === "premium") {
+            if (service === "express") {
                 serviceMultiplier = 1.5; // Exemple de majoration pour le service premium
-            } else if (service === "express") {
+            } else if (service === "normal") {
                 serviceMultiplier = 1.2; // Exemple de majoration pour le service express
             }
 

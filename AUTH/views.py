@@ -1,5 +1,5 @@
 from django.shortcuts import render, redirect
-from django.contrib.auth import authenticate, login
+from django.contrib.auth import authenticate, login, logout
 from django.contrib import messages
 from django.contrib.auth.models import User
 from .models import UserProfile
@@ -66,3 +66,8 @@ def connexion(request):
             messages.error(request, "Email ou mot de passe incorrect.")
 
     return render(request, "couverture/connexion.html")
+
+
+def logout_user(request):
+    logout(request)
+    return render(request,'couverture/couverture.html')

@@ -30,11 +30,7 @@
             --space-6: 48px;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+
 
         body {
             font-family: 'Poppins', sans-serif;
@@ -294,7 +290,7 @@
         /* Pure HTML form support */
         .form-container {
             width: 100%;
-            max-width: 600px;
+            max-width: 800px !important;
             background-color: var(--card-bg);
             border-radius: var(--radius-lg);
             box-shadow: var(--shadow-lg);

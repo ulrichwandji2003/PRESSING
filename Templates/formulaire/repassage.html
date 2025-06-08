@@ -8,8 +8,7 @@
 
 
 <body>
-
-    <div class="form-container">
+    <div class="form-container" style="">
         <h2>Demande de Repassage</h2>
 
         <form id="repassageForm" method="POST">
@@ -57,8 +56,8 @@
                 <label for="collecte">Préférence de collecte <span class="required">*</span></label>
                 <select id="collecte" name="pickup" required>
                     <option value="">Sélectionnez une option</option>
-                    <option value="dropoff">Je déposerai les articles</option>
-                    <option value="pickup">Je souhaite une collecte à domicile</option>
+                    <option value="dépôt">Je déposerai les articles</option>
+                    <option value="collecte">Je souhaite une collecte à domicile</option>
                 </select>
                 <div class="error-message" id="pickupError"></div>
             </div>
@@ -118,7 +117,7 @@
                     prixUnitaire *= quantite; // Pas de multiplication par 1 nécessaire
                 }
 
-                if (collecte === "pickup") {
+                if (collecte === "collecte") {
                     prixUnitaire += 1000;
                 }
 

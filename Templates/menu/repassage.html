@@ -252,32 +252,6 @@
         </main>
 
 
-        <div id="chat-box" style="display: none;">
-            <div class="chat-header">
-                <span>💬 Discussion </span>
-                <button onclick="fermerChat()">✖</button>
-            </div>
-            <div id="messages-container">
-                <!-- Messages dynamiques ici -->
-
-                <div class="">
-                    <p></p>
-                    <span class="timestamp"></span>
-                </div>
-
-            </div>
-            <form method="POST" class="chat-form" action="{% url 'message' %}">
-                {% csrf_token %}
-                <input type="hidden" name="receiver_id" id="receiver-id">
-                <input type="text" name="texte" placeholder="Écrire un message..." required>
-                <label for="file-upload" class="file-upload-label">
-                    📎
-                </label>
-                <input type="file" name="fichier" id="file-upload" style="display: none;">
-                <a href="{% url 'message' %}">envoiyer</a>
-                <!-- <button type="submit">Envoyer</button> -->
-            </form>
-        </div>
 
     </form>
 

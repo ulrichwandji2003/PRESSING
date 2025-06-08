@@ -29,6 +29,7 @@ def dashboard(request):
     return render(request, "dashboard/dashboard.html",context)
 
 
+@login_required
 def dashboard_client(request):
     if request.user.is_authenticated:
         pro = Donation.objects.filter(utilisateur=request.user)
@@ -193,7 +194,7 @@ def blanchissage(request):
         prix = request.POST.get('prix_total')
         code_unique = generer_code_unique('B')
 
-        blanchissage = Blanchissage(
+        blanchissage_1 = Blanchissage(
             utilisateur=request.user,
             name=name,
             phone=phone,
@@ -206,7 +207,7 @@ def blanchissage(request):
             prix_total=prix, 
             code_unique=code_unique, 
         )
-        blanchissage.save()
+        blanchissage_1.save()
         messages.success(request, 'Votre don a été enregistré avec succès !')
 
 
@@ -235,12 +236,12 @@ def historique(request):
     return render(request, "formulaire/historique.html",context)
 
 
-@login_required
+# @login_required
 def messagerie(request):
     return render(request, "formulaire/messagerie.html")
 
 
-@login_required
+# @login_required
 def paiement(request):
     return render(request, "formulaire/paiement.html")
 
@@ -248,10 +249,11 @@ def paiement(request):
 
 
 
+@login_required
 def lessivage(request):
 
     if request.method == 'POST':
-        for repasse in Repassage.objects.all():
+        for repasse in Donation.objects.all():
             statut_key = f"statut_{repasse.id}"
             nouveau_statut = request.POST.get(statut_key)
             if nouveau_statut and repasse.statut != nouveau_statut:
@@ -265,10 +267,11 @@ def lessivage(request):
     }
     return render(request, "menu/lessivage.html", context)
 
+# @login_required
 def blanchi(request):
 
     if request.method == 'POST':
-        for repasse in Repassage.objects.all():
+        for repasse in Blanchissage.objects.all():
             statut_key = f"statut_{repasse.id}"
             nouveau_statut = request.POST.get(statut_key)
             if nouveau_statut and repasse.statut != nouveau_statut:
@@ -282,6 +285,7 @@ def blanchi(request):
     }
     return render(request, "menu/blanchisage.html",context)
 
+# @login_required
 def repass(request):
 
     if request.method == 'POST':
@@ -302,7 +306,7 @@ def repass(request):
 
 
 
-
+@login_required
 def envoyer_message(request):
     if request.method == 'POST':
         print("Requête POST reçue")
@@ -322,7 +326,6 @@ def envoyer_message(request):
         return redirect('repass')  # remplace par le nom de ta vue actuelle
 
     return render(request, "menu/repassage.html")
-
 
 
 
