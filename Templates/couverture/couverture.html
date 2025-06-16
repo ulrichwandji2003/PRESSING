@@ -1,14 +1,536 @@
+{% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>CleanPress - Gestion de pressing</title>
+    <script src="../../static/fontawesome/js/all.min.js"></script>
+    <link rel="stylesheet" href="../../static/fontawesome/css/all.min.css">
+    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"> -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chart.js">
+
+    <style>
+        /* CSS Reset et Polices */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #4a6fa5;
+            --secondary: #ff9a76;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --success: #28a745;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary), #6c8fc7);
+            color: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo h1 {
+            font-weight: 600;
+            font-size: 1.8rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Hero Section */
+        .hero {
+            /*margin-top: 50px;*/
+            background: url('../../media/img/repasser.viscose.png') no-repeat center center/cover;
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            color: white;
+            max-width: 600px;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #ff7d4d;
+            transform: translateY(-2px);
+        }
+
+        /* Features */
+        .features {
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .features h2 {
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            color: var(--primary);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+
+        .feature-card h3 {
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        /* Dashboard Preview */
+        .dashboard-preview {
+            background-color: var(--light);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .dashboard-preview h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--primary);
+        }
+
+        .dashboard-image {
+            max-width: 800px;
+            margin: 0 auto;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .dashboard-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            text-align: left;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-column a {
+            color: #adb5bd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: white;
+        }
+
+        .copyright {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #495057;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                padding: 1rem;
+            }
+
+            nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero {
+                height: auto;
+                padding: 4rem 2rem;
+                text-align: center;
+            }
+
+            .hero-content {
+                margin: 0 auto;
+            }
+        }
+
+
+
+        .dashboard-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            max-width: 1200px;
+            margin: 2rem auto;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+
+        .stat-card .value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .stat-card .label {
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+
+        .chart-container {
+            grid-column: span 4;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+    </style>
 </head>
+
 <body>
-    <!-- <a href="{% url 'inscription' %}">inscription</a> -->
-    <a href="{% url 'connexion' %}">connexion</a>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <i style="font-size: 2rem;color: var(--secondary);" class="fas fa-tshirt"></i>
+            <h1>FreshFold</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#"><i class="fas fa-home"></i> Accueil</a></li>
+                <li><a href="#"><i class="fas fa-clipboard-list"></i> Commandes</a></li>
+                <li><a href="#"><i class="fas fa-users"></i> Clients</a></li>
+                <li><a href="#"><i class="fas fa-cog"></i> Paramètres</a></li>
+                <li><a href="{% url 'connexion' %}"><i class="fas fa-sign-in-alt"></i> Connexion</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Gestion de pressing simplifiée</h2>
+            <p>Optimisez votre flux de travail, gérez les commandes et suivez les stocks en temps réel avec notre
+                solution tout-en-un.</p>
+            <a href="{% url 'connexion' %}" class="btn">Démarrer maintenant</a>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <h2>Nos fonctionnalités</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <i style="font-size: 2.5rem;color: var(--primary);margin-bottom: 1rem;" class="fas fa-barcode"></i>
+                <h3>Gestion des commandes</h3>
+                <p>Suivez chaque vêtement avec un système de suivi unique et des états en temps réel.</p>
+            </div>
+            <div class="feature-card">
+                <i style="font-size: 2.5rem;color: var(--primary);margin-bottom: 1rem;" class="fas fa-user-friends"></i>
+                <h3>Gestion clients</h3>
+                <p>Créez des profils clients avec historique des commandes et préférences de service.</p>
+            </div>
+            <div class="feature-card">
+                <i style="font-size: 2.5rem;color: var(--primary);margin-bottom: 1rem;" class="fas fa-chart-line"></i>
+                <h3>Analytiques</h3>
+                <p>Visualisez vos performances avec des rapports détaillés et des tableaux de bord personnalisables.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Preview -->
+    <section class="dashboard-preview">
+        <h2>Interface intuitive</h2>
+        <div class="dashboard-container">
+            <!-- Cartes de statistiques -->
+            <div class="stat-card">
+                <i style="font-size: 2rem;color: var(--primary) !important;margin-bottom: 0.5rem;" class="fas fa-tshirt"></i>
+                <div class="value">147</div>
+                <div class="label">Vêtements aujourd'hui</div>
+            </div>
+            <div class="stat-card">
+                <i style="font-size: 2rem;color: var(--primary) !important;margin-bottom: 0.5rem;" class="fas fa-check-circle"></i>
+                <div class="value">83%</div>
+                <div class="label">Taux de complétion</div>
+            </div>
+            <div class="stat-card">
+                <i style="font-size: 2rem;color: var(--primary) !important;margin-bottom: 0.5rem;" class="fas fa-clock"></i>
+                <div class="value">1.2j</div>
+                <div class="label">Délai moyen</div>
+            </div>
+            <div class="stat-card">
+                <i style="font-size: 2rem;color: var(--primary) !important;margin-bottom: 0.5rem;" class="fas fa-user-clock"></i>
+                <div class="value">12</div>
+                <div class="label">Clients en attente</div>
+            </div>
+            <!-- Graphique -->
+            <div class="chart-container">
+                <canvas id="ordersChart"></canvas>
+            </div>
 
 
+            <!-- Dernières commandes -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>CleanPress</h3>
+                <p>La solution complète pour la gestion moderne de votre pressing.</p>
+            </div>
+            <div class="footer-column">
+                <h3>Liens rapides</h3>
+                <ul>
+                    <li><a href="#">Accueil</a></li>
+                    <li><a href="#">Fonctionnalités</a></li>
+                    <li><a href="#">Tarifs</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contact</h3>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> 123 Rue du Pressing, Paris</li>
+                    <li><i class="fas fa-phone"></i> +33 1 23 45 67 89</li>
+                    <li><i class="fas fa-envelope"></i> contact@cleanpress.fr</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 CleanPress. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Animation au défilement
+        document.addEventListener('DOMContentLoaded', function () {
+            // Animation des cartes de fonctionnalités
+            const featureCards = document.querySelectorAll('.feature-card');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            featureCards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'all 0.6s ease-out';
+                observer.observe(card);
+            });
+
+            // Gestion du menu responsive
+            const menuToggle = document.createElement('div');
+            menuToggle.className = 'menu-toggle';
+            menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+            menuToggle.style.display = 'none';
+            document.querySelector('header').appendChild(menuToggle);
+
+            function setupMenu() {
+                if (window.innerWidth <= 768) {
+                    menuToggle.style.display = 'block';
+                    const nav = document.querySelector('nav ul');
+                    nav.style.display = 'none';
+
+                    menuToggle.addEventListener('click', function () {
+                        if (nav.style.display === 'none' || nav.style.display === '') {
+                            nav.style.display = 'flex';
+                        } else {
+                            nav.style.display = 'none';
+                        }
+                    });
+                } else {
+                    menuToggle.style.display = 'none';
+                    document.querySelector('nav ul').style.display = 'flex';
+                }
+            }
+
+            window.addEventListener('resize', setupMenu);
+            setupMenu();
+        });
+
+
+
+
+
+
+
+        // Graphique Chart.js
+        document.addEventListener('DOMContentLoaded', function () {
+            const ctx = document.getElementById('ordersChart').getContext('2d');
+            const chart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'],
+                    datasets: [{
+                        label: 'Vêtements traités',
+                        data: [120, 135, 147, 98, 165, 75],
+                        backgroundColor: 'rgba(225, 237, 3, 0.938)',
+                        borderColor: 'rgba(74, 111, 165, 0.7)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        title: {
+                            display: true,
+                            text: 'Activité hebdomadaire',
+                            font: {
+                                size: 13
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Nombre de vêtements'
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Mise à jour dynamique des données (simulation)
+            setInterval(() => {
+                const randomIncrement = Math.floor(Math.random() * 10) - 3;
+                const statCard = document.querySelector('.stat-card:nth-child(1) .value');
+                const currentValue = parseInt(statCard.textContent);
+                statCard.textContent = Math.max(0, currentValue + randomIncrement);
+            }, 5000);
+        });
+    </script>
 </body>
+
 </html>

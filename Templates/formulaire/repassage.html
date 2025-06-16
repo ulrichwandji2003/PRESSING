@@ -8,7 +8,7 @@
 
 
 <body>
-    <div class="form-container" style="">
+    <div class="form-container" >
         <h2>Demande de Repassage</h2>
 
         <form id="repassageForm" method="POST">
@@ -67,8 +67,11 @@
                 <textarea id="description" name="description" rows="3"></textarea>
             </div>
 
-            <!-- <div id="totalPrice">Prix Total : 0 XAF</div> -->
-            <input type="text" id="totalPrice" name="prix_total" value="Prix Total : 0 XAF" readonly>
+            <div class="form-group">
+                <label for="quantite">Prix Total</label>
+                <input type="text" id="totalPrice" name="prix_total" value="0 XAF" readonly>
+            </div>
+            
 
 
             <button type="submit">Soumettre</button>
@@ -123,7 +126,7 @@
 
                 const total = prixUnitaire + 350;
 
-                totalPriceElement.value = `Prix Total : ${total.toFixed(2)} XAF`;
+                totalPriceElement.value = `${total.toFixed(2)}`;
             }
 
 

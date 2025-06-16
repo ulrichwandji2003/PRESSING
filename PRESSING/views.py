@@ -5,11 +5,11 @@ from AUTH.models import UserProfile
 from django.contrib.auth.models import User
 from .models import Donation, Repassage, Blanchissage
 from django.contrib import messages
-from .models import Message
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 from cinetpay_sdk.s_d_k import Cinetpay
 import json
+from django.db.models import Sum
 from django.contrib.auth.decorators import login_required
 
 
@@ -20,12 +20,34 @@ def dashboard(request):
     repass = Repassage.objects.all()
     blan = Blanchissage.objects.all()
     lavage = Donation.objects.all()
+
+    total_donation = Donation.objects.aggregate(total=Sum('prix_total'))['total'] or 0
+    total_repassage = Repassage.objects.aggregate(total=Sum('prix_total'))['total'] or 0
+    total_blanchissage = Blanchissage.objects.aggregate(total=Sum('prix_total'))['total'] or 0
+    total_general = total_donation + total_repassage + total_blanchissage
+    
+    nb_clients = UserProfile.objects.count()
+
+    nb_donations = Donation.objects.count()
+    nb_repassages = Repassage.objects.count()
+    nb_blanchissages = Blanchissage.objects.count()
+    nb_total= nb_donations + nb_repassages + nb_blanchissages
+
+    donation_waiting = Donation.objects.filter(statut="En File d'Attente").count()
+    repassage_waiting = Repassage.objects.filter(statut="En File d'Attente").count()
+    blanchissage_waiting = Blanchissage.objects.filter(statut="En File d'Attente").count()
+    total_waiting = donation_waiting + repassage_waiting + blanchissage_waiting
+
     context = {
-       'dashboard' : dashboard,
-       'repass' : repass,
-       'blan' : blan,
-       'lavage' : lavage,  
-       }
+        'total_waiting': total_waiting,
+        'nb_clients': nb_clients,
+        'total_general': total_general,
+        'dashboard' : dashboard,
+        'nb_total' : nb_total,
+        'repass' : repass,
+        'blan' : blan,
+        'lavage' : lavage,  
+    }
     return render(request, "dashboard/dashboard.html",context)
 
 
@@ -85,6 +107,56 @@ def formulaire(request):
         )
         donation.save()
         messages.success(request, 'Votre don a été enregistré avec succès !')
+
+        payload = {
+            "apikey": "17680790006817e2ec364763.78554948",
+            "site_id": "105894088",
+            "transaction_id": "TXN123456789",  # Génère dynamiquement en pratique
+            "amount":1000,
+            "currency": "XAF",
+            "mode": 'PRODUCTION',
+            "alternative_currency": "",
+            "description": "TEST INTEGRATION",
+            "customer_id": "172",
+            "customer_name": "KOUADIO",
+            "customer_surname": "Francisse",
+            "customer_email": "harrissylver@gmail.com",
+            "customer_phone_number": "+225004315545",
+            "customer_address": "Antananarivo",
+            "customer_city": "Antananarivo",
+            "customer_country": "CM",
+            "customer_state": "CM",
+            "customer_zip_code": "065100",
+            "notify_url": "https://127.0.0.1:8000/payment/notify",
+            "return_url": "http://127.0.0.1:8000/payment/return",
+            "channels": "ALL",
+            "lang": "FR",
+        }
+
+        headers = {
+            'Content-Type': 'application/json'
+        }
+
+        response = requests.post(
+            'https://api-checkout.cinetpay.com/v2/payment',
+            headers=headers,
+            data=json.dumps(payload)
+        )
+
+        print("Réponse CinetPay:", response.status_code, response.text)
+
+        # Traitement de la réponse
+        if response.status_code == 200:
+            result = response.json()
+            if result.get('code') == '201':
+                # Redirection vers l'URL de paiement
+                return redirect(result['data']['payment_url'])
+                
+            else:
+                
+                return JsonResponse({'error': result.get('message')})
+        else:
+            return JsonResponse({'error': 'Erreur de communication avec CinetPay'})
 
 
     return render(request, "formulaire/formulaire.html")
@@ -153,7 +225,6 @@ def repassage(request):
             'Content-Type': 'application/json'
         }
 
-        # Envoi de la requête vers CinetPay
         response = requests.post(
             'https://api-checkout.cinetpay.com/v2/payment',
             headers=headers,
@@ -211,6 +282,58 @@ def blanchissage(request):
         messages.success(request, 'Votre don a été enregistré avec succès !')
 
 
+
+        payload = {
+            "apikey": "17680790006817e2ec364763.78554948",
+            "site_id": "105894088",
+            "transaction_id": "TXN123456789",  # Génère dynamiquement en pratique
+            "amount":1000,
+            "currency": "XAF",
+            "mode": 'PRODUCTION',
+            "alternative_currency": "",
+            "description": "TEST INTEGRATION",
+            "customer_id": "172",
+            "customer_name": "KOUADIO",
+            "customer_surname": "Francisse",
+            "customer_email": "harrissylver@gmail.com",
+            "customer_phone_number": "+225004315545",
+            "customer_address": "Antananarivo",
+            "customer_city": "Antananarivo",
+            "customer_country": "CM",
+            "customer_state": "CM",
+            "customer_zip_code": "065100",
+            "notify_url": "https://127.0.0.1:8000/payment/notify",
+            "return_url": "http://127.0.0.1:8000/payment/return",
+            "channels": "ALL",
+            "lang": "FR",
+        }
+
+        headers = {
+            'Content-Type': 'application/json'
+        }
+
+        response = requests.post(
+            'https://api-checkout.cinetpay.com/v2/payment',
+            headers=headers,
+            data=json.dumps(payload)
+        )
+
+        print("Réponse CinetPay:", response.status_code, response.text)
+
+        # Traitement de la réponse
+        if response.status_code == 200:
+            result = response.json()
+            if result.get('code') == '201':
+                # Redirection vers l'URL de paiement
+                return redirect(result['data']['payment_url'])
+                
+            else:
+                
+                return JsonResponse({'error': result.get('message')})
+        else:
+            return JsonResponse({'error': 'Erreur de communication avec CinetPay'})
+
+
     return render(request, "formulaire/blanchissage.html")
 
 
@@ -253,12 +376,12 @@ def paiement(request):
 def lessivage(request):
 
     if request.method == 'POST':
-        for repasse in Donation.objects.all():
-            statut_key = f"statut_{repasse.id}"
+        for lessive in Donation.objects.all():
+            statut_key = f"statut_{lessive.id}"
             nouveau_statut = request.POST.get(statut_key)
-            if nouveau_statut and repasse.statut != nouveau_statut:
-                repasse.statut = nouveau_statut
-                repasse.save()
+            if nouveau_statut and lessive.statut != nouveau_statut:
+                lessive.statut = nouveau_statut
+                lessive.save()
         return redirect('lessivage')
     
     lessive = Donation.objects.all()
@@ -271,12 +394,12 @@ def lessivage(request):
 def blanchi(request):
 
     if request.method == 'POST':
-        for repasse in Blanchissage.objects.all():
-            statut_key = f"statut_{repasse.id}"
+        for blanchire in Blanchissage.objects.all():
+            statut_key = f"statut_{blanchire.id}"
             nouveau_statut = request.POST.get(statut_key)
-            if nouveau_statut and repasse.statut != nouveau_statut:
-                repasse.statut = nouveau_statut
-                repasse.save()
+            if nouveau_statut and blanchire.statut != nouveau_statut:
+                blanchire.statut = nouveau_statut
+                blanchire.save()
         return redirect('blanchi')
     
     blanchire = Blanchissage.objects.all()
@@ -306,32 +429,26 @@ def repass(request):
 
 
 
-@login_required
-def envoyer_message(request):
-    if request.method == 'POST':
-        print("Requête POST reçue")
-
-        texte = request.POST.get('texte')
-        receiver_id = request.POST.get('receiver_id')
-        fichier = request.FILES.get('fichier')
-        print(texte)
-        
-        receiver = User.objects.get(id=receiver_id)
-        Message.objects.create(
-            sender=request.user,
-            receiver=receiver,
-            texte=texte,
-            fichier=fichier
-        )
-        return redirect('repass')  # remplace par le nom de ta vue actuelle
-
-    return render(request, "menu/repassage.html")
-
-
-
 def generer_code_unique(prefixe, longueur=5):
     import string
     import random
     caracteres = string.ascii_uppercase + string.digits
     code = ''.join(random.choices(caracteres, k=longueur-1))
     return f"{prefixe}{code}"
+
+
+
+
+def total_prix(request):
+    total_donation = Donation.objects.aggregate(total=Sum('prix_total'))['total'] or 0
+    total_repassage = Repassage.objects.aggregate(total=Sum('prix_total'))['total'] or 0
+    total_blanchissage = Blanchissage.objects.aggregate(total=Sum('prix_total'))['total'] or 0
+    total_general = total_donation + total_repassage + total_blanchissage
+
+    context = {
+        'total_general': total_general,
+        'lavage': Donation.objects.all(),
+        'repass': Repassage.objects.all(),
+        'blan': Blanchissage.objects.all(),
+    }
+    return render(request, 'dashboard/dashboard.html', context)

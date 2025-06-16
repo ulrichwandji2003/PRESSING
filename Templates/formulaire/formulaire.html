@@ -195,8 +195,12 @@
                             <div class="error-message" id="consentError"></div>
                         </div>
 
-                        <!-- <div id="priceSummary" class="price-summary"></div> -->
-                        <input type="text" id="priceSummary" class="price-summary" name="prix_total" readonly>
+                        <div class="form-group">
+                            <label for="quantite">Prix Total</label>
+                            <input type="text" id="priceSummary" class="price-summary" name="prix_total" readonly>
+                        </div>
+                        
+                        
 
                         <div class="form-buttons">
                             <button type="button" id="prevStep3" class="btn btn-secondary">Retour</button>
@@ -338,18 +342,6 @@
 
 
 
-        // Soumission du formulaire avec modal
-        // const donationForm = document.getElementById("donationForm");
-        // donationForm.addEventListener("submit", function (e) {
-        //     e.preventDefault();
-        //     document.getElementById("successModal").style.display = "block";
-        // });
-
-
-
-
-
-
 
         // Fermer la modal
         document.addEventListener("click", (e) => {
@@ -427,7 +419,7 @@
         // Fonction pour afficher le prix dans l'étape de confirmation
         function displayPrice() {
             const price = calculatePrice();
-            document.getElementById("priceSummary").innerHTML = `<h3>Estimation du Prix Total</h3><p>Prix estimé du lavage : <strong>${price} XAF</strong></p>`;
+            document.getElementById("priceSummary").value = `${price}`;
         }
 
         // Gestion de l'étape 3 (Confirmation)

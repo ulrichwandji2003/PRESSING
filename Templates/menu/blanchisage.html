@@ -57,46 +57,58 @@
         <h1>Liste des vêtements à blanchir - Pressing Royal Clean</h1>
     </header>
 
-    <main>
-        <table>
-            <thead>
-                <tr>
-                    <th>CLIENT</th>
-                    <th>TYPE</th>
-                    <th>QUANTITE</th>
-                    <th>PRIX</th>
-                    <th>SERVICE</th>
-                    <th>STATUT</th>
-                </tr>
-            </thead>
-            <tbody>
+    <form action="" method="post">
 
-                {% for blanchire in blanchire %}
-                <tr>
-                    <td>{{blanchire.name}}</td>
-                    <td>{{blanchire.type_Vetement}}</td>
-                    <td>{{blanchire.quantity}}</td>
-                    <td>{{blanchire.prix_total}}</td>
-                    <td>{{blanchire.service}}</td>
-                    <td class="action-buttons">
-                        <select name="statut_{{ repasse.id }}">
-                                <option value="en attente" style="color: red;" {% if repasse.statut == "en attente" %}selected{% endif %}>En
-                                    attente</option>
-                                <option value="traitement" style="color: yellow;" {% if repasse.statut == "traitement" %}selected{% endif %}>
-                                    Traitement</option>
-                                <option value="livreson" style="color: green;" {% if repasse.statut == "livreson" %}selected{% endif %}>Livreson
-                                </option>
-                            </select>
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
+            <main>
+            <table>
+                <thead>
+                    <tr>
+                        <th>CLIENT</th>
+                        <th>TYPE</th>
+                        <th>QUANTITE</th>
+                        <th>PRIX</th>
+                        <th>SERVICE</th>
+                        <th>STATUT</th>
+                    </tr>
+                </thead>
+                <tbody>
 
-        </table>
-        <button type="submit">soumettre</button>
-    </main>
+                    {% for blanchire in blanchire %}
+                    <tr>
+                        <td>{{blanchire.name}}</td>
+                        <td>{{blanchire.type_Vetement}}</td>
+                        <td>{{blanchire.quantity}}</td>
+                        <td>{{blanchire.prix_total}}</td>
+                        <td>{{blanchire.service}}</td>
+                        <td class="action-buttons">
+                                <select name="statut_{{ blanchire.id }}">
+                                    <option value="En Traitement" style="color: red;" {% if blanchire.statut == "En Traitement" %}selected{% endif %}>En Traitement</option>
+                                    <option value="Disponible" style="color: green;" {% if blanchire.statut == "Disponible" %}selected{% endif %}>Disponible
+                                    </option>
+                                    <option value="Livré" style="color: green;" {% if blanchire.statut == "Livré" %}selected{% endif %}>Livré
+                                    </option>
+                                </select>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+            <button type="submit">soumettre</button>
+        </main>
+    </form>
+
+    
 
     <script>
+
+        function ouvrirChat(receiverId) {
+            document.getElementById('chat-box').style.display = 'block';
+            document.getElementById('receiver-id').value = receiverId;
+        }
+        function fermerChat() {
+            document.getElementById('chat-box').style.display = 'none';
+        }
 
     </script>
 

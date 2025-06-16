@@ -26,13 +26,13 @@ class Donation(models.Model):
         ('normal', 'Normal'),
     ])
     consent = models.BooleanField()
-    date = models.DateTimeField(auto_now_add=True)
-    prix_total = models.CharField(default=0)
-    statut = models.CharField(default="en attente")
+    date = models.DateField(auto_now_add=True)
+    prix_total = models.DecimalField(max_digits=10, decimal_places=2)
+    statut = models.CharField(default="En File d'Attente")
     code_unique = models.CharField(max_length=5, default="default=generate_code_unique")
 
     def __str__(self):
-        return f"Donation de {self.name} du {self.date.strftime('%d/%m/%Y')}"
+        return f"Donation de {self.name} du {self.date.strftime('%d/%m/%Y') if self.date else ''}"
 
 
 
@@ -55,13 +55,13 @@ class Repassage(models.Model):
         ('normal', 'Normal'),
     ])
     # consent = models.BooleanField()
-    date = models.DateTimeField(auto_now_add=True)
-    prix_total = models.CharField(default=0)
-    statut = models.CharField(default="en attente")
+    date = models.DateField(auto_now_add=True)
+    prix_total = models.DecimalField(max_digits=10, decimal_places=2)
+    statut = models.CharField(default="En File d'Attente")
     code_unique = models.CharField(max_length=5,default="default=generate_code_unique")
 
     def __str__(self):
-        return f"Repassage de {self.name} du {self.date.strftime('%d/%m/%Y')}"
+        return f"Repassage de {self.name} du {self.date.strftime('%d/%m/%Y') if self.date else ''}"
     
 
 
@@ -83,26 +83,10 @@ class Blanchissage(models.Model):
         ('normal', 'Normal'),
     ], null=False)
     # consent = models.BooleanField()
-    date = models.DateTimeField(auto_now_add=True)
-    prix_total = models.CharField(default=0)
-    statut = models.CharField(default="en attente")
+    date = models.DateField(auto_now_add=True)
+    prix_total = models.DecimalField(max_digits=10, decimal_places=2)
+    statut = models.CharField(default="En File d'Attente")
     code_unique = models.CharField(max_length=5, default="default=generate_code_unique")
 
     def __str__(self):
-        return f"Repassage de {self.name} du {self.date.strftime('%d/%m/%Y')}"
-    
-
-
-
-
-
-
-class Message(models.Model):
-    sender = models.ForeignKey(User, on_delete = models.CASCADE, related_name = 'sent_messages')
-    receiver = models.ForeignKey(User, on_delete=models.CASCADE, related_name='received_messages')
-    texte = models.TextField()
-    fichier = models.FileField(upload_to='messages/', null=True, blank=True)
-    date_envoye = models.DateTimeField(auto_now_add=True)
-
-    def __str__(self):
-        return f"De {self.sender} à {self.receiver}"
+        return f"Repassage de {self.name} du {self.date.strftime('%d/%m/%Y') if self.date else ''}"

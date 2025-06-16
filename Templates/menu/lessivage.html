@@ -56,47 +56,58 @@
     <header>
         <h1>Liste des vêtements à lessiver - Pressing Royal Clean</h1>
     </header>
+    <form action="" method="post">
 
-    <main>
-        <table>
-            <thead>
-                <tr>
-                    <th>CLIENT</th>
-                    <th>TYPE</th>
-                    <th>QUANTITE</th>
-                    <th>PRIX</th>
-                    <th>SERVICE</th>
-                    <th>STATUT</th>
-                </tr>
-            </thead>
-            <tbody>
+        <main>
+            <table>
+                <thead>
+                    <tr>
+                        <th>CLIENT</th>
+                        <th>TYPE</th>
+                        <th>QUANTITE</th>
+                        <th>PRIX</th>
+                        <th>SERVICE</th>
+                        <th>STATUT</th>
+                    </tr>
+                </thead>
+                <tbody>
 
-                {% for lessive in lessive%}
-                <tr>
-                    <td>{{lessive.name}}</td>
-                    <td>{{lessive.Clothing_types}}</td>
-                    <td>{{lessive.quantity}}</td>
-                    <td>{{lessive.prix_total}}</td>
-                    <td>{{lessive.service}}</td>
-                    <td class="action-buttons">
-                        <select name="statut_{{ repasse.id }}">
-                                <option value="en attente" style="color: red;" {% if repasse.statut == "en attente" %}selected{% endif %}>En
-                                    attente</option>
-                                <option value="traitement" style="color: yellow;" {% if repasse.statut == "traitement" %}selected{% endif %}>
-                                    Traitement</option>
-                                <option value="livreson" style="color: green;" {% if repasse.statut == "livreson" %}selected{% endif %}>Livreson
-                                </option>
-                            </select>
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
+                    {% for lessive in lessive %}
+                    <tr>
+                        <td>{{lessive.name}}</td>
+                        <td>{{lessive.Clothing_types}}</td>
+                        <td>{{lessive.quantity}}</td>
+                        <td>{{lessive.prix_total}}</td>
+                        <td>{{lessive.service}}</td>
+                        <td class="action-buttons">
+                            <select name="statut_{{ lessive.id }}">
+                                    <option value="En Traitement" style="color: red;" {% if lessive.statut == "En Traitement" %}selected{% endif %}>En Traitement</option>
+                                    <option value="Disponible" style="color: green;" {% if lessive.statut == "Disponible" %}selected{% endif %}>Disponible
+                                    </option>
+                                    <option value="Livré" style="color: green;" {% if lessive.statut == "Livré" %}selected{% endif %}>Livré
+                                    </option>
+                                </select>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
 
-        </table>
-        <button type="submit">soumettre</button>
-    </main>
+            </table>
+            <button type="submit">soumettre</button>
+        </main>
+        
+    </form>
+    
 
-    <script>
+     <script>
+
+        function ouvrirChat(receiverId) {
+    document.getElementById('chat-box').style.display = 'block';
+    document.getElementById('receiver-id').value = receiverId;
+}
+function fermerChat() {
+    document.getElementById('chat-box').style.display = 'none';
+}
 
     </script>
 

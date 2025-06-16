@@ -66,7 +66,11 @@
                 <textarea id="description" name="description" rows="3"></textarea>
             </div>
 
-            <input type="text" id="totalPrice" name="prix_total" value="Prix Total : 0 XAF" readonly>
+            <div class="form-group">
+                <label for="quantite">Prix Total</label>
+                <input type="text" id="totalPrice" name="prix_total" value="Prix Total : 0 XAF" readonly>
+            </div>
+            
 
 
             <button id="payButton">Envoyer la demande</button>
@@ -120,7 +124,7 @@
 
             const total = prixUnitaire += 350;
 
-            document.getElementById('totalPrice').value = `Prix Total : ${total.toFixed(2)} XAF`;
+            document.getElementById('totalPrice').value = `${total.toFixed(2)}`;
         }
 
         // Empêcher l'envoi réel du formulaire pour tester

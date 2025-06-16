@@ -13,8 +13,8 @@ urlpatterns = [
     path('historique',historique,name='historique'),
     path('messagerie',messagerie,name='messagerie'),
     path('paiement',paiement,name='paiement'),
-    path('message',envoyer_message,name='message'),
     path('lessivage',lessivage,name='lessivage'),
     path('blanchi',blanchi,name='blanchi'),
     path('repass',repass,name='repass'),
+    path('total_prix',total_prix,name='total_prix'),
 ]

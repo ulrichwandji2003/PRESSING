@@ -5,4 +5,3 @@ from .models import *
 admin.site.register(Donation)
 admin.site.register(Repassage)
 admin.site.register(Blanchissage)
-admin.site.register(Message)

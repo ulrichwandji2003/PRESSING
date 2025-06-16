@@ -9,6 +9,7 @@
     <title>Nom PRESSING</title>
     <link rel="stylesheet" href="{% static 'css/repassage.css' %}">
     <script src="../static/fontawesome/js/all.min.js"></script>
+    <script src="https://cdn.cinetpay.com/seamless/main.js"></script>
     <script
         src="https://demo.campay.net/sdk/js?app-id=B-ygVr1H-2YMcnzCzmoeYnfz4p8O6PI0lVC-3klc5x9RmReOZQMaHO4_V2lJAty55dp8Mb_F78hvZqrDv58nfA"></script>
     <link rel="stylesheet" href="{% static 'css/formulaire.css' %}">
@@ -1098,19 +1099,19 @@
                 </li>
                 <li class="{% if request.resolver_match.url_name == 'formulaire' %}active{% endif %}">
                     <a href="{% url 'formulaire' %}">
-                        <i class="fas fa-folder" style="margin-right: 10px;"></i>
+                        <i class="fas fa-soap" style="margin-right: 10px;"></i>
                         <span>Netoyage</span>
                     </a>
                 </li>
                 <li class="{% if request.resolver_match.url_name == 'repassage' %}active{% endif %}">
                     <a href="{% url 'repassage' %}">
-                        <i class="fas fa-user-friends" style="margin-right: 10px;"></i>
+                        <i class="fas fa-tshirt" style="margin-right: 10px;"></i>
                         <span>Repassage</span>
                     </a>
                 </li>
                 <li class="{% if request.resolver_match.url_name == 'blanchissage' %}active{% endif %}">
                     <a href="{% url 'blanchissage' %}">
-                        <i class="fas fa-building" style="margin-right: 10px;"></i>
+                        <i class="fas fa-water" style="margin-right: 10px;"></i>
                         <span>Blanchissage</span>
                     </a>
                 </li>
@@ -1122,7 +1123,7 @@
                 </li>
                 <li class="{% if request.resolver_match.url_name == 'messagerie' %}active{% endif %}">
                     <a href="{% url 'messagerie' %}">
-                        <i class="fas fa-cog" style="margin-right: 10px;"></i>
+                        <i class="fas fa-robot" style="margin-right: 10px;"></i>
                         <span>ChatBot</span>
                     </a>
                 </li>
