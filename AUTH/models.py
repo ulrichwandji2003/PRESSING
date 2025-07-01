@@ -11,10 +11,10 @@ class UserProfile(models.Model):
     repassage = models.ForeignKey(Repassage, on_delete=models.CASCADE, null=True, blank=True)
     blanchissage = models.ForeignKey(Blanchissage, on_delete=models.CASCADE, null=True, blank=True)
     user = models.OneToOneField(User, on_delete=models.CASCADE, null=True, blank=True)
-    fullname = models.CharField(max_length=255)
-    email = models.EmailField(unique=True)
+    fullname = models.CharField(max_length=50)
+    email = models.EmailField(max_length=30,unique=True)
     photo = models.ImageField(upload_to='profile_photos/', blank=True, null=True)
-    password = models.CharField(max_length=255)
+    password = models.CharField(max_length=10)
 
     def __str__(self):
         return self.fullname

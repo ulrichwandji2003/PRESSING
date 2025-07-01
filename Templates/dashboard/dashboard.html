@@ -3,6 +3,117 @@
 {% block title %}Dashboard{% endblock %}
 
 {% block content %}
+<style>
+    /* Ajoute ceci dans ton <style> ou dans un fichier CSS */
+    .cache {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 420px;
+        max-width: 95vw;
+        max-height: 85vh;
+        background: #f8fafd;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18), 0 1.5px 6px rgba(0, 0, 0, 0.08);
+        border-radius: 18px;
+        z-index: 9999;
+        display: none;
+        overflow-y: auto;
+        padding: 0 0 18px 0;
+        animation: fadeIn 0.3s;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translate(-50%, -60%);
+        }
+
+        to {
+            opacity: 1;
+            transform: translate(-50%, -50%);
+        }
+    }
+
+    #closeCache {
+        position: absolute;
+        top: 14px;
+        right: 20px;
+        font-size: 2em;
+        color: #333;
+        cursor: pointer;
+        transition: color 0.2s;
+    }
+
+    #closeCache:hover {
+        color: #e74c3c;
+    }
+
+    #detailContent h3 {
+        margin-top: 0;
+        color: #3498db;
+        font-size: 1.4em;
+        margin-bottom: 16px;
+    }
+
+    #detailContent p {
+        margin: 8px 0;
+        font-size: 1.08em;
+        color: #222;
+        border-bottom: 1px solid #f0f0f0;
+        padding-bottom: 4px;
+    }
+
+    #detailContent strong {
+        color: #555;
+    }
+
+    .modal-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        margin: 18px 24px 0 24px;
+    }
+
+    .modal-btn {
+        padding: 8px 22px;
+        border: none;
+        border-radius: 6px;
+        font-size: 1em;
+        cursor: pointer;
+        transition: background 0.2s, color 0.2s;
+    }
+
+    .modal-btn.print {
+        background: #3498db;
+        color: #fff;
+    }
+
+    .modal-btn.print:hover {
+        background: #217dbb;
+    }
+
+    .modal-btn.close {
+        background: #e74c3c;
+        color: #fff;
+
+    }
+
+    .modal-btn {
+        background: #e74c3c;
+        color: #fff;
+        text-decoration: none;
+    }
+
+    .modal-btn.close:hover {
+        background: #c0392b;
+    }
+
+    tbody tr:hover {
+        cursor: pointer;
+        background-color: #217dbb;
+    }
+</style>
 
 
 
@@ -53,7 +164,7 @@
     <div class="card">
         <div class="card-header">
             <div>
-                <h4>En traitement</h4>
+                <h4>En File d'Attente</h4>
             </div>
             <div class="card-icon red">
                 <i class="fas fa-spinner"></i>
@@ -65,6 +176,18 @@
         </div>
     </div>
 </div>
+
+<div class="cache" id="cacheModal">
+    <span id="closeCache"
+        style="position:absolute;top:10px;right:20px;font-size:2em;cursor:pointer;color:black;">&times;</span>
+    <div id="detailContent" style="padding:40px; color:black;"></div>
+    <div class="modal-actions">
+        <a id="printLink" class="modal-btn print" href="#">Imprimer</a>
+        <!-- <button id="printBtn" class="modal-btn print">Imprimer</button> -->
+        <button id="closeBtn" class="modal-btn close">Fermer</button>
+    </div>
+</div>
+
 
 <!-- Recent Orders -->
 <div class="recent-orders">
@@ -85,34 +208,34 @@
         </thead>
         <tbody>
             {% for lavage in lavage %}
-            <tr>
+            <tr class="openCacheBtn" data-pk="{{ lavage.pk }}" data-type="lavage">
                 <td>{{lavage.code_unique}}</td>
                 <td>{{lavage.name}}</td>
                 <td>{{lavage.service}}</td>
                 <td>{{lavage.date}}</td>
-                <td>{{lavage.prix_total}}</td>
+                <td>{{lavage.prix_total}} XAF</td>
                 <td><span class="status completed">{{lavage.statut}}</span></td>
             </tr>
             {% endfor %}
 
             {% for repass in repass %}
-            <tr>
+            <tr class="openCacheBtn" data-pk="{{ repass.pk }}" data-type="repass">
                 <td>{{repass.code_unique}}</td>
                 <td>{{repass.name}}</td>
                 <td>{{repass.service}}</td>
                 <td>{{repass.date}}</td>
-                <td>{{repass.prix_total}}</td>
+                <td>{{repass.prix_total}} XAF</td>
                 <td><span class="status completed">{{repass.statut}}</span></td>
             </tr>
             {% endfor %}
 
             {% for blan in blan %}
-            <tr>
+            <tr class="openCacheBtn" data-pk="{{ blan.pk }}" data-type="blan">
                 <td>{{blan.code_unique}}</td>
-                <td>{{blan.name}}</td>
+                <td>{{ blan.name }}</td>
                 <td>{{blan.service}}</td>
                 <td>{{blan.date}}</td>
-                <td>{{blan.prix_total}}</td>
+                <td>{{blan.prix_total}} XAF</td>
                 <td><span class="status completed">{{blan.statut}}</span></td>
             </tr>
             {% endfor %}
@@ -121,6 +244,50 @@
     </table>
 </div>
 
+<script>
+    document.querySelectorAll('.openCacheBtn').forEach(function (row) {
+        row.addEventListener('click', function () {
+            var pk = this.dataset.pk;
+            var type = this.dataset.type;
+            // Met à jour le lien du bouton Imprimer
+            document.getElementById('printLink').href = `/pressing/imprime/${type}/${pk}/`;
+            // ... le reste de ton code ...
+            fetch('/pressing/commande_json/' + type + '/' + pk + '/')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('detailContent').innerHTML = `
+                    <h3>Détails de la commande</h3>
+                    <p><strong>Code unique :</strong> ${data.code_unique || ''}</p>
+                    <p><strong>Nom :</strong> ${data.name || ''}</p>
+                    <p><strong>Service :</strong> ${data.service || ''}</p>
+                    <p><strong>Date :</strong> ${data.date || ''}</p>
+                    <p><strong>Prix :</strong> ${data.prix_total || ''} XAF</p>
+                    <p><strong>Statut :</strong> ${data.statut || ''}</p>
+                    <p><strong>Tél :</strong> ${data.phone || ''}</p>
+                    <p><strong>Email :</strong> ${data.email || ''}</p>
+                    <p><strong>Adresse :</strong> ${data.address || ''}</p>
+                    <p><strong>Référence :</strong> ${data.pickup_preference || ''}</p>
+                    <p><strong>Type de vêtement :</strong> ${data.type_Vetement || ''}</p>
+                    <p><strong>Quantité :</strong> ${data.quantity || ''}</p>
+                    <p><strong>Description :</strong> ${data.description || ''}</p>
+                    <p><strong>Utilisateur :</strong> ${data.utilisateur || ''}</p>
+                    <p><strong>Consentir :</strong> ${data.consent || ''}</p>
+                    <p><strong>État :</strong> ${data.clothing_types || ''}</p>
+                    <p><strong>Condition :</strong> ${data.condition || ''}</p>
+                `;
+                    document.getElementById('cacheModal').style.display = 'block';
+                });
+        });
+    });
+
+    document.getElementById('closeCache').onclick = function () {
+        document.getElementById('cacheModal').style.display = 'none';
+    };
+    document.getElementById('closeBtn').onclick = function () {
+        document.getElementById('cacheModal').style.display = 'none';
+    };
+
+</script>
 
 
 

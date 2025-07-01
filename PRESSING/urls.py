@@ -16,5 +16,9 @@ urlpatterns = [
     path('lessivage',lessivage,name='lessivage'),
     path('blanchi',blanchi,name='blanchi'),
     path('repass',repass,name='repass'),
+    path('client',client,name='client'),
+    path('stock',stock,name='stock'),
     path('total_prix',total_prix,name='total_prix'),
+    path('imprime/<str:type>/<int:pk>/',imprime,name='imprime'),
+    path('commande_json/<str:type>/<int:pk>/', detail_json, name='detail_json'),
 ]

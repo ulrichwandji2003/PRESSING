@@ -264,6 +264,13 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 30px;
+            position: fixed;
+            margin-top: -10%;
+            z-index: 1000;
+        }
+
+        .top-bar div {
+            margin: 50px;
         }
 
         .top-bar .dashboard-title {
@@ -300,8 +307,7 @@
             gap: 20px;
         }
 
-        .top-bar .date-picker,
-        .top-bar .language-selector {
+        .top-bar .date-picker {
             background-color: var(--card-background);
             border-radius: 10px;
             padding: 10px 15px;
@@ -310,14 +316,12 @@
             box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
         }
 
-        .top-bar .date-picker i,
-        .top-bar .language-selector i {
+        .top-bar .date-picker i {
             color: var(--text-gray);
             margin-right: 8px;
         }
 
-        .top-bar .date-picker span,
-        .top-bar .language-selector span {
+        .top-bar .date-picker span {
             font-weight: 500;
         }
 
@@ -952,21 +956,6 @@
                 width: auto;
             }
 
-            .top-bar .search-box,
-            .top-bar .date-language {
-                width: 100%;
-                margin-top: 15px;
-                justify-content: space-between;
-            }
-
-            .top-bar .search-box input {
-                width: calc(100% - 60px);
-                /* Adjust for icon */
-            }
-
-            .overlay.active {
-                display: block;
-            }
 
             .recruitment-table th,
             .recruitment-table td {
@@ -1127,14 +1116,18 @@
                         <span>ChatBot</span>
                     </a>
                 </li>
+                <hr>
+                <li>
+                    <a href="{% url 'logout_user' %}">
+                        <i class="fas fa-sign-out-alt" style="margin-right: 10px;"></i>
+                        <span style="color: red;">Logout</span>
+                    </a>
+                </li>
             </ul>
         </nav>
-        <div class="logout">
-            <a href="{% url 'logout_user' %}">
-                <i class="fas fa-sign-out-alt" style="margin-right: 10px;"></i>
-                <span>Logout</span>
-            </a>
-        </div>
+        <!-- <div class="logout">
+
+        </div> -->
     </aside>
 
     <div class="main-content">

@@ -81,7 +81,8 @@
                         <td>{{blanchire.prix_total}}</td>
                         <td>{{blanchire.service}}</td>
                         <td class="action-buttons">
-                                <select name="statut_{{ blanchire.id }}">
+                                <select name="statut_{{ blanchire.id }}" style="outline: none;;">
+                                    <option value="En File d'Attente" style="color: red;" {% if blanchire.statut == "En File d'Attente" %}selected{% endif %}>En File d'Attente</option>
                                     <option value="En Traitement" style="color: red;" {% if blanchire.statut == "En Traitement" %}selected{% endif %}>En Traitement</option>
                                     <option value="Disponible" style="color: green;" {% if blanchire.statut == "Disponible" %}selected{% endif %}>Disponible
                                     </option>

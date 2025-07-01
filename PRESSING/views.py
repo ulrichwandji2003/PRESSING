@@ -10,16 +10,38 @@ from django.views.decorators.csrf import csrf_exempt
 from cinetpay_sdk.s_d_k import Cinetpay
 import json
 from django.db.models import Sum
+from django.db.models import Q
 from django.contrib.auth.decorators import login_required
 
 
 # Create your views here.
 @login_required
 def dashboard(request):
+
     dashboard = UserProfile.objects.all()
     repass = Repassage.objects.all()
     blan = Blanchissage.objects.all()
     lavage = Donation.objects.all()
+
+
+    if 'recherche' in request.GET:
+        recherche_term = request.GET['recherche']
+        lavage = Donation.objects.filter(
+            Q(name__icontains=recherche_term) | 
+            Q(code_unique__icontains=recherche_term)
+        )
+        repass = Repassage.objects.filter(
+            Q(name__icontains=recherche_term) | 
+            Q(code_unique__icontains=recherche_term)
+        )
+        blan = Blanchissage.objects.filter(
+            Q(name__icontains=recherche_term) |
+            Q(code_unique__icontains=recherche_term)
+        )
+    else:
+        repass = Repassage.objects.all()
+        blan = Blanchissage.objects.all()
+        lavage = Donation.objects.all()
 
     total_donation = Donation.objects.aggregate(total=Sum('prix_total'))['total'] or 0
     total_repassage = Repassage.objects.aggregate(total=Sum('prix_total'))['total'] or 0
@@ -38,11 +60,12 @@ def dashboard(request):
     blanchissage_waiting = Blanchissage.objects.filter(statut="En File d'Attente").count()
     total_waiting = donation_waiting + repassage_waiting + blanchissage_waiting
 
+
     context = {
         'total_waiting': total_waiting,
         'nb_clients': nb_clients,
         'total_general': total_general,
-        'dashboard' : dashboard,
+        # 'dashboard' : dashboard,
         'nb_total' : nb_total,
         'repass' : repass,
         'blan' : blan,
@@ -65,6 +88,7 @@ def dashboard_client(request):
         return render(request, "dashboard/dashboard_client.html", context)
     else:
         return redirect('login')  # Redirige vers la page de connexion si non authentifié
+
 
 @login_required
 def formulaire(request):
@@ -452,3 +476,66 @@ def total_prix(request):
         'blan': Blanchissage.objects.all(),
     }
     return render(request, 'dashboard/dashboard.html', context)
+
+
+def client(request):
+    return render(request, "menu/client.html")
+
+
+def stock(request):
+    return render(request, "menu/stock.html")
+
+
+# views.py
+from django.http import JsonResponse, Http404
+from .models import Donation
+
+# views.py
+from django.http import JsonResponse, Http404
+from .models import Donation, Repassage, Blanchissage
+from django.contrib.auth.models import User
+
+def detail_json(request, type, pk):
+    if type == "lavage":
+        obj = get_object_or_404(Donation, pk=pk)
+    elif type == "repass":
+        obj = get_object_or_404(Repassage, pk=pk)
+    elif type == "blan":
+        obj = get_object_or_404(Blanchissage, pk=pk)
+    else:
+        return JsonResponse({'error': 'Type inconnu'}, status=400)
+
+    # Pour chaque champ, on vérifie s'il existe, sinon on met une valeur vide
+    data = {
+        'code_unique': getattr(obj, 'code_unique', ''),
+        'name': getattr(obj, 'name', ''),
+        'service': getattr(obj, 'service', ''),
+        'date': str(getattr(obj, 'date', '')),
+        'prix_total': float(getattr(obj, 'prix_total', 0)),
+        'statut': getattr(obj, 'statut', ''),
+        'phone': getattr(obj, 'phone', ''),
+        'email': getattr(obj, 'email', ''),
+        'address': getattr(obj, 'address', ''),
+        'pickup_preference': getattr(obj, 'pickup_preference', ''),
+        'type_Vetement': getattr(obj, 'clothing_types', ''),
+        'quantity': getattr(obj, 'quantity', ''),
+        'description': getattr(obj, 'description', ''),
+        'utilisateur': str(getattr(obj, 'utilisateur', '')),
+        'consent': getattr(obj, 'consent', ''),
+        'clothing_types': getattr(obj, 'clothing_types', ''),
+        'condition': getattr(obj, 'condition', ''),
+    }
+    return JsonResponse(data)
+
+
+
+def imprime(request, type, pk):
+    if type == "lavage":
+        obj = get_object_or_404(Donation, pk=pk)
+    elif type == "repass":
+        obj = get_object_or_404(Repassage, pk=pk)
+    elif type == "blan":
+        obj = get_object_or_404(Blanchissage, pk=pk)
+    else:
+        obj = None
+    return render(request, 'menu/imprime.html', {'commande': obj, 'type': type})

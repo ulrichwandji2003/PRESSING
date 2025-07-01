@@ -257,6 +257,17 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 30px;
+            position: fixed;
+            margin-top: -4%;
+            z-index: 1000;
+            background-color: #dcdcdc;
+            height: 70px;
+            border-radius: 10px;
+
+        }
+
+        .top-bar div {
+            margin: 50px;
         }
 
         .top-bar .dashboard-title {
@@ -302,17 +313,16 @@
             box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
         }
 
-        .top-bar .date-picker i{
+        .top-bar .date-picker i {
             color: var(--text-gray);
             margin-right: 8px;
         }
 
-        .top-bar .date-picker span
-        {
+        .top-bar .date-picker span {
             font-weight: 500;
         }
 
-        
+
         /* Dashboard Cards */
         .dashboard-grid {
             /* display: grid; */
@@ -380,124 +390,6 @@
             padding: 30px;
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
         }
-
-        .chart-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-        }
-
-        .chart-header h3 {
-            font-size: 20px;
-            font-weight: 600;
-        }
-
-        .chart-header .time-period button {
-            background-color: transparent;
-            border: 1px solid var(--border-light);
-            padding: 8px 15px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 14px;
-            color: var(--text-gray);
-            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
-        }
-
-        .chart-header .time-period button:first-child {
-            border-top-right-radius: 0;
-            border-bottom-right-radius: 0;
-            border-right: none;
-        }
-
-        .chart-header .time-period button:last-child {
-            border-top-left-radius: 0;
-            border-bottom-left-radius: 0;
-        }
-
-        .chart-header .time-period button.active {
-            background-color: var(--primary-purple);
-            color: var(--text-light);
-            border-color: var(--primary-purple);
-        }
-
-        .chart-container {
-            display: flex;
-            height: 200px;
-            align-items: flex-end;
-            gap: 15px;
-            padding-bottom: 10px;
-            /* Space for labels */
-            border-bottom: 1px solid var(--border-light);
-            position: relative;
-        }
-
-        .chart-container .y-axis-labels {
-            position: absolute;
-            left: 0;
-            top: 0;
-            height: 100%;
-            width: 40px;
-            /* Space for Y-axis labels */
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            align-items: flex-end;
-            padding-right: 10px;
-            color: var(--text-gray);
-            font-size: 12px;
-        }
-
-        .chart-container .y-axis-labels div:first-child {
-            transform: translateY(50%);
-        }
-
-        /* Adjust top label */
-        .chart-container .y-axis-labels div:last-child {
-            transform: translateY(-50%);
-        }
-
-        /* Adjust bottom label */
-
-
-        .chart-bars-wrapper {
-            display: flex;
-            flex-grow: 1;
-            align-items: flex-end;
-            gap: 15px;
-            padding-left: 40px;
-            /* Offset for Y-axis labels */
-        }
-
-        .chart-bar {
-            width: 30px;
-            background-color: var(--chart-bar-color);
-            border-radius: 5px 5px 0 0;
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            align-items: center;
-            transition: background-color 0.3s ease, height 0.3s ease;
-        }
-
-        .chart-bar.active {
-            background-color: var(--chart-bar-active);
-        }
-
-        .chart-bar .label {
-            position: absolute;
-            top: calc(100% + 5px);
-            /* Position below the bar */
-            font-size: 12px;
-            color: var(--text-gray);
-        }
-
-        .chart-bar.active .label {
-            font-weight: 600;
-            color: var(--primary-purple);
-        }
-
 
         .recruitment-process {
             background-color: var(--card-background);
@@ -811,7 +703,7 @@
 
             .main-content {
                 padding: 20px;
-            
+
             }
         }
 
@@ -1116,14 +1008,18 @@
                         <span>ChatBot</span>
                     </a>
                 </li>
+                <hr>
+                <li>
+                    <a href="{% url 'logout_user' %}">
+                        <i class="fas fa-sign-out-alt" style="margin-right: 10px;"></i>
+                        <span style="color: red;">Logout</span>
+                    </a>
+                </li>
             </ul>
         </nav>
-        <div class="logout">
-            <a href="{% url 'logout_user' %}">
-                <i class="fas fa-sign-out-alt" style="margin-right: 10px;"></i>
-                <span>Logout</span>
-            </a>
-        </div>
+        <!-- <div class="logout">
+
+        </div> -->
     </aside>
 
     <div class="main-content">
@@ -1141,7 +1037,7 @@
             </div>
         </header>
 
-        <div class="dashboard-grid">
+        <div class="dashboard-grid" style="margin-top: 30px;">
             <div class="main-dashboard-area">
                 <section class="greeting-card">
                     <div class="text-content">
@@ -1164,8 +1060,10 @@
                                 <th>Service</th>
                                 <th>Quantite</th>
                                 <th>Mode</th>
+                                <th>Date</th>
+                                <th>Prix</th>
                                 <th>Status</th>
-                                
+
                             </tr>
                         </thead>
                         <tbody>
@@ -1179,10 +1077,12 @@
                                     <td>{{repass.service}}</td>
                                     <td>{{repass.quantity}}</td>
                                     <td>{{repass.pickup_preference}}</td>
+                                    <td><span class="status-badge interview">{{repass.date}}</span></td>
+                                    <td><span class="status-badge interview">{{repass.prix_total}}</span></td>
                                     <td><span class="status-badge interview">{{repass.statut}}</span></td>
-                                    <td>
+                                    <!-- <td>
                                         <button><i class="fas fa-ellipsis-h"></i></button>
-                                    </td>
+                                    </td> -->
                                 </tr>
 
                                 {% endfor %}
@@ -1192,14 +1092,16 @@
                                     <td>
                                         <span>{{blanch.code_unique}}</span>
                                     </td>
-                                    
+
                                     <td>{{blanch.service}}</td>
                                     <td>{{blanch.quantity}}</td>
                                     <td>{{blanch.pickup_preference}}</td>
+                                    <td><span class="status-badge interview">{{blanch.date}}</span></td>
+                                    <td><span class="status-badge interview">{{blanch.prix_total}} XAF</span></td>
                                     <td><span class="status-badge interview">{{blanch.statut}}</span></td>
-                                    <td>
+                                    <!-- <td>
                                         <button><i class="fas fa-ellipsis-h"></i></button>
-                                    </td>
+                                    </td> -->
                                 </tr>
 
                                 {% endfor %}
@@ -1209,14 +1111,16 @@
                                     <td>
                                         <span>{{pro.code_unique}}</span>
                                     </td>
-                                    
+
                                     <td>{{pro.service}}</td>
                                     <td>{{pro.quantity}}</td>
                                     <td>{{pro.pickup_preference}}</td>
+                                    <td><span class="status-badge interview">{{pro.date}}</span></td>
+                                    <td><span class="status-badge interview">{{pro.prix_total}}</span></td>
                                     <td><span class="status-badge interview">{{pro.statut}}</span></td>
-                                    <td>
+                                    <!-- <td>
                                         <button><i class="fas fa-ellipsis-h"></i></button>
-                                    </td>
+                                    </td> -->
                                 </tr>
 
                                 {% endfor %}

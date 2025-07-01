@@ -28,7 +28,7 @@
       /* Lighter orange for bars */
       --chart-bar-active: var(--primary-purple);
       /* Purple for active bars */
-      --sidebar-width: 200px;
+      --sidebar-width: 180px;
       --sidebar-collapsed-width: 80px;
     }
 
@@ -248,7 +248,7 @@
     .main-content {
       flex-grow: 1;
       padding: 30px;
-      margin-left: var(--sidebar-width);
+      margin-left: 150px;
       transition: margin-left 0.3s ease;
     }
 
@@ -262,6 +262,13 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 30px;
+      position: fixed;
+      margin-top: -10%;
+      z-index: 1000;
+    }
+
+    .top-bar div {
+      margin: 50px;
     }
 
     .top-bar .dashboard-title {
@@ -298,8 +305,7 @@
       gap: 20px;
     }
 
-    .top-bar .date-picker,
-    .top-bar .language-selector {
+    .top-bar .date-picker {
       background-color: var(--card-background);
       border-radius: 10px;
       padding: 10px 15px;
@@ -308,14 +314,12 @@
       box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
     }
 
-    .top-bar .date-picker i,
-    .top-bar .language-selector i {
+    .top-bar .date-picker i {
       color: var(--text-gray);
       margin-right: 8px;
     }
 
-    .top-bar .date-picker span,
-    .top-bar .language-selector span {
+    .top-bar .date-picker span {
       font-weight: 500;
     }
 
@@ -856,7 +860,7 @@
       }
 
       .main-content {
-        margin-left: var(--sidebar-collapsed-width);
+        /* margin-left: 100px; */
         padding: 20px;
       }
 
@@ -937,7 +941,7 @@
 
       .main-content {
         margin-left: 0;
-        padding: 15px;
+        padding: 35px 65px 0 35px;
       }
 
       .top-bar {
@@ -950,21 +954,6 @@
         width: auto;
       }
 
-      .top-bar .search-box,
-      .top-bar .date-language {
-        width: 100%;
-        margin-top: 15px;
-        justify-content: space-between;
-      }
-
-      .top-bar .search-box input {
-        width: calc(100% - 60px);
-        /* Adjust for icon */
-      }
-
-      .overlay.active {
-        display: block;
-      }
 
       .recruitment-table th,
       .recruitment-table td {
@@ -1071,6 +1060,7 @@
         display: block;
       }
     }
+
 
 
 
@@ -1203,13 +1193,17 @@
             <span>ChatBot</span>
           </a>
         </li>
+        <hr>
+        <li>
+          <a href="{% url 'logout_user' %}">
+            <i class="fas fa-sign-out-alt" style="margin-right: 10px;"></i>
+            <span style="color: red;">Logout</span>
+          </a>
+        </li>
       </ul>
     </nav>
     <div class="logout">
-      <a href="{% url 'logout_user' %}">
-        <i class="fas fa-sign-out-alt" style="margin-right: 10px;"></i>
-        <span>Logout</span>
-      </a>
+
     </div>
   </aside>
 

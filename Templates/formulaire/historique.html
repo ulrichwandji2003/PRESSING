@@ -14,7 +14,7 @@
   }
 
   .container {
-    margin-top: -25% !important;
+    margin-top: -15% !important;
     max-width: 800px !important;
     margin: 50px auto;
     background: #fff;
@@ -136,20 +136,20 @@
           <th>Date</th>
           <th>Vêtements</th>
           <th>Service</th>
-          <th>État</th>
+          <th>Quantite</th>
+          <th>Montant</th>
           <th>Statut</th>
-          <th>Montant (€)</th>
         </tr>
       </thead>
 
       {% for repassage in repassage %}
       <tr>
-        <td>Date{{ repassage.name }}</td>
-        <td>Vêtements{{ repassage.telephone }}</td>
-        <td>{{ repassage.description }}</td>
-        <td>État</td>
-        <td style="color: red;">{{ repassage.statut }}</td>
-        <td>{{ repassage.prix_total }}</td>
+        <td>{{ repassage.date }}</td>
+        <td>{{ repassage.type_Vetement }}</td>
+        <td>{{ repassage.service }}</td>
+        <td>{{ repassage.quantity }}</td>
+        <td style="color: red;">{{ repassage.prix_total }} XAF</td>
+        <td>{{ repassage.statut }}</td>
       </tr>
       {% endfor %}
 
