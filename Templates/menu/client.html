@@ -4,8 +4,90 @@
 
 {% block content %}
 
+<style>
+    body {
+        background: #f7fafd;
+        font-family: 'Segoe UI', Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+    }
+
+    table {
+        width: 90%;
+        margin: 40px auto;
+        border-collapse: separate;
+        border-spacing: 0;
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 4px 24px rgba(33, 147, 176, 0.10);
+        overflow: hidden;
+    }
+
+    th {
+        /* background: linear-gradient(90deg, #2193b0 0%, #6dd5ed 100%); */
+        color: #fff;
+        font-weight: 600;
+        font-size: 0.8em;
+        letter-spacing: 0.5px;
+        padding: 18px 14px;
+        border-bottom: 1px solid #e0eafc;
+        text-align: left;
+    }
+
+    tr {
+        transition: background 0.2s;
+    }
+
+    tr:hover {
+        background: #e0f7fa;
+    }
+
+    img {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid #e0eafc;
+        background: #f7fafd;
+    }
+
+    @media (max-width: 700px) {
+        table {
+            width: 98%;
+            font-size: 0.98em;
+        }
+
+        th {
+            padding: 10px 6px;
+        }
+    }
+</style>
+
 <body>
-    
+
+
+    <table>
+        <thead>
+            {% for client in client %}
+            <tr>
+                <th>
+                    {% if client.photo %}
+                    <img src="{{ client.photo.url }}" alt="photo" style="width:50px; height:50px; border-radius:50%;">
+                    {% else %}
+                    <img src="../../media/img/profil.jpg" alt="photo"
+                        style="width:50px; height:50px; border-radius:50%;">
+                    {% endif %}
+                </th>
+                <th>{{client.fullname}}</th>
+                <th>{{client.email}}</th>
+                <th>{{client.password}}</th>
+            </tr>
+            {% endfor %}
+        </thead>
+
+    </table>
+
+
 </body>
 
 

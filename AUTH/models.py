@@ -13,7 +13,7 @@ class UserProfile(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, null=True, blank=True)
     fullname = models.CharField(max_length=50)
     email = models.EmailField(max_length=30,unique=True)
-    photo = models.ImageField(upload_to='profile_photos/', blank=True, null=True)
+    photo = models.ImageField(upload_to='profil/', blank=True, null=True,default="profil/photo.jpg")
     password = models.CharField(max_length=10)
 
     def __str__(self):

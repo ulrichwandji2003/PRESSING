@@ -5,56 +5,124 @@
 {% block content %}
 
 
-<style>
+
+
+<body>
+
+    <style>
+    body {
+        background: #f7fafd;
+    }
+
     header {
-        background-color: #2c3e50;
+        background: linear-gradient(90deg, #6dd5ed 0%, #2193b0 100%);
         color: white;
-        padding: 20px;
+        padding: 32px 0 24px 0;
         text-align: center;
+        border-radius: 0 0 18px 18px;
+        box-shadow: 0 2px 12px rgba(33,147,176,0.08);
+        margin-bottom: 30px;
     }
 
     h1 {
         margin: 0;
+        font-size: 2.1em;
+        letter-spacing: 1px;
+        font-weight: 600;
     }
 
-    main {
-        padding: 30px;
-    }
 
     table {
         width: 100%;
-        border-collapse: collapse;
-        background: white;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-        border-radius: 8px;
+        border-collapse: separate;
+        border-spacing: 0;
+        background: #fff;
+        box-shadow: 0 4px 24px rgba(33,147,176,0.10);
+        border-radius: 16px;
         overflow: hidden;
+        margin-bottom: 30px;
+        transition: box-shadow 0.2s;
     }
 
-    th,
-    td {
-        padding: 15px;
+    th, td {
+        padding: 18px 14px;
         text-align: left;
-        border-bottom: 1px solid #ddd;
+        font-size: 0.8em;
+        border-bottom: 1px solid #f0f4f8;
+        transition: background 0.2s;
     }
 
     th {
-        background-color: #34495e;
-        color: white;
+        background: linear-gradient(90deg, #2193b0 0%, #6dd5ed 100%);
+        color: #fff;
+        font-weight: 600;
+        border-bottom: 2px solid #e0eafc;
+        font-size: 1.1em;
+        letter-spacing: 0.5px;
     }
 
+    tr:last-child td {
+        border-bottom: none;
+    }
+
+    tbody tr {
+        transition: background 0.2s, transform 0.15s;
+        cursor: pointer;
+    }
+
+    tbody tr:hover {
+        background: #e0f7fa;
+        transform: scale(1.01);
+        box-shadow: 0 2px 8px rgba(33,147,176,0.08);
+    }
+
+    select {
+        /* padding: 6px 12px; */
+        border-radius: 6px;
+        border: 1px solid #b2ebf2;
+        background: #f0faff;
+        color: #2193b0;
+        font-weight: 500;
+        outline: none;
+        transition: border 0.2s;
+    }
+    select:focus {
+        border: 1.5px solid #2193b0;
+        background: #e0f7fa;
+    }
 
     .total {
         text-align: right;
         font-size: 1.2em;
         margin-top: 20px;
+        color: #2193b0;
+        font-weight: 600;
+    }
+
+    .submit {
+        background: linear-gradient(90deg, #2193b0 0%, #6dd5ed 100%);
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        padding: 12px 32px;
+        font-size: 1.1em;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 2px 8px rgba(33,147,176,0.10);
+        transition: background 0.2s, transform 0.15s;
+        margin-top: 18px;
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .submit:hover {
+        background: linear-gradient(90deg, #6dd5ed 0%, #2193b0 100%);
+        transform: scale(1.03);
     }
 </style>
-</head>
-
-<body>
 
     <header>
-        <h1>Liste des vêtements à blanchir - Pressing Royal Clean</h1>
+        <h1>Liste des vêtements à blanchir</h1>
     </header>
 
     <form action="" method="post">
@@ -63,10 +131,12 @@
             <table>
                 <thead>
                     <tr>
+                        <th>CODE</th>
                         <th>CLIENT</th>
                         <th>TYPE</th>
                         <th>QUANTITE</th>
                         <th>PRIX</th>
+                        <th>PREFERENCE</th>
                         <th>SERVICE</th>
                         <th>STATUT</th>
                     </tr>
@@ -75,13 +145,15 @@
 
                     {% for blanchire in blanchire %}
                     <tr>
+                        <td>{{blanchire.code_unique}}</td>
                         <td>{{blanchire.name}}</td>
                         <td>{{blanchire.type_Vetement}}</td>
                         <td>{{blanchire.quantity}}</td>
                         <td>{{blanchire.prix_total}}</td>
                         <td>{{blanchire.service}}</td>
+                        <td>{{blanchire.pickup_preference}}</td>
                         <td class="action-buttons">
-                                <select name="statut_{{ blanchire.id }}" style="outline: none;;">
+                            <select name="statut_{{ blanchire.id }}">
                                     <option value="En File d'Attente" style="color: red;" {% if blanchire.statut == "En File d'Attente" %}selected{% endif %}>En File d'Attente</option>
                                     <option value="En Traitement" style="color: red;" {% if blanchire.statut == "En Traitement" %}selected{% endif %}>En Traitement</option>
                                     <option value="Disponible" style="color: green;" {% if blanchire.statut == "Disponible" %}selected{% endif %}>Disponible
@@ -95,7 +167,7 @@
                 </tbody>
 
             </table>
-            <button type="submit">soumettre</button>
+            <button type="submit" class="submit">soumettre</button>
         </main>
     </form>
 

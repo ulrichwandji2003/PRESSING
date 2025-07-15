@@ -17,7 +17,7 @@ def inscription(request):
             messages.error(request, "Cet email est déjà utilisé.")
             return render(request, "couverture/inscription.html")
         print(fullname, email, password)
-        # Créer un nouvel utilisateur
+  
         UserProfile.objects.create(
             fullname=fullname,
             email=email,

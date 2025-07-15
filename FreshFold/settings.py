@@ -88,20 +88,20 @@ DATABASES = {
 }
 
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'FreshFold',          # Nom de votre base
-        'USER': 'root',        # Utilisateur MySQL
-        'PASSWORD': '',
-        'HOST': '127.0.0.1',          # Ou '127.0.0.1'
-        'PORT': 3306,               # Port par défaut de MySQL
-        'OPTIONS': {
-            'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",  # Évite les avertissements
-            'charset': 'utf8mb4',    # Encodage étendu (émojis, etc.)
-        },
-    }
-}
+# DATABASES = {
+#     'default': {
+#         'ENGINE': 'django.db.backends.mysql',
+#         'NAME': 'FreshFold',          # Nom de votre base
+#         'USER': 'root',        # Utilisateur MySQL
+#         'PASSWORD': '',
+#         'HOST': '127.0.0.1',          # Ou '127.0.0.1'
+#         'PORT': 3306,               # Port par défaut de MySQL
+#         'OPTIONS': {
+#             'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",  # Évite les avertissements
+#             'charset': 'utf8mb4',    # Encodage étendu (émojis, etc.)
+#         },
+#     }
+# }
 
 
 AUTH_PASSWORD_VALIDATORS = [

@@ -5,6 +5,114 @@
 {% block content %}
 
 
+<style>
+.form-container {
+    background: #fff;
+    max-width: 480px;
+    margin: 40px auto 32px auto;
+    padding: 36px 32px 28px 32px;
+    border-radius: 18px;
+    box-shadow: 0 8px 32px rgba(33,147,176,0.13), 0 1.5px 6px rgba(33,147,176,0.08);
+    transition: box-shadow 0.2s;
+    position: relative;
+}
+
+.form-container h2 {
+    text-align: center;
+    color: #ffffff;
+    margin-bottom: 28px;
+    font-size: 1.7em;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 7px;
+    color: #217dbb;
+    font-weight: 600;
+    font-size: 1.08em;
+    letter-spacing: 0.5px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid #e0eafc;
+    border-radius: 8px;
+    background: #f7fafd;
+    font-size: 1.08em;
+    color: #222;
+    transition: border 0.2s, box-shadow 0.2s;
+    outline: none;
+    margin-top: 2px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border: 1.5px solid #2193b0;
+    box-shadow: 0 0 0 2px #e0f7fa;
+    background: #e0f7fa;
+}
+
+button[type="submit"] {
+    width: 100%;
+    background: linear-gradient(90deg, #2193b0 0%, #6dd5ed 100%);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 14px 0;
+    font-size: 1.15em;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(33,147,176,0.10);
+    transition: background 0.2s, transform 0.15s;
+    margin-top: 10px;
+}
+
+button[type="submit"]:hover {
+    background: linear-gradient(90deg, #6dd5ed 0%, #2193b0 100%);
+    transform: scale(1.03);
+}
+
+.info, .success, .failure {
+    display: block;
+    margin-top: 18px;
+    padding: 10px 14px;
+    border-radius: 7px;
+    font-size: 1em;
+    text-align: center;
+}
+
+.info {
+    background: #e3f7fc;
+    color: #2193b0;
+}
+
+.success {
+    background: #e6f9ec;
+    color: #27ae60;
+}
+
+.failure {
+    background: #fdeaea;
+    color: #e74c3c;
+}
+
+.required {
+    color: #e74c3c;
+    font-weight: bold;
+}
+</style>
+
+
 <body>
 
     <div class="form-container">
@@ -73,7 +181,7 @@
             
 
 
-            <button id="payButton">Envoyer la demande</button>
+            <button id="payButton" type="submit">Envoyer la demande</button>
             <div class="success-message" id="successMessage">Votre demande a été envoyée avec succès !</div>
         </form>
     </div>

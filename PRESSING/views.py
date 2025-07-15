@@ -369,15 +369,14 @@ def suivie(request):
 @login_required
 def historique(request):
         
-    donations = Donation.objects.filter(utilisateur=request.user)
+    donation = Donation.objects.filter(utilisateur=request.user)
     repassage = Repassage.objects.filter(utilisateur=request.user)
-    blanchissages = Blanchissage.objects.filter(utilisateur=request.user)
+    blanchissage = Blanchissage.objects.filter(utilisateur=request.user)
 
-    # Préparer le contexte pour le template
     context = {
-        'donations': donations,
+        'donation' : donation,
         'repassage': repassage,
-        'blanchissages': blanchissages,
+        'blanchissage': blanchissage,
     }
 
     return render(request, "formulaire/historique.html",context)
@@ -408,7 +407,15 @@ def lessivage(request):
                 lessive.save()
         return redirect('lessivage')
     
-    lessive = Donation.objects.all()
+    if 'recherche' in request.GET:
+        recherche_term = request.GET['recherche']
+        lessive = Donation.objects.filter(
+            Q(name__icontains=recherche_term) |
+            Q(code_unique__icontains=recherche_term)
+        )
+    else:
+        lessive = Donation.objects.all()
+
     context = {
        'lessive' : lessive,
     }
@@ -426,7 +433,15 @@ def blanchi(request):
                 blanchire.save()
         return redirect('blanchi')
     
-    blanchire = Blanchissage.objects.all()
+    if 'recherche' in request.GET:
+        recherche_term = request.GET['recherche']
+        blanchire = Blanchissage.objects.filter(
+            Q(name__icontains=recherche_term) |
+            Q(code_unique__icontains=recherche_term)
+        )
+    else:
+        blanchire = Blanchissage.objects.all()
+
     context = {
        'blanchire' : blanchire,
     }
@@ -444,7 +459,15 @@ def repass(request):
                 repasse.save()
         return redirect('repass')
     
-    repasse = Repassage.objects.all()
+    if 'recherche' in request.GET:
+        recherche_term = request.GET['recherche']
+        repasse = Repassage.objects.filter(
+            Q(name__icontains=recherche_term) |
+            Q(code_unique__icontains=recherche_term)
+        )
+    else:
+        repasse = Repassage.objects.all()
+
     context = {
        'repasse' : repasse,
     }
@@ -479,7 +502,12 @@ def total_prix(request):
 
 
 def client(request):
-    return render(request, "menu/client.html")
+
+    client = UserProfile.objects.all()
+    context = {
+        'client': client,
+    }
+    return render(request, "menu/client.html",context)
 
 
 def stock(request):
@@ -539,3 +567,4 @@ def imprime(request, type, pk):
     else:
         obj = None
     return render(request, 'menu/imprime.html', {'commande': obj, 'type': type})
+

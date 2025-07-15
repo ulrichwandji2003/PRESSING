@@ -1,11 +1,20 @@
 {% extends "base.html" %}
 
-{% block title %}Dashboard{% endblock %}
+{% block title %}Impression{% endblock %}
 
 {% block content %}
+{% load static %}
+
+<script src="{% static 'fontawesome/js/all.min.js' %}"></script>
+
 
 <style>
     @media print {
+        * {
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+
         body * {
             visibility: hidden;
         }
@@ -26,120 +35,130 @@
             box-shadow: none;
         }
 
+
+        div .bacc{
+            background-color: #2c3e50 !important;
+        }
+
         button {
             display: none;
         }
     }
 </style>
 
-<form action="" method="get">
+<body>
+    
 
-    {% csrf_token %}
+        <form action="" method="get">
 
-    <div class="print-box"
-        style="width: 210mm; min-height: 280mm; margin: 0 auto; padding: 25px; background: linear-gradient(to bottom, #f8f9fa, #e9ecef); border-radius: 10px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; box-shadow: 0 0 20px rgba(0,0,0,0.15); position: relative; border: 1px solid #dee2e6;">
+        
 
-        <!-- En-tête avec logo et titre -->
-        <div
-            style="background: #2c3e50; color: white; padding: 20px; border-radius: 8px; margin-bottom: 30px; text-align: center;">
-            <h1 style="margin: 0; font-size: 28px; letter-spacing: 1px;">FACTURE #{{ commande.code_unique }}</h1>
-            <p style="margin: 5px 0 0; opacity: 0.9;">Date: {{commande.date }}</p>
-        </div>
+        <div class="print-box"
+            style="width: 210mm; min-height: 280mm; margin: 0 auto; padding: 25px; background: linear-gradient(to bottom, #f8f9fa, #e9ecef); border-radius: 10px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; box-shadow: 0 0 20px rgba(0,0,0,0.15); position: relative; border: 1px solid #dee2e6;">
 
-        <!-- Deux colonnes pour les informations principales -->
-        <div style="display: flex; gap: 30px; margin-bottom: 30px;">
-            <!-- Colonne client -->
+            <!-- En-tête avec logo et titre -->
+            <div class="bacc"
+                style="background: #2c3e50 !important; color: white; padding: 20px; border-radius: 8px; margin-bottom: 30px; text-align: center;">
+                <h1 style="margin: 0; font-size: 28px; letter-spacing: 1px;">FACTURE #{{ commande.code_unique }}</h1>
+                <p style="margin: 5px 0 0; opacity: 0.9;">Date: {{commande.date }}</p>
+            </div>
+
+            <!-- Deux colonnes pour les informations principales -->
+            <div style="display: flex; gap: 30px; margin-bottom: 30px;">
+                <!-- Colonne client -->
+                <div
+                    style="flex: 1; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    <h3 style="color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 8px; margin-top: 0;">
+                        INFORMATIONS CLIENT</h3>
+                    <p style="margin: 8px 0;"><span style="display: inline-block; width: 100px; color: #7f8c8d;">Nom:</span>
+                        <strong>{{commande.name }}</strong>
+                    </p>
+                    <p style="margin: 8px 0;"><span style="display: inline-block; width: 100px; color: #7f8c8d;">Tél:</span>
+                        {{commande.phone}}</p>
+                    <p style="margin: 8px 0;"><span
+                            style="display: inline-block; width: 100px; color: #7f8c8d;">Email:</span>
+                        {{commande.email}}</p>
+                    <p style="margin: 8px 0;"><span
+                            style="display: inline-block; width: 100px; color: #7f8c8d;">Adresse:</span>
+                        {{commande.address}}</p>
+                </div>
+
+                <!-- Colonne commande -->
+                <div
+                    style="flex: 1; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    <h3 style="color: #2c3e50; border-bottom: 2px solid #e74c3c; padding-bottom: 8px; margin-top: 0;">
+                        DÉTAILS
+                        COMMANDE</h3>
+                    <p style="margin: 8px 0;"><span
+                            style="display: inline-block; width: 120px; color: #7f8c8d;">Service:</span>
+                        <strong style="color: #e74c3c;">{{commande.service}}</strong>
+                    </p>
+                    <p style="margin: 8px 0;"><span
+                            style="display: inline-block; width: 120px; color: #7f8c8d;">Statut:</span>
+                        <span
+                            style="background: #2ecc71; color: white; padding: 3px 8px; border-radius: 12px; font-size: 12px;">{{commande.statut }}</span>
+                    </p>
+                    <p style="margin: 8px 0;"><span
+                            style="display: inline-block; width: 120px; color: #7f8c8d;">Référence:</span> {{commande.pickup_preference}}</p>
+                    <p style="margin: 8px 0;"><span
+                            style="display: inline-block; width: 120px; color: #7f8c8d;">Utilisateur:</span> {{commande.utilisateur.username}}</p>
+                </div>
+            </div>
+
+            <!-- Détails de la commande -->
             <div
-                style="flex: 1; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
-                <h3 style="color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 8px; margin-top: 0;">
-                    INFORMATIONS CLIENT</h3>
-                <p style="margin: 8px 0;"><span style="display: inline-block; width: 100px; color: #7f8c8d;">Nom:</span>
-                    <strong>{{commande.name }}</strong>
-                </p>
-                <p style="margin: 8px 0;"><span style="display: inline-block; width: 100px; color: #7f8c8d;">Tél:</span>
-                    {{commande.phone}}</p>
-                <p style="margin: 8px 0;"><span
-                        style="display: inline-block; width: 100px; color: #7f8c8d;">Email:</span>
-                    {{commande.email}}</p>
-                <p style="margin: 8px 0;"><span
-                        style="display: inline-block; width: 100px; color: #7f8c8d;">Adresse:</span>
-                    {{commande.address}}</p>
+                style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin-bottom: 30px;">
+                <h3 style="color: #2c3e50; border-bottom: 2px solid #f39c12; padding-bottom: 8px; margin-top: 0;">ARTICLES
+                </h3>
+
+                <div style="margin: 15px 0;">
+                    <p style="margin: 10px 0; padding: 10px; background: #f8f9fa; border-left: 4px solid #3498db;">
+                        <strong>Type:</strong> {{commande.clothing_types|default:"Non spécifié"}}
+                        <span style="float: right;"><strong>Qté:</strong> {{commande.quantity|default:"1"}}</span>
+                    </p>
+                    <p style="margin: 10px 0; padding: 10px;"><strong>Description:</strong> {{commande.description|default:"Aucune description fournie"}}</p>
+                </div>
             </div>
 
-            <!-- Colonne commande -->
-            <div
-                style="flex: 1; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
-                <h3 style="color: #2c3e50; border-bottom: 2px solid #e74c3c; padding-bottom: 8px; margin-top: 0;">
-                    DÉTAILS
-                    COMMANDE</h3>
-                <p style="margin: 8px 0;"><span
-                        style="display: inline-block; width: 120px; color: #7f8c8d;">Service:</span>
-                    <strong style="color: #e74c3c;">{{commande.service}}</strong>
-                </p>
-                <p style="margin: 8px 0;"><span
-                        style="display: inline-block; width: 120px; color: #7f8c8d;">Statut:</span>
-                    <span
-                        style="background: #2ecc71; color: white; padding: 3px 8px; border-radius: 12px; font-size: 12px;">{{commande.statut }}</span>
-                </p>
-                <p style="margin: 8px 0;"><span
-                        style="display: inline-block; width: 120px; color: #7f8c8d;">Référence:</span> {{commande.pickup_preference}}</p>
-                <p style="margin: 8px 0;"><span
-                        style="display: inline-block; width: 120px; color: #7f8c8d;">Utilisateur:</span> {{commande.utilisateur.username}}</p>
+            <!-- Total et conditions -->
+            <div style="display: flex; gap: 30px;">
+                <div style="flex: 1; background: #f8f9fa; padding: 20px; border-radius: 8px;">
+                    <h3 style="color: #2c3e50; margin-top: 0;">CONDITIONS</h3>
+                    <p style="margin: 8px 0;">{{commande.condition|default:"Conditions générales de vente applicables"}}
+                    </p>
+                    <p style="margin: 8px 0;">Consentement: {{commande.consent|default:"Oui"}}</p>
+                </div>
+
+                <div
+                    style="flex: 1; background: #2c3e50; color: white; padding: 20px; border-radius: 8px; text-align: right;">
+                    <h3 style="margin-top: 0;">TOTAL  PAYER</h3>
+                    <p style="font-size: 24px; margin: 15px 0; color: #f1c40f;">{{ commande.prix_total }} XAF</p>
+                    <p style="font-size: 12px; opacity: 0.8;">TVA incluse si applicable</p>
+                </div>
             </div>
-        </div>
 
-        <!-- Détails de la commande -->
-        <div
-            style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin-bottom: 30px;">
-            <h3 style="color: #2c3e50; border-bottom: 2px solid #f39c12; padding-bottom: 8px; margin-top: 0;">ARTICLES
-            </h3>
-
-            <div style="margin: 15px 0;">
-                <p style="margin: 10px 0; padding: 10px; background: #f8f9fa; border-left: 4px solid #3498db;">
-                    <strong>Type:</strong> {{commande.clothing_types|default:"Non spécifié"}}
-                    <span style="float: right;"><strong>Qté:</strong> {{commande.quantity|default:"1"}}</span>
-                </p>
-                <p style="margin: 10px 0; padding: 10px;"><strong>Description:</strong> {{commande.description|default:"Aucune description fournie"}}</p>
-            </div>
-        </div>
-
-        <!-- Total et conditions -->
-        <div style="display: flex; gap: 30px;">
-            <div style="flex: 1; background: #f8f9fa; padding: 20px; border-radius: 8px;">
-                <h3 style="color: #2c3e50; margin-top: 0;">CONDITIONS</h3>
-                <p style="margin: 8px 0;">{{commande.condition|default:"Conditions générales de vente applicables"}}
-                </p>
-                <p style="margin: 8px 0;">Consentement: {{commande.consent|default:"Oui"}}</p>
+            <!-- Bouton d'impression et pied de page -->
+            <div style="text-align: center; margin-top: 40px;">
+                <button onclick="window.print()"
+                    style="padding: 12px 30px; background: linear-gradient(to right, #3498db, #2c3e50); color: white; border: none; border-radius: 30px; cursor: pointer; font-size: 16px; font-weight: bold; box-shadow: 0 4px 8px rgba(0,0,0,0.1); transition: all 0.3s;">
+                    Imprimer la facture
+                </button>
             </div>
 
             <div
-                style="flex: 1; background: #2c3e50; color: white; padding: 20px; border-radius: 8px; text-align: right;">
-                <h3 style="margin-top: 0;">TOTAL  PAYER</h3>
-                <p style="font-size: 24px; margin: 15px 0; color: #f1c40f;">{{ commande.prix_total }} XAF</p>
-                <p style="font-size: 12px; opacity: 0.8;">TVA incluse si applicable</p>
+                style="position: absolute; bottom: 20px; width: calc(100% - 50px); text-align: center; font-size: 12px; color: #7f8c8d; padding-top: 20px; border-top: 1px dashed #ddd;">
+                <p style="margin: 5px 0;">Merci pour votre confiance !</p>
+                <p style="margin: 5px 0;">Facture générée le {{ current_date }} • Service client:
+                    contact@votreentreprise.com
+                </p>
             </div>
         </div>
 
-        <!-- Bouton d'impression et pied de page -->
-        <div style="text-align: center; margin-top: 40px;">
-            <button onclick="window.print()"
-                style="padding: 12px 30px; background: linear-gradient(to right, #3498db, #2c3e50); color: white; border: none; border-radius: 30px; cursor: pointer; font-size: 16px; font-weight: bold; box-shadow: 0 4px 8px rgba(0,0,0,0.1); transition: all 0.3s;">
-                Imprimer la facture
-            </button>
-        </div>
-
-        <div
-            style="position: absolute; bottom: 20px; width: calc(100% - 50px); text-align: center; font-size: 12px; color: #7f8c8d; padding-top: 20px; border-top: 1px dashed #ddd;">
-            <p style="margin: 5px 0;">Merci pour votre confiance !</p>
-            <p style="margin: 5px 0;">Facture générée le {{ current_date }} • Service client:
-                contact@votreentreprise.com
-            </p>
-        </div>
-    </div>
-
-</form>
+    </form>
 
 
+    {% endblock %}
 
 
-{% endblock %}
+</body>
+
