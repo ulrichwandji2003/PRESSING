@@ -23,16 +23,23 @@ CAMPAY_BASE_URL = "https://api.campay.net/api/token/"
 INSTALLED_APPS = [
     'AUTH',
     'PRESSING',
-    'allauth',
-    'allauth.account',
-    'allauth.socialaccount',
-    'allauth.socialaccount.providers.google',
+    
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django.contrib.sites', 
+    
+    'allauth',
+    'allauth.account',
+    'allauth.socialaccount',
+    'allauth.socialaccount.providers.google',
+     
+
+
+
 ]
 SITE_ID = 1
 
@@ -61,6 +68,10 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+
+                # Required for allauth templates to function
+                # 'allauth.account.context_processors.account',
+                # 'allauth.socialaccount.context_processors.socialaccount',
             ],
         },
     },
@@ -119,31 +130,60 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
+# **********************************************************************************************
 
 
 
+# Backend d'authentification pour allauth
+AUTHENTICATION_BACKENDS = (
+    # Required for admin panel login
+    'django.contrib.auth.backends.ModelBackend',
+    # allauth specific authentication methods, such as login by email
+    'allauth.account.auth_backends.AuthenticationBackend',
+)
 
-# AUTHENTICATION_BACKENDS = [
-#     'django.contrib.auth.backends.ModelBackend',
-#     'allauth.account.auth_backends.AuthenticationBackend',
-# ]
 
-LOGIN_REDIRECT_URL = '127.0.0.1:8000/dashboard'  # Redirection après connexion réussie
-ACCOUNT_LOGOUT_REDIRECT_URL = ''  # Redirection après déconnexion
+# ACCOUNT_AUTHENTICATION_METHOD = "username_email" # Permet la connexion par nom d'utilisateur ou email
+# ACCOUNT_EMAIL_REQUIRED = True # Exige un email
+ACCOUNT_USERNAME_REQUIRED = False # N'exige pas de nom d'utilisateur (peut être généré automatiquement)
+ACCOUNT_SIGNUP_PASSWORD_ENTER_TWICE = False # Pas besoin de retaper le mot de passe à l'inscription
+ACCOUNT_SESSION_REMEMBER = True # Permet de "se souvenir de moi"
+ACCOUNT_UNIQUE_EMAIL = True # Assure que les emails sont uniques
+SOCIALACCOUNT_AUTO_SIGNUP = True
+ACCOUNT_AUTHENTICATION_METHOD = "email"
+ACCOUNT_EMAIL_VERIFICATION = 'none'
+SOCIALACCOUNT_EMAIL_REQUIRED = False  # Ne force pas la saisie d'email
+ACCOUNT_EMAIL_REQUIRED = False
+
+
+
+LOGIN_REDIRECT_URL = '/pressing/dashboard_client' # URL de redirection après connexion réussie
+ACCOUNT_LOGOUT_REDIRECT_URL = '/' # URL de redirection après déconnexion réussie
+
+
+
 
 SOCIALACCOUNT_PROVIDERS = {
     'google': {
         'APP': {
-            'client_id': '24837645471-mkkvvvijg1im37evh4b609m0a6m8dhqf.apps.googleusercontent.com',
-            'secret': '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',
+            'client_id': '214396274816-a3ll1sn5lui4faabn04dsc9hl0stkb0h.apps.googleusercontent.com',
+            'secret': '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',
             'key': ''
+        },
+        'SCOPE': [
+            'profile',
+            'email',  # <--- Assurez-vous que 'email' est inclus ici
+        ],
+        'AUTH_PARAMS': {
+            'access_type': 'online',
+            'prompt': 'select_account',  # Force l'affichage direct du sélecteur de compte
         }
     }
 }
 
 
 
-
+# **********************************************************************************************
 
 LANGUAGE_CODE = 'en-us'
 

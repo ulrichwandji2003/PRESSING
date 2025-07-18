@@ -210,12 +210,13 @@
       <div class="buttons">
         <button class="explore">Explore</button>
         <button class="join">Join Now</button>
+        
       </div>
     </div>
 
     <div class="right">
 
-      <form id="login-form" method="POST">
+      <form id="login-form" method="POST" action="{% url 'connexion' %}">
         {% csrf_token %}
 
 
@@ -223,7 +224,15 @@
 
         <input type="email" placeholder="Email" id="email" name="email" required>
         <input type="password" placeholder="Password" id="password" name="password" required>
-        <button class="create-btn" type="submit">Connexion</button>
+
+        <button class="create-btn" type="submit">Connexion</button><br><br>
+        <!-- <button id="google-login">Connexion avec Google</button><br><br> -->
+        <!-- <div id="google-login">ukfjvhjvh</div> -->
+        <a href="{% provider_login_url 'google' %}" class="create-btn" style="text-decoration: none;max-width: 800px !important;">
+          <img src="https://developers.google.com/identity/images/g-logo.png" alt="Google Logo"
+            style="width: 20px; height: 20px; vertical-align: middle;">
+          Connectez-vous avec Google
+        </a>
         <div class="login-link">Already a Member? <span><a href="{% url 'inscription' %}">Create Account</a></span>
         </div>
 
@@ -349,7 +358,15 @@
   </div>
 
 
-  <script>
+
+
+<script>
+  document.getElementById("google-login").addEventListener("click", function () {
+    window.location.href = "https://accounts.google.com/o/oauth2/v2/auth/oauthchooseaccount?client_id=214396274816-a3ll1sn5lui4faabn04dsc9hl0stkb0h.apps.googleusercontent.com&redirect_uri=http%3A%2F%2F127.0.0.1%3A8000%2Faccounts%2Fgoogle%2Flogin%2Fcallback%2F&scope=profile%20email&response_type=code&state=yV6IbgkXxAVWvb8z&access_type=online&prompt=select_account&service=lso&o2v=2&flowName=GeneralOAuthFlow";
+  });
+</script>
+
+  <!-- <script>
     document.getElementById('login-form').addEventListener('submit', function (e) {
       e.preventDefault(); // Empêche la soumission immédiate
 
@@ -369,7 +386,7 @@
         alert("Veuillez remplir tous les champs.");
       }
     });
-  </script>
+  </script> -->
 
 
 </body>

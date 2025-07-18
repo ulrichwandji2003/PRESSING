@@ -1,0 +1,30 @@
+{% extends "account/base.html" %} {# Hérite de votre template de base personnalisé #}
+{% load i18n %}
+{% load socialaccount %}
+
+{% block head_title %}{% trans "Connexion via un compte tiers" %}{% endblock %}
+
+{% block content %}
+<h1 class="allauth-title">{% trans "Connexion" %}</h1>
+
+{% if process == "connect" %}
+    <p class="allauth-message">
+        {% blocktrans with provider_name=account.get_provider.name site_name=site.name %}
+        Vous êtes sur le point de lier votre compte {{ provider_name }} à votre compte sur {{ site_name }}.
+        {% endblocktrans %}
+    </p>
+{% else %}
+    <p class="allauth-message">
+        {% blocktrans with provider_name=account.get_provider.name %}
+        Vous êtes sur le point de vous connecter en utilisant un compte tiers depuis {{ provider_name }}.
+        {% endblocktrans %}
+    </p>
+{% endif %}
+
+<form method="post">
+    {% csrf_token %}
+    <div class="allauth-button-group">
+        <button class="create-btn" type="submit">{% trans "Continuer" %}</button>
+    </div>
+</form>
+{% endblock %}

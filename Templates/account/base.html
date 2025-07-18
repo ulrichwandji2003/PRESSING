@@ -1,0 +1,99 @@
+{% load static %} {# Charge les balises statiques de Django #}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block head_title %}{% endblock %}</title>
+    {# Lie votre fichier CSS personnalisé #}
+    <!-- <link rel="stylesheet" href="{% static 'css/custom.css' %}"> -->
+    {% block extra_head %}
+    {# Point d'extension pour les CSS/JS additionnels spécifiques à une page #}
+    {% endblock %}
+</head>
+<style>
+    /* FreshFold/static/css/custom.css */
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f0f2f5; /* Une couleur de fond douce */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.allauth-container { /* Un conteneur pour centrer le contenu de la page */
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    max-width: 500px;
+    width: 90%;
+}
+
+.allauth-container h1 {
+    color: #333;
+    font-size: 2.2em;
+    margin-bottom: 25px;
+}
+
+.allauth-message { /* Pour le texte "You are about to sign in..." */
+    font-size: 1.1em;
+    color: #555;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.allauth-button-group .create-btn { /* Style du bouton "Continue" ou similaire */
+    display: inline-block; /* Pour que le bouton ne prenne pas toute la largeur */
+    background-color: #4285f4; /* Bleu Google */
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1em;
+    cursor: pointer;
+    text-decoration: none; /* Supprime le soulignement par défaut des liens */
+    transition: background-color 0.3s ease;
+}
+
+.allauth-button-group .create-btn:hover {
+    background-color: #357ae8; /* Bleu un peu plus foncé au survol */
+}
+
+/* Vous pouvez ajouter d'autres styles pour les liens ou messages d'erreur si présents */
+.allauth-link {
+    color: #007bff;
+    text-decoration: none;
+    margin-top: 20px;
+    display: block;
+}
+
+.allauth-link:hover {
+    text-decoration: underline;
+}
+</style>
+<body>
+    {# Un conteneur général pour le centrage et l'ombrage #}
+    <div class="allauth-container">
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+            <div class="message">{{ message }}</div> {# Vous pouvez styliser cette classe .message #}
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {# Le bloc 'content' est là où le contenu spécifique de chaque page allauth sera inséré #}
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    {% block extra_body %}
+    {# Point d'extension pour les scripts JS en fin de corps #}
+    {% endblock %}
+</body>
+</html>

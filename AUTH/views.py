@@ -37,7 +37,10 @@ def inscription(request):
 
 
 def connexion(request):
+
     if request.method == 'POST':
+
+        # user.backend = 'django.contrib.auth.backends.ModelBackend'
         email = request.POST.get('email') # Utilisez .get() pour éviter KeyError
         password = request.POST.get('password')
 
@@ -54,7 +57,7 @@ def connexion(request):
 
         # Vérifier le mot de passe directement
         if user.check_password(password):
-            login(request, user) # Connecte l'utilisateur
+            login(request, user, backend='django.contrib.auth.backends.ModelBackend') # Connecte l'utilisateur
             messages.success(request, "Connexion réussie !")
 
             # Logique de redirection après connexion
@@ -64,7 +67,8 @@ def connexion(request):
                 return redirect('dashboard_client') # Redirige vers le tableau de bord client
         else:
             messages.error(request, "Email ou mot de passe incorrect.")
-
+            # return redirect('dashboard')
+        
     return render(request, "couverture/connexion.html")
 
 
