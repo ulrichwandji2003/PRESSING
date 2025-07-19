@@ -78,11 +78,16 @@
         }
 
         .sidebar-header {
+            display: flex;
             padding: 20px;
             background: var(--primary);
             color: white;
             text-align: center;
             position: relative;
+        }
+        .sidebar-header div{
+            margin-left: 35%;
+            
         }
 
         .sidebar-header h3 {
@@ -571,6 +576,92 @@
                 padding: 0 20px;
             }
         }
+
+
+
+
+        /* ---------------------- somme et claire---------------------- */
+
+        :root {
+        --bg-light: #ffffff;
+        --text-light: #000000;
+        --bg-dark: #121212;
+        --text-dark: #ffffff;
+    }
+
+        body.dark-mode {
+        background-color: var(--bg-dark);
+        color: var(--text-dark);
+        }
+        body.dark-mode .sidebar,body.dark-mode .recent-orders,body.dark-mode .card,body.dark-mode .header {
+        background-color: #1b1b1b ;
+        color: #fdd;
+        border: 1px solid rgb(99, 99, 99);
+       
+        }
+        body.dark-mode .print-box{
+            color: var(--text-light) !important;
+        }
+
+
+        
+        /* body.dark-mode p, */
+        body.dark-mode h1, body.dark-mode h2, body.dark-mode h3,
+        body.dark-mode h4, body.dark-mode h5, body.dark-mode h6,
+        body.dark-mode span, body.dark-mode a,
+        body.dark-mode ul, body.dark-mode ol, body.dark-mode li,
+        body.dark-mode table, body.dark-mode th, body.dark-mode td,
+        body.dark-mode input, body.dark-mode button {
+        color: var(--text-dark);
+        }
+        body.dark-mode table,body.dark-mode .card,body.dark-mode .recent-orders, body.dark-mode th, body.dark-mode td,
+        body.dark-mode input, body.dark-mode button {
+        background-color: var(--bg-dark);
+        color: var(--text-dark);
+        }
+
+        .dark-mode .sidebar,
+        .dark-mode table, .dark-mode th, .dark-mode td,
+        .dark-mode input, .dark-mode button {
+        background-color: var(--bg-dark);
+        color: var(--text-dark);
+        }
+
+        .toggle {
+        position: relative;
+        width: 40px;
+        height: 20px;
+        background: #fdfdfd;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: background 0.3s;
+        margin-bottom: 20px;
+        }
+
+        .toggle::before {
+        content: "🌙";
+        position: absolute;
+        left: 5px;
+        top: 4px;
+        width: 12px;
+        height: 12px;
+        background: #ccc;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        transition: transform 0.3s, background 0.3s;
+        }
+
+        .toggle.active {
+        background: #222;
+        }
+
+        .toggle.active::before {
+        transform: translateX(20px);
+        background: #fff;
+        }
     </style>
 </head>
 
@@ -579,7 +670,7 @@
         <!-- Sidebar -->
         <div class="sidebar" id="sidebar">
             <div class="sidebar-header">
-                <h3>FreshFold</h3>
+                <h3>FreshFold</h3><div class="toggle" id="darkModeToggle"></div>
             </div>
             <div class="sidebar-menu">
                 <ul>
@@ -650,6 +741,32 @@
         </div>
     </div>
     </div>
+    
+        
+
+  <script>
+    const toggle = document.getElementById('darkModeToggle');
+    const body = document.body;
+
+    // Appliquer le thème enregistré au chargement
+    if (localStorage.getItem('theme') === 'dark') {
+      body.classList.add('dark-mode');
+      toggle.classList.add('active');
+    }
+
+    toggle.addEventListener('click', () => {
+      body.classList.toggle('dark-mode');
+      toggle.classList.toggle('active');
+
+      // Sauvegarder le thème
+      if (body.classList.contains('dark-mode')) {
+        localStorage.setItem('theme', 'dark');
+      } else {
+        localStorage.setItem('theme', 'light');
+      }
+    });
+  </script>
+    
 
     <script>
         document.addEventListener('DOMContentLoaded', function () {
