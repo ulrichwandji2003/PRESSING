@@ -3,6 +3,7 @@
 
 <!DOCTYPE html>
 <html lang="en">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
 <head>
   <meta charset="UTF-8">
@@ -108,6 +109,15 @@
       cursor: pointer;
     }
 
+    .left .buttons a,
+    .right a {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 20px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
     .left .buttons .explore {
       background: transparent;
       border: 1px solid #fff;
@@ -115,8 +125,16 @@
     }
 
     .left .buttons .join {
+      background: transparent;
+      border: 1px solid #fff;
+      color: #fff;
+    }
+
+    .left .buttons .join:hover,
+    .left .buttons .explore:hover {
       background: red;
       color: #fff;
+      border: none;
     }
 
     .right {
@@ -124,6 +142,7 @@
       padding: 30px;
       border-radius: 15px;
       max-width: 350px;
+      margin-right: 10%;
     }
 
     .right h2 {
@@ -154,8 +173,31 @@
       border: none;
       border-radius: 20px;
       cursor: pointer;
-      font-weight: bold;
+      text-decoration: none;
+      /* font-weight: bold; */
     }
+
+    .right .create-bt {
+      background: transparent;
+      border: 1px solid #fff !important;
+      color: #ff0000;
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      text-decoration: none;
+      /* font-weight: bold; */
+    }
+
+    .right .create-bt:hover {
+      background: red;
+      color: #fff;
+      border: none !important;
+     
+    }
+
+
 
     .right .login-link {
       text-align: center;
@@ -189,7 +231,7 @@
 
   <header>
     <div class="logo">
-      <img src="" alt="">
+      FRESHFOLD
     </div>
     <nav>
       <a href="{% url 'couverture' %}">Home</a>
@@ -201,16 +243,16 @@
 
   <div class="container">
     <div class="left">
-      <h2>JOIN FOR FREE</h2>
-      <h1>As you grow older, you learn a few things.<br>
-        <span>One of them</span> is to actually take the time<br>
-        you’ve allotted for vacation
+      <h2>FreshFold</h2>
+      <h1>Notre pressing, la propreté qui se voit, <br>
+        <span>la fraîcheur qui se sent,</span><br>
+         l'élégance retrouvée.
       </h1>
-      <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Distinctio ea vero, dolor impedit porro.</p>
+      <p>votre pressing est l'adresse de référence pour un soin expert et personnalisé, vous assurant tranquillité d'esprit et résultats éblouissants.</p>
       <div class="buttons">
         <button class="explore">Explore</button>
         <button class="join">Join Now</button>
-        
+
       </div>
     </div>
 
@@ -225,19 +267,20 @@
         <input type="email" placeholder="Email" id="email" name="email" required>
         <input type="password" placeholder="Password" id="password" name="password" required>
 
-        <button class="create-btn" type="submit">Connexion</button><br><br>
-        <!-- <button id="google-login">Connexion avec Google</button><br><br> -->
-        <!-- <div id="google-login">ukfjvhjvh</div> -->
-        <a href="{% provider_login_url 'google' %}" class="create-btn" style="text-decoration: none;max-width: 800px !important;">
-          <img src="https://developers.google.com/identity/images/g-logo.png" alt="Google Logo"
-            style="width: 20px; height: 20px; vertical-align: middle;">
+        <button class="create-btn" type="submit">Connexion</button>
+        <!-- <a href="{% provider_login_url 'google' %}" class="create-btn" style="width: 200%;">
+          <i class="fab fa-google" style="width: 20px; height: 20px; vertical-align:  middle;"></i>
           Connectez-vous avec Google
-        </a>
-        <div class="login-link">Already a Member? <span><a href="{% url 'inscription' %}">Create Account</a></span>
-        </div>
+        </a> -->
 
-      </form>
 
+      </form><br>
+
+      <button class="create-bt" id="google-login"><i class="fab fa-google"
+          style="width: 20px; height: 20px; vertical-align: middle;margin-right: 10px;"></i>Connectez-vous avec
+        Google</button><br><br>
+      <div class="login-link">Already a Member? <span><a href="{% url 'inscription' %}">Create Account</a></span>
+      </div>
     </div>
 
 
@@ -360,13 +403,13 @@
 
 
 
-<script>
-  document.getElementById("google-login").addEventListener("click", function () {
-    window.location.href = "https://accounts.google.com/o/oauth2/v2/auth/oauthchooseaccount?client_id=214396274816-a3ll1sn5lui4faabn04dsc9hl0stkb0h.apps.googleusercontent.com&redirect_uri=http%3A%2F%2F127.0.0.1%3A8000%2Faccounts%2Fgoogle%2Flogin%2Fcallback%2F&scope=profile%20email&response_type=code&state=yV6IbgkXxAVWvb8z&access_type=online&prompt=select_account&service=lso&o2v=2&flowName=GeneralOAuthFlow";
-  });
-</script>
+  <script>
+    document.getElementById("google-login").addEventListener("click", function () {
+      window.location.href = "{% provider_login_url 'google' %}";
+    });
+  </script>
 
-  <!-- <script>
+  <script>
     document.getElementById('login-form').addEventListener('submit', function (e) {
       e.preventDefault(); // Empêche la soumission immédiate
 
@@ -386,7 +429,7 @@
         alert("Veuillez remplir tous les champs.");
       }
     });
-  </script> -->
+  </script>
 
 
 </body>

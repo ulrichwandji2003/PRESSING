@@ -112,8 +112,16 @@
     }
 
     .left .buttons .join {
+      background: transparent;
+      border: 1px solid #fff;
+      color: #fff;
+    }
+
+    .left .buttons .join:hover,
+    .left .buttons .explore:hover {
       background: red;
       color: #fff;
+      border: none;
     }
 
     .right {
@@ -121,6 +129,7 @@
       padding: 30px;
       border-radius: 15px;
       max-width: 350px;
+      margin-right: 10%;
     }
 
     .right h2 {
@@ -186,7 +195,7 @@
 
   <header>
     <div class="logo">
-      <img src="" alt="">
+      FRESHFOLD
     </div>
     <nav>
       <a href="{% url 'couverture' %}">Home</a>
@@ -198,15 +207,16 @@
 
   <div class="container">
     <div class="left">
-      <h2>JOIN FOR FREE</h2>
-      <h1>As you grow older, you learn a few things.<br>
-        <span>One of them</span> is to actually take the time<br>
-        you’ve allotted for vacation
+      <h2>FreshFold</h2>
+      <h1>Notre pressing, la propreté qui se voit, <br>
+        <span>la fraîcheur qui se sent,</span><br>
+         l'élégance retrouvée.
       </h1>
-      <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Distinctio ea vero, dolor impedit porro.</p>
+      <p>votre pressing est l'adresse de référence pour un soin expert et personnalisé, vous assurant tranquillité d'esprit et résultats éblouissants.</p>
       <div class="buttons">
         <button class="explore">Explore</button>
         <button class="join">Join Now</button>
+
       </div>
     </div>
 

@@ -514,11 +514,6 @@ def stock(request):
     return render(request, "menu/stock.html")
 
 
-# views.py
-from django.http import JsonResponse, Http404
-from .models import Donation
-
-# views.py
 from django.http import JsonResponse, Http404
 from .models import Donation, Repassage, Blanchissage
 from django.contrib.auth.models import User
