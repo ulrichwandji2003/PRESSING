@@ -21,4 +21,5 @@ urlpatterns = [
     path('total_prix',total_prix,name='total_prix'),
     path('imprime/<str:type>/<int:pk>/',imprime,name='imprime'),
     path('commande_json/<str:type>/<int:pk>/', detail_json, name='detail_json'),
+    path('imprime_client/<str:type>/<int:pk>/',imprime_client,name='imprime_client'),
 ]

@@ -1,0 +1,206 @@
+{% extends "base2.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<style>
+    .receipt-container {
+        max-width: 400px;
+        margin: 0 auto;
+        background-color: white;
+        padding: 25px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        border-radius: 8px;
+    }
+
+    .header {
+        text-align: center;
+        margin-bottom: 20px;
+        padding-bottom: 15px;
+        border-bottom: 2px dashed #e0e0e0;
+    }
+
+    .header h1 {
+        color: #2c3e50;
+        margin: 0;
+        font-size: 24px;
+    }
+
+    .header p {
+        color: #7f8c8d;
+        margin: 5px 0 0;
+        font-size: 14px;
+    }
+
+    .receipt-details {
+        margin-bottom: 20px;
+    }
+
+    .detail-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 8px;
+    }
+
+    .detail-label {
+        font-weight: bold;
+        color: #34495e;
+    }
+
+    .detail-value {
+        color: #2c3e50;
+    }
+
+    .items-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+    }
+
+    .items-table th {
+        background-color: #3498db;
+        color: white;
+        padding: 8px;
+        text-align: left;
+    }
+
+    .items-table td {
+        padding: 8px;
+        border-bottom: 1px solid #e0e0e0;
+    }
+
+    .total {
+        font-weight: bold;
+        font-size: 18px;
+        text-align: right;
+        margin-top: 15px;
+        padding-top: 10px;
+        border-top: 2px dashed #e0e0e0;
+    }
+
+    .footer {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 12px;
+        color: #7f8c8d;
+    }
+
+    .code {
+        background-color: #f1f1f1;
+        padding: 10px;
+        text-align: center;
+        font-family: monospace;
+        letter-spacing: 3px;
+        margin-top: 15px;
+        border-radius: 4px;
+        font-weight: bold;
+        color: #e74c3c;
+    }
+
+    /* impresion */
+
+  @media print {
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    body * {
+        visibility: hidden !important;
+        /* box-shadow: none !important; */
+    }
+    .receipt-container, .receipt-container * {
+        visibility: visible !important;
+    }
+    .receipt-container {
+        position: fixed !important;
+        left: 50% !important;
+        top: 50% !important;
+        /* width: 105mm !important; */
+        /* height: 148mm !important; */
+        margin-left: -52.5mm !important;
+        margin-top: -74mm !important;   
+        padding: 0 !important;
+        box-sizing: border-box !important;
+        background: #fff !important;
+        border-radius: 0 !important;
+        z-index: 9999;
+        box-shadow: none !important;
+    }
+    button, [onclick="window.print()"] {
+        display: none !important;
+    }
+    @page {
+        size: A4 portrait;
+        /* margin: 20mm; */
+    }
+}
+
+    
+</style>
+
+<div class="receipt-container">
+    <div class="header">
+        <h1>MON PRESSING FRESHFOLD</h1>
+        <p>Service de nettoyage en ligne</p>
+    </div>
+
+    <div class="receipt-details">
+        <div class="detail-row">
+            <span class="detail-label">Date:</span>
+            <span class="detail-value" id="date">{{commande.date}}</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">N° Commande:</span>
+            <span class="detail-value">PR-2025-0042</span>
+        </div>
+    </div>
+
+    <table class="items-table">
+        <thead>
+            <tr>
+                <th>Nom</th>
+                <th>Qté</th>
+                <th>Service</th>
+                <th>Type</th>
+                <th>Prix</th>
+            </tr>
+        </thead>
+        <tbody>
+
+            <tr>
+                <td>{{commande.type_Vetement}}</td>
+                <td>{{commande.quantity}}</td>
+                <td>{{commande.service}}</td>
+                <td>{{commande.pickup_preference}}</td>
+                <td>{{commande.prix_total}} XAF</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="total">
+        Total: {{commande.prix_total}} XAF
+    </div>
+
+    <div class="code">
+        CODE CLIENT: {{commande.code_unique}}
+    </div>
+
+    <div class="footer">
+        Merci pour votre confiance. Retirez vos vêtements avant le 28/07/2025
+    </div>
+
+
+
+</div>
+<div  style="margin-left: auto;margin-right: auto;text-align: center;margin-top: 10px;">
+    <button type="button" onclick="window.print()">imprimer</button>
+</div>
+
+<script>
+    // Script pour mettre à jour la date automatiquement
+    document.getElementById('date').textContent = new Date().toLocaleDateString('fr-FR');
+</script>
+
+
+{% endblock %}

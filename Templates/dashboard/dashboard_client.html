@@ -1063,6 +1063,7 @@
                                 <th>Date</th>
                                 <th>Prix</th>
                                 <th>Status</th>
+                                <th>Imprimer</th>
 
                             </tr>
                         </thead>
@@ -1080,9 +1081,9 @@
                                     <td><span class="status-badge interview">{{repass.date}}</span></td>
                                     <td><span class="status-badge interview">{{repass.prix_total}}</span></td>
                                     <td><span class="status-badge interview">{{repass.statut}}</span></td>
-                                    <!-- <td>
-                                        <button><i class="fas fa-ellipsis-h"></i></button>
-                                    </td> -->
+                                    <td>
+                                        <a href="{% url 'imprime_client' type='repass' pk=repass.pk %}">imprimer</a>
+                                    </td>
                                 </tr>
 
                                 {% endfor %}
@@ -1099,9 +1100,9 @@
                                     <td><span class="status-badge interview">{{blanch.date}}</span></td>
                                     <td><span class="status-badge interview">{{blanch.prix_total}} XAF</span></td>
                                     <td><span class="status-badge interview">{{blanch.statut}}</span></td>
-                                    <!-- <td>
-                                        <button><i class="fas fa-ellipsis-h"></i></button>
-                                    </td> -->
+                                    <td>
+                                        <a href="{% url 'imprime_client' type='blanch' pk=blanch.pk %}">imprimer</a>
+                                    </td>
                                 </tr>
 
                                 {% endfor %}
@@ -1118,9 +1119,9 @@
                                     <td><span class="status-badge interview">{{pro.date}}</span></td>
                                     <td><span class="status-badge interview">{{pro.prix_total}}</span></td>
                                     <td><span class="status-badge interview">{{pro.statut}}</span></td>
-                                    <!-- <td>
-                                        <button><i class="fas fa-ellipsis-h"></i></button>
-                                    </td> -->
+                                    <td>
+                                        <a href="{% url 'imprime_client' type='donation' pk=donation.pk %}">imprimer</a>
+                                    </td>
                                 </tr>
 
                                 {% endfor %}

@@ -9,7 +9,7 @@ def inscription(request):
     if request.method == 'POST':
         fullname = request.POST.get('fullname')
         email = request.POST.get('email')
-        photo = request.FILES.get('photo')
+        phone = request.POST.get('phone')
         password = request.POST.get('password')
       
 
@@ -21,7 +21,7 @@ def inscription(request):
         UserProfile.objects.create(
             fullname=fullname,
             email=email,
-            photo=photo,
+            phone=phone,
             password=password # Hachage du mot de passe
         )
         User.objects.create_user(

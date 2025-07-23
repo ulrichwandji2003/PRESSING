@@ -48,7 +48,7 @@ def dashboard(request):
     total_blanchissage = Blanchissage.objects.aggregate(total=Sum('prix_total'))['total'] or 0
     total_general = total_donation + total_repassage + total_blanchissage
     
-    nb_clients = UserProfile.objects.count()
+    nb_clients = User.objects.count() 
 
     nb_donations = Donation.objects.count()
     nb_repassages = Repassage.objects.count()
@@ -562,4 +562,20 @@ def imprime(request, type, pk):
     else:
         obj = None
     return render(request, 'menu/imprime.html', {'commande': obj, 'type': type})
+
+
+def imprime_client(request, type,pk):
+    if type == "repass":
+        obj = get_object_or_404(Repassage, pk=pk)
+    elif type == "blanch":
+        obj = get_object_or_404(Blanchissage, pk=pk)
+    elif type == "donation":
+        obj = get_object_or_404(Donation, pk=pk)
+    else:
+        obj = Noneimprime_client = Repassage.objects.get(pk=pk)
+    context = {
+        'imprime_client' : imprime_client,
+    }
+
+    return render(request, "formulaire/imprime.html",{'commande': obj, 'type': type})
 
