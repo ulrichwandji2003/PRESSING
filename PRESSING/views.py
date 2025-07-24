@@ -1,9 +1,9 @@
-from random import random
+
 from django.shortcuts import *
 import requests
-from AUTH.models import UserProfile
+from AUTH.models import Client
 from django.contrib.auth.models import User
-from .models import Donation, Repassage, Blanchissage
+from .models import Service, Vetement, Traitement
 from django.contrib import messages
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
@@ -18,47 +18,39 @@ from django.contrib.auth.decorators import login_required
 @login_required
 def dashboard(request):
 
-    dashboard = UserProfile.objects.all()
-    repass = Repassage.objects.all()
-    blan = Blanchissage.objects.all()
-    lavage = Donation.objects.all()
+    dashboard = Client.objects.all()
+    service = Service.objects.all()
+    blan = Traitement.objects.all()
+    lavage = Vetement.objects.all()
 
 
     if 'recherche' in request.GET:
         recherche_term = request.GET['recherche']
-        lavage = Donation.objects.filter(
+        service = Service.objects.filter(
             Q(name__icontains=recherche_term) | 
             Q(code_unique__icontains=recherche_term)
         )
-        repass = Repassage.objects.filter(
-            Q(name__icontains=recherche_term) | 
-            Q(code_unique__icontains=recherche_term)
-        )
-        blan = Blanchissage.objects.filter(
-            Q(name__icontains=recherche_term) |
-            Q(code_unique__icontains=recherche_term)
-        )
+        # repass = Repassage.objects.filter(
+        #     Q(name__icontains=recherche_term) | 
+        #     Q(code_unique__icontains=recherche_term)
+        # )
+        # blan = Blanchissage.objects.filter(
+        #     Q(name__icontains=recherche_term) |
+        #     Q(code_unique__icontains=recherche_term)
+        # )
     else:
-        repass = Repassage.objects.all()
-        blan = Blanchissage.objects.all()
-        lavage = Donation.objects.all()
+        vetement = Vetement.objects.all()
+        taritement = Traitement.objects.all()
+        service = Service.objects.all()
 
-    total_donation = Donation.objects.aggregate(total=Sum('prix_total'))['total'] or 0
-    total_repassage = Repassage.objects.aggregate(total=Sum('prix_total'))['total'] or 0
-    total_blanchissage = Blanchissage.objects.aggregate(total=Sum('prix_total'))['total'] or 0
-    total_general = total_donation + total_repassage + total_blanchissage
+    total_service = Service.objects.aggregate(total=Sum('prix'))['total']
+    total_general = total_service
     
-    nb_clients = User.objects.count() 
+    nb_clients = User.objects.count() - 1
+    nb_services = Service.objects.count()
 
-    nb_donations = Donation.objects.count()
-    nb_repassages = Repassage.objects.count()
-    nb_blanchissages = Blanchissage.objects.count()
-    nb_total= nb_donations + nb_repassages + nb_blanchissages
-
-    donation_waiting = Donation.objects.filter(statut="En File d'Attente").count()
-    repassage_waiting = Repassage.objects.filter(statut="En File d'Attente").count()
-    blanchissage_waiting = Blanchissage.objects.filter(statut="En File d'Attente").count()
-    total_waiting = donation_waiting + repassage_waiting + blanchissage_waiting
+    Service_waiting = Service.objects.filter(statut="En File d Attente").count()
+    total_waiting = Service_waiting 
 
 
     context = {
@@ -66,8 +58,8 @@ def dashboard(request):
         'nb_clients': nb_clients,
         'total_general': total_general,
         # 'dashboard' : dashboard,
-        'nb_total' : nb_total,
-        'repass' : repass,
+        'nb_services' : nb_services,
+        'service' : service,
         'blan' : blan,
         'lavage' : lavage,  
     }
@@ -77,13 +69,9 @@ def dashboard(request):
 @login_required
 def dashboard_client(request):
     if request.user.is_authenticated:
-        pro = Donation.objects.filter(utilisateur=request.user)
-        repass = Repassage.objects.filter(utilisateur=request.user)
-        blanch = Blanchissage.objects.filter(utilisateur=request.user)
+        pro = Service.objects.filter(utilisateur=request.user)
         context = {
             'pro': pro,
-            'repass': repass,
-            'blanch': blanch,
         }
         return render(request, "dashboard/dashboard_client.html", context)
     else:
@@ -94,42 +82,50 @@ def dashboard_client(request):
 def formulaire(request):
 
     if request.method == 'POST':
-        name = request.POST.get('name')
-        email = request.POST.get('email')
-        phone = request.POST.get('phone')
-        address = request.POST.get('address')
-        pickup = request.POST.get('pickup')
-        clothing_types_list = request.POST.getlist('clothingType') 
-        clothing_types_str = ','.join(clothing_types_list) 
-        condition = request.POST.get('condition')
-        quantity = request.POST.get('quantity')
-        description = request.POST.get('description')
-        photos = request.FILES.get('photos') 
-        service = request.POST.get('service')
-        consent = request.POST.get('consent') == 'on'
-        prix = request.POST.get('prix_total')
+        type_service = request.POST.get("type_service")
+        pickup = request.POST.get("pickup")
+        clothing_types = request.POST.getlist("clothingType")
+        condition = request.POST.get("condition")
+        quantity = request.POST.get("quantity")
+        description = request.POST.get("description")
+        prix_total = request.POST.get("prix_total")
+        couleur = request.POST.get("couleur")
+        photos = request.FILES.getlist("photos")
         code_unique = generer_code_unique('L')  # Génère le code
          
 
-        donation = Donation(
-            utilisateur=request.user,  # Associe l'utilisateur connecté 
-            name=name,
-            email=email,
-            phone=phone,
-            address=address,
-            pickup_preference=pickup,
-            clothing_types=clothing_types_str,
-            condition=condition,
-            quantity=quantity,
+        service = Service( 
+            utilisateur = request.user,
+            genre=pickup,
+            type_service=type_service,
+            quantite=quantity,
             description=description,
-            photos=photos,
-            service=service,
-            consent=consent,
-            prix_total=prix,
+            prix=prix_total,
             code_unique=code_unique,
+            couleurs=couleur,
            
         )
-        donation.save()
+
+        vetement = Vetement(
+            type_vetement=", ".join(clothing_types),
+            libelle=condition,
+
+        )
+
+        traitement = Traitement(
+            service=service,
+            vetement=vetement,
+            image=photos[0] if photos else None,
+            couleur=couleur,
+            description=description,
+            quantite=quantity,
+            prix_estimatif=prix_total,
+        )
+
+        service.save()
+        vetement.save()
+        traitement.save()
+
         messages.success(request, 'Votre don a été enregistré avec succès !')
 
         payload = {
@@ -190,32 +186,50 @@ def formulaire(request):
 def repassage(request):
 
     if request.method == 'POST':
-        name = request.POST.get('nom')
-        phone = request.POST.get('telephone')
-        address = request.POST.get('adresse')
-        collecte = request.POST.get('pickup')
-        typeVetement = request.POST.get('typeVetement')
-        quantite = request.POST.get('quantite')
-        description = request.POST.get('description')
-        service = request.POST.get('service')
-        prix = request.POST.get('prix_total')
-        code_unique = generer_code_unique('R')
+        type_service = request.POST.get("type_service")
+        pickup = request.POST.get("pickup")
+        clothing_types = request.POST.getlist("clothingType")
+        condition = request.POST.get("condition")
+        quantity = request.POST.get("quantity")
+        description = request.POST.get("description")
+        prix_total = request.POST.get("prix_total")
+        couleur = request.POST.get("couleur")
+        photos = request.FILES.getlist("photos")
+        code_unique = generer_code_unique('R')  # Génère le code
+         
 
-        repassage = Repassage(
-            utilisateur=request.user,
-            name=name,
-            # email=email,
-            phone=phone,
-            address=address,
-            pickup_preference=collecte,
-            type_Vetement=typeVetement,
-            quantity=quantite,
+        service = Service( 
+            utilisateur = request.user,
+            genre=pickup,
+            type_service=type_service,
+            quantite=quantity,
             description=description,
-            service=service,
-            prix_total=prix,
+            prix=prix_total,
             code_unique=code_unique,
+            couleurs=couleur,
+           
         )
-        repassage.save()
+
+        vetement = Vetement(
+            type_vetement=", ".join(clothing_types),
+            libelle=condition,
+
+        )
+
+        traitement = Traitement(
+            service=service,
+            vetement=vetement,
+            image=photos[0] if photos else None,
+            couleur=couleur,
+            description=description,
+            quantite=quantity,
+            prix_estimatif=prix_total,
+        )
+
+        service.save()
+        vetement.save()
+        traitement.save()
+        
         messages.success(request, 'Votre don a été enregistré avec succès !')
 
 
@@ -278,31 +292,49 @@ def repassage(request):
 def blanchissage(request):
 
     if request.method == 'POST':
-        name = request.POST.get('nom')
-        phone = request.POST.get('telephone')
-        address = request.POST.get('adresse')
-        collecte = request.POST.get('pickup')
-        typeVetement = request.POST.get('typeVetement')
-        quantite = request.POST.get('quantite')
-        description = request.POST.get('description')
-        service = request.POST.get('service')
-        prix = request.POST.get('prix_total')
-        code_unique = generer_code_unique('B')
+        type_service = request.POST.get("type_service")
+        pickup = request.POST.get("pickup")
+        clothing_types = request.POST.getlist("clothingType")
+        condition = request.POST.get("condition")
+        quantity = request.POST.get("quantity")
+        description = request.POST.get("description")
+        prix_total = request.POST.get("prix_total")
+        couleur = request.POST.get("couleur")
+        photos = request.FILES.getlist("photos")
+        code_unique = generer_code_unique('B')  # Génère le code
+         
 
-        blanchissage_1 = Blanchissage(
-            utilisateur=request.user,
-            name=name,
-            phone=phone,
-            address=address,
-            pickup_preference=collecte,
-            type_Vetement=typeVetement,
-            quantity=quantite,
+        service = Service( 
+            genre=pickup,
+            type_service=type_service,
+            quantite=quantity,
             description=description,
-            service=service,
-            prix_total=prix, 
-            code_unique=code_unique, 
+            prix=prix_total,
+            code_unique=code_unique,
+            couleurs=couleur,
+           
         )
-        blanchissage_1.save()
+
+        vetement = Vetement(
+            type_vetement=", ".join(clothing_types),
+            libelle=condition,
+
+        )
+
+        traitement = Traitement(
+            service=service,
+            vetement=vetement,
+            image=photos[0] if photos else None,
+            couleur=couleur,
+            description=description,
+            quantite=quantity,
+            prix_estimatif=prix_total,
+        )
+
+        service.save()
+        vetement.save()
+        traitement.save()
+
         messages.success(request, 'Votre don a été enregistré avec succès !')
 
 
@@ -357,7 +389,6 @@ def blanchissage(request):
         else:
             return JsonResponse({'error': 'Erreur de communication avec CinetPay'})
 
-
     return render(request, "formulaire/blanchissage.html")
 
 
@@ -369,14 +400,10 @@ def suivie(request):
 @login_required
 def historique(request):
         
-    donation = Donation.objects.filter(utilisateur=request.user)
-    repassage = Repassage.objects.filter(utilisateur=request.user)
-    blanchissage = Blanchissage.objects.filter(utilisateur=request.user)
+    service = Service.objects.filter(utilisateur=request.user)
 
     context = {
-        'donation' : donation,
-        'repassage': repassage,
-        'blanchissage': blanchissage,
+        'service' : service,
     }
 
     return render(request, "formulaire/historique.html",context)
@@ -398,8 +425,10 @@ def paiement(request):
 @login_required
 def lessivage(request):
 
+    # SERVICE_TYPES = ['lavage', 'nettoyage_sec']
+
     if request.method == 'POST':
-        for lessive in Donation.objects.all():
+        for lessive in Service.objects.all():
             statut_key = f"statut_{lessive.id}"
             nouveau_statut = request.POST.get(statut_key)
             if nouveau_statut and lessive.statut != nouveau_statut:
@@ -409,71 +438,71 @@ def lessivage(request):
     
     if 'recherche' in request.GET:
         recherche_term = request.GET['recherche']
-        lessive = Donation.objects.filter(
+        lessive = Service.objects.filter(
             Q(name__icontains=recherche_term) |
             Q(code_unique__icontains=recherche_term)
         )
     else:
-        lessive = Donation.objects.all()
+        lessive = Service.objects.filter(Q(type_service='Nettoyage à Sec') | Q(type_service='jean'))
+
 
     context = {
        'lessive' : lessive,
     }
     return render(request, "menu/lessivage.html", context)
 
-# @login_required
-def blanchi(request):
 
-    if request.method == 'POST':
-        for blanchire in Blanchissage.objects.all():
-            statut_key = f"statut_{blanchire.id}"
-            nouveau_statut = request.POST.get(statut_key)
-            if nouveau_statut and blanchire.statut != nouveau_statut:
-                blanchire.statut = nouveau_statut
-                blanchire.save()
-        return redirect('blanchi')
-    
-    if 'recherche' in request.GET:
-        recherche_term = request.GET['recherche']
-        blanchire = Blanchissage.objects.filter(
-            Q(name__icontains=recherche_term) |
-            Q(code_unique__icontains=recherche_term)
-        )
-    else:
-        blanchire = Blanchissage.objects.all()
-
-    context = {
-       'blanchire' : blanchire,
-    }
-    return render(request, "menu/blanchisage.html",context)
-
-# @login_required
+@login_required
 def repass(request):
 
     if request.method == 'POST':
-        for repasse in Repassage.objects.all():
-            statut_key = f"statut_{repasse.id}"
+        for repass in Service.objects.all():
+            statut_key = f"statut_{repass.id}"
             nouveau_statut = request.POST.get(statut_key)
-            if nouveau_statut and repasse.statut != nouveau_statut:
-                repasse.statut = nouveau_statut
-                repasse.save()
+            if nouveau_statut and repass.statut != nouveau_statut:
+                repass.statut = nouveau_statut
+                repass.save()
         return redirect('repass')
     
     if 'recherche' in request.GET:
         recherche_term = request.GET['recherche']
-        repasse = Repassage.objects.filter(
+        repassage = Service.objects.filter(
             Q(name__icontains=recherche_term) |
             Q(code_unique__icontains=recherche_term)
         )
     else:
-        repasse = Repassage.objects.all()
+        repassage = Service.objects.filter(type_service='repassage')
 
     context = {
-       'repasse' : repasse,
+       'repassage' : repassage,
     }
+    return render(request, "menu/repassage.html", context)
 
-    return render(request, "menu/repassage.html",context)
 
+@login_required
+def blanchir(request):
+    if request.method == 'POST':
+        for blanch in Service.objects.all():
+            statut_key = f"statut_{blanch.id}"
+            nouveau_statut = request.POST.get(statut_key)
+            if nouveau_statut and blanch.statut != nouveau_statut:
+                blanch.statut = nouveau_statut
+                blanch.save()
+        return redirect('blanchir')
+    
+    if 'recherche' in request.GET:
+        recherche_term = request.GET['recherche']
+        blanchire = Service.objects.filter(
+            Q(name__icontains=recherche_term) |
+            Q(code_unique__icontains=recherche_term)
+        )
+    else:
+        blanchire = Service.objects.filter(type_service='blanchissage')
+
+    context = {
+       'blanchire' : blanchire,
+    }
+    return render(request, "menu/blanchisage.html", context)
 
 
 def generer_code_unique(prefixe, longueur=5):
@@ -487,23 +516,19 @@ def generer_code_unique(prefixe, longueur=5):
 
 
 def total_prix(request):
-    total_donation = Donation.objects.aggregate(total=Sum('prix_total'))['total'] or 0
-    total_repassage = Repassage.objects.aggregate(total=Sum('prix_total'))['total'] or 0
-    total_blanchissage = Blanchissage.objects.aggregate(total=Sum('prix_total'))['total'] or 0
-    total_general = total_donation + total_repassage + total_blanchissage
+    total_service = Service.objects.aggregate(total=Sum('prix_total'))['total'] or 0
+    total_general = total_service 
 
     context = {
         'total_general': total_general,
-        'lavage': Donation.objects.all(),
-        'repass': Repassage.objects.all(),
-        'blan': Blanchissage.objects.all(),
+        'lavage': Service.objects.all(),
     }
     return render(request, 'dashboard/dashboard.html', context)
 
 
 def client(request):
 
-    client = UserProfile.objects.all()
+    client = Client.objects.all()
     context = {
         'client': client,
     }
@@ -515,16 +540,12 @@ def stock(request):
 
 
 from django.http import JsonResponse, Http404
-from .models import Donation, Repassage, Blanchissage
+from .models import Service
 from django.contrib.auth.models import User
 
 def detail_json(request, type, pk):
     if type == "lavage":
-        obj = get_object_or_404(Donation, pk=pk)
-    elif type == "repass":
-        obj = get_object_or_404(Repassage, pk=pk)
-    elif type == "blan":
-        obj = get_object_or_404(Blanchissage, pk=pk)
+        obj = get_object_or_404(Service, pk=pk)
     else:
         return JsonResponse({'error': 'Type inconnu'}, status=400)
 
@@ -532,8 +553,8 @@ def detail_json(request, type, pk):
     data = {
         'code_unique': getattr(obj, 'code_unique', ''),
         'name': getattr(obj, 'name', ''),
-        'service': getattr(obj, 'service', ''),
-        'date': str(getattr(obj, 'date', '')),
+        'type_service': getattr(obj, 'type_service', ''),
+        'date_creation': str(getattr(obj, 'date_creation', '')),
         'prix_total': float(getattr(obj, 'prix_total', 0)),
         'statut': getattr(obj, 'statut', ''),
         'phone': getattr(obj, 'phone', ''),
@@ -554,7 +575,7 @@ def detail_json(request, type, pk):
 
 def imprime(request, type, pk):
     if type == "lavage":
-        obj = get_object_or_404(Donation, pk=pk)
+        obj = get_object_or_404(Service, pk=pk)
     elif type == "repass":
         obj = get_object_or_404(Repassage, pk=pk)
     elif type == "blan":
@@ -565,14 +586,11 @@ def imprime(request, type, pk):
 
 
 def imprime_client(request, type,pk):
-    if type == "repass":
-        obj = get_object_or_404(Repassage, pk=pk)
-    elif type == "blanch":
-        obj = get_object_or_404(Blanchissage, pk=pk)
-    elif type == "donation":
-        obj = get_object_or_404(Donation, pk=pk)
+    if type == "service":
+        obj = get_object_or_404(Service, pk=pk)
+
     else:
-        obj = Noneimprime_client = Repassage.objects.get(pk=pk)
+        obj = Noneimprime_client = Service.objects.get(pk=pk)
     context = {
         'imprime_client' : imprime_client,
     }

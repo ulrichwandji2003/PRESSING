@@ -145,22 +145,22 @@
                 </thead>
                 <tbody>
 
-                    {% for repasse in repasse %}
+                    {% for repassage in repassage %}
                     <tr>
-                        <td>{{repasse.code_unique}}</td>
-                        <td>{{repasse.name}}</td>
-                        <td>{{repasse.type_Vetement}}</td>
-                        <td>{{repasse.quantity}}</td>
-                        <td>{{repasse.prix_total}}</td>
-                        <td>{{repasse.service}}</td>
-                        <td>{{repasse.pickup_preference}}</td>
+                        <td>{{repassage.code_unique}}</td>
+                        <td>{{repassage.name}}</td>
+                        <td>{{repassage.type_Vetement}}</td>
+                        <td>{{repassage.quantity}}</td>
+                        <td>{{repassage.prix_total}}</td>
+                        <td>{{repassage.service}}</td>
+                        <td>{{repassage.pickup_preference}}</td>
                         <td class="action-buttons">
-                            <select name="statut_{{ repasse.id }}">
-                                    <option value="En File d'Attente" style="color: red;" {% if repasse.statut == "En File d'Attente" %}selected{% endif %}>En File d'Attente</option>
-                                    <option value="En Traitement" style="color: red;" {% if repasse.statut == "En Traitement" %}selected{% endif %}>En Traitement</option>
-                                    <option value="Disponible" style="color: green;" {% if repasse.statut == "Disponible" %}selected{% endif %}>Disponible
+                            <select name="statut_{{ repassage.id }}">
+                                    <option value="En File d'Attente" style="color: red;" {% if repassage.statut == "En File d'Attente" %}selected{% endif %}>En File d'Attente</option>
+                                    <option value="En Traitement" style="color: red;" {% if repassage.statut == "En Traitement" %}selected{% endif %}>En Traitement</option>
+                                    <option value="Disponible" style="color: green;" {% if repassage.statut == "Disponible" %}selected{% endif %}>Disponible
                                     </option>
-                                    <option value="Livré" style="color: green;" {% if repasse.statut == "Livré" %}selected{% endif %}>Livré
+                                    <option value="Livré" style="color: green;" {% if repassage.statut == "Livré" %}selected{% endif %}>Livré
                                     </option>
                                 </select>
                         </td>

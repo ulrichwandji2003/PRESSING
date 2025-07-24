@@ -212,38 +212,17 @@
             </tr>
         </thead>
         <tbody>
-            {% for lavage in lavage %}
-            <tr class="openCacheBtn" data-pk="{{ lavage.pk }}" data-type="lavage">
-                <td>{{lavage.code_unique}}</td>
-                <td>{{lavage.name}}</td>
-                <td>{{lavage.service}}</td>
-                <td>{{lavage.date}}</td>
-                <td>{{lavage.prix_total}} XAF</td>
-                <td><span class="status completed">{{lavage.statut}}</span></td>
+            {% for service in service %}
+            <tr class="openCacheBtn" data-pk="{{ service.pk }}" data-type="service">
+                <td>{{service.code_unique}}</td>
+                <td>{{service.utilisateur.username}}</td>
+                <td>{{service.type_service}}</td>
+                <td>{{service.date_creation}}</td>
+                <td>{{service.prix}} XAF</td>
+                <td><span class="status completed">{{service.statut}}</span></td>
             </tr>
             {% endfor %}
 
-            {% for repass in repass %}
-            <tr class="openCacheBtn" data-pk="{{ repass.pk }}" data-type="repass">
-                <td>{{repass.code_unique}}</td>
-                <td>{{repass.name}}</td>
-                <td>{{repass.service}}</td>
-                <td>{{repass.date}}</td>
-                <td>{{repass.prix_total}} XAF</td>
-                <td><span class="status completed">{{repass.statut}}</span></td>
-            </tr>
-            {% endfor %}
-
-            {% for blan in blan %}
-            <tr class="openCacheBtn" data-pk="{{ blan.pk }}" data-type="blan">
-                <td>{{blan.code_unique}}</td>
-                <td>{{ blan.name }}</td>
-                <td>{{blan.service}}</td>
-                <td>{{blan.date}}</td>
-                <td>{{blan.prix_total}} XAF</td>
-                <td><span class="status completed">{{blan.statut}}</span></td>
-            </tr>
-            {% endfor %}
 
         </tbody>
     </table>

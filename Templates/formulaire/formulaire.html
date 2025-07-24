@@ -10,11 +10,8 @@
 <body>
     <div class="container">
         <header>
-            <div class="logo">
-                <img src="https://via.placeholder.com/150x50?text=Larvée" alt="Larvée Logo" id="logo">
-            </div>
             <h1>Netoyage de Vêtements</h1>
-            <p class="subtitle">Donnez une seconde vie à vos vêtements</p>
+            <!-- <p class="subtitle">Donnez une seconde vie à vos vêtements</p> -->
         </header>
 
         <main>
@@ -41,38 +38,24 @@
 
                     <!-- Step 1: Personal Information -->
                     <div class="form-step" id="step1">
-                        <h2>Vos Informations</h2>
+                        <h2>Informations sur le Service</h2>
 
                         <div class="form-group">
-                            <label for="name">Nom complet <span class="required">*</span></label>
-                            <input type="text" id="name" name="name" required>
-                            <div class="error-message" id="nameError"></div>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="email">Email <span class="required">*</span></label>
-                            <input type="email" id="email" name="email" required>
+                            <label for="email">Type de service <span class="required">*</span></label>
+                            <select name="type_service" id="">
+                                <option value="Netoyage a eau">Netoyage a eau </option>
+                                <option value="Netoyage a sec">Netoyage a sec</option>
+                            </select>
                             <div class="error-message" id="emailError"></div>
                         </div>
 
-                        <div class="form-group">
-                            <label for="phone">Téléphone <span class="required">*</span></label>
-                            <input type="tel" id="phone" name="phone" required>
-                            <div class="error-message" id="phoneError"></div>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="address">Adresse <span class="required">*</span></label>
-                            <textarea id="address" name="address" rows="3" required></textarea>
-                            <div class="error-message" id="addressError"></div>
-                        </div>
 
                         <div class="form-group">
                             <label for="pickup">Préférence de collecte <span class="required">*</span></label>
                             <select id="pickup" name="pickup" required>
                                 <option value="">Sélectionnez une option</option>
-                                <option value="dépôt">Je déposerai les articles</option>
-                                <option value="collecte">Je souhaite une collecte à domicile</option>
+                                <option value="Normal + dépôt">Normal (Je déposerai les articles)</option>
+                                <option value="Express + collecte">Express (Je souhaite une collecte à domicile)</option>
                             </select>
                             <div class="error-message" id="pickupError"></div>
                         </div>
@@ -121,7 +104,7 @@
                                 </div>
                                 <div class="checkbox-item">
                                     <input type="checkbox" id="type-other" name="clothingType" value="other">
-                                    <label for="type-other">Autre</label>
+                                    <label for="type-other">Mixe</label>
                                 </div>
                             </div>
                             <div class="error-message" id="clothingTypeError"></div>
@@ -135,6 +118,19 @@
                                 <option value="likenew">Comme neuf (porté une fois ou deux)</option>
                                 <option value="good">Bon état (légères traces d'usure)</option>
                                 <option value="fair">État correct (usure visible mais portable)</option>
+                            </select>
+                            <div class="error-message" id="conditionError"></div>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="condition">Couleur général des vêtements <span class="required">*</span></label>
+                            <select id="condition" name="couleur" required>
+                                <option value="">Noir</option>
+                                <option value="new">Blanc</option>
+                                <option value="likenew">Bleu</option>
+                                <option value="good">Autre</option>
+                                <option value="fair">Mixe</option>
                             </select>
                             <div class="error-message" id="conditionError"></div>
                         </div>
@@ -157,12 +153,6 @@
                             <div class="file-preview" id="filePreview"></div>
                         </div>
 
-                        <h3>Choisissez votre service <span class="required">*</span></h3>
-                        <select name="service" id="">
-                            <option value="">Sélectionnez un service</option>
-                            <option value="express">Express</option>
-                            <option value="normal">Normal</option>
-                        </select>
 
                         <div class="form-buttons">
                             <button type="button" id="prevStep2" class="btn btn-secondary">Retour</button>
@@ -174,19 +164,7 @@
 
                     <!-- Step 3: Confirmation -->
                     <div class="form-step hidden" id="step3">
-                        <h2>Résumé et Confirmation</h2>
-
-                        <div class="confirmation-container">
-                            <div class="confirmation-section">
-                                <h3>Vos informations</h3>
-                                <div id="personalSummary" class="summary-content"></div>
-                            </div>
-
-                            <div class="confirmation-section">
-                                <h3>Détails des articles</h3>
-                                <div id="clothingSummary" class="summary-content"></div>
-                            </div>
-                        </div>
+                        <h2>Confirmation</h2>
 
                         <div class="form-group checkbox-consent">
                             <input type="checkbox" id="consent" name="consent" required>
@@ -197,10 +175,10 @@
 
                         <div class="form-group">
                             <label for="quantite">Prix Total</label>
-                            <input type="text" id="priceSummary" class="price-summary" name="prix_total" readonly>
+                            <input type="text" id="priceSummary" class="price-summary" name="prix_total" redaonly>
                         </div>
-                        
-                        
+
+
 
                         <div class="form-buttons">
                             <button type="button" id="prevStep3" class="btn btn-secondary">Retour</button>
@@ -226,16 +204,6 @@
         </div>
     </div>
 
-    <footer>
-        <div class="footer-content">
-            <p>&copy; 2025 Larvée. Tous droits réservés.</p>
-            <div class="footer-links">
-                <a href="#">À propos</a>
-                <a href="#">Politique de confidentialité</a>
-                <a href="#">Contact</a>
-            </div>
-        </div>
-    </footer>
 
     <script>
         // Gestion des étapes du formulaire
@@ -272,39 +240,8 @@
         function validateStep1() {
             let isValid = true;
 
-            const name = document.getElementById("name");
-            const email = document.getElementById("email");
-            const phone = document.getElementById("phone");
-            const address = document.getElementById("address");
+            // const name = document.getElementById("name");
             const pickup = document.getElementById("pickup");
-
-            if (name.value.trim() === "") {
-                isValid = false;
-                document.getElementById("nameError").textContent = "Veuillez entrer votre nom.";
-            } else {
-                document.getElementById("nameError").textContent = "";
-            }
-
-            if (email.value.trim() === "") {
-                isValid = false;
-                document.getElementById("emailError").textContent = "Veuillez entrer votre email.";
-            } else {
-                document.getElementById("emailError").textContent = "";
-            }
-
-            if (phone.value.trim() === "") {
-                isValid = false;
-                document.getElementById("phoneError").textContent = "Veuillez entrer votre téléphone.";
-            } else {
-                document.getElementById("phoneError").textContent = "";
-            }
-
-            if (address.value.trim() === "") {
-                isValid = false;
-                document.getElementById("addressError").textContent = "Veuillez entrer votre adresse.";
-            } else {
-                document.getElementById("addressError").textContent = "";
-            }
 
             if (pickup.value === "") {
                 isValid = false;
@@ -357,19 +294,19 @@
             let totalPrice = 0;
             const clothingTypes = document.querySelectorAll('input[name="clothingType"]:checked');
             const condition = document.getElementById("condition").value;
-            const quantity = parseInt(document.getElementById("quantity").value);
+            const quantity = parseInt(document.getElementById("quantity").value) || 0;
             const pickupPreference = document.getElementById("pickup").value;
-            const service = document.querySelector('#step2 select[name="service"]').value;
+            const type_service = document.querySelector('select[name="type_service"]').value;
 
             // Prix de base par type de vêtement
             const prices = {
                 shirts: 500,
                 pants: 700,
-                dresses: 600, // Adjusted dress price
-                sweaters: 800, // Adjusted sweater price
-                jackets: 900,  // Adjusted jacket price
-                shoes: 400,    // Adjusted shoe price
-                accessories: 300, // Adjusted accessory price
+                dresses: 600,
+                sweaters: 800,
+                jackets: 900,
+                shoes: 400,
+                accessories: 300,
                 other: 1000
             };
 
@@ -384,31 +321,31 @@
             // Frais supplémentaires pour la préférence de collecte
             let pickupCost = 0;
             if (pickupPreference === "collecte") {
-                pickupCost = 1000; // Exemple de coût de collecte à domicile
+                pickupCost = 2500;
             }
 
             // Multiplicateur pour le service choisi
             let serviceMultiplier = 1.0;
-            if (service === "express") {
-                serviceMultiplier = 1.5; // Exemple de majoration pour le service premium
-            } else if (service === "normal") {
-                serviceMultiplier = 1.2; // Exemple de majoration pour le service express
+            if (type_service === "Netoyage a sec") {
+                serviceMultiplier = 1.5;
+            } else if (type_service === "Netoyage a eau") {
+                serviceMultiplier = 1.2;
             }
 
             // Calculer le prix total des vêtements sélectionnés
             clothingTypes.forEach(type => {
-                const typePrice = prices[type.value] || 0; // Default to 0 if type not found
+                const typePrice = prices[type.value] || 0;
                 totalPrice += typePrice;
             });
 
             // Appliquer le coefficient de l'état
-            totalPrice *= conditionMultiplier[condition] || 1; // Default to 1 if condition not found
+            totalPrice *= conditionMultiplier[condition] || 1;
 
             // Multiplier par la quantité
             totalPrice *= quantity;
 
-            // Ajouter les frais de collecte
-            totalPrice += pickupCost; // Apply pickup cost per item
+            // Ajouter les frais de collecte (une seule fois)
+            totalPrice += pickupCost;
 
             // Appliquer le multiplicateur de service
             totalPrice *= serviceMultiplier;

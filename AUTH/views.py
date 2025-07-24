@@ -2,7 +2,7 @@ from django.shortcuts import render, redirect
 from django.contrib.auth import authenticate, login, logout
 from django.contrib import messages
 from django.contrib.auth.models import User
-from .models import UserProfile
+from .models import Client
 # from django.contrib.auth.hashers import make_password
 
 def inscription(request):
@@ -10,18 +10,24 @@ def inscription(request):
         fullname = request.POST.get('fullname')
         email = request.POST.get('email')
         phone = request.POST.get('phone')
+        ville = request.POST.get('ville')
+        quartier = request.POST.get('quartier')
+        rue = request.POST.get('rue')
         password = request.POST.get('password')
       
 
-        if UserProfile.objects.filter(email=email).exists():
+        if Client.objects.filter(email=email).exists():
             messages.error(request, "Cet email est déjà utilisé.")
             return render(request, "couverture/inscription.html")
         print(fullname, email, password)
   
-        UserProfile.objects.create(
+        Client.objects.create(
             fullname=fullname,
             email=email,
             phone=phone,
+            ville=ville,
+            quartier=quartier,
+            rue=rue,
             password=password # Hachage du mot de passe
         )
         User.objects.create_user(

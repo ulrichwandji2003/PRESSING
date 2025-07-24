@@ -4,38 +4,42 @@
 
 {% block content %}
 <style>
-body {
+  body {
     background: #f7fafd;
     font-family: 'Segoe UI', Arial, sans-serif;
     margin: 0;
     padding: 0;
-}
-h2 {
+  }
+
+  h2 {
     text-align: center;
     color: #2193b0;
     margin-top: 32px;
     margin-bottom: 24px;
     font-size: 2em;
     letter-spacing: 1px;
-}
-.historique-section {
+  }
+
+  .historique-section {
     max-width: 1200px;
     margin: 0 auto 40px auto;
     padding: 0 2vw;
-}
-.bloc-list {
+  }
+
+  .bloc-list {
     display: flex;
     flex-direction: column;
     gap: 22px;
     align-items: center;
-}
-.bloc-card {
+  }
+
+  .bloc-card {
     display: flex;
     flex-direction: row;
     align-items: center;
     background: #fff;
     border-radius: 16px;
-    box-shadow: 0 4px 24px rgba(33,147,176,0.10);
+    box-shadow: 0 4px 24px rgba(33, 147, 176, 0.10);
     padding: 22px 32px;
     min-width: 320px;
     max-width: 900px;
@@ -43,263 +47,134 @@ h2 {
     margin-bottom: 0;
     transition: transform 0.18s, box-shadow 0.18s;
     position: relative;
-}
-.bloc-card:hover {
+  }
+
+  .bloc-card:hover {
     transform: translateY(-4px) scale(1.012);
-    box-shadow: 0 8px 32px rgba(33,147,176,0.16);
+    box-shadow: 0 8px 32px rgba(33, 147, 176, 0.16);
     border: 1.5px solid #6dd5ed;
-}
-.bloc-card img {
+  }
+
+  .bloc-card img {
     width: 90px;
     height: 90px;
     object-fit: cover;
     border-radius: 12px;
     margin-right: 32px;
-    box-shadow: 0 2px 8px rgba(33,147,176,0.10);
+    box-shadow: 0 2px 8px rgba(33, 147, 176, 0.10);
     border: 1px solid #e0eafc;
     background: #f7fafd;
-}
-.bloc-info {
+  }
+
+  .bloc-info {
     display: flex;
     flex-wrap: wrap;
     gap: 18px 32px;
     align-items: center;
-}
-.bloc-info > div {
+  }
+
+  .bloc-info>div {
     min-width: 120px;
     margin-bottom: 6px;
-}
-.bloc-info label {
+  }
+
+  .bloc-info label {
     color: #2193b0;
     font-weight: 600;
     font-size: 1em;
     margin-bottom: 2px;
     display: block;
-}
-.bloc-info span {
+  }
+
+  .bloc-info span {
     color: #222;
     font-size: 1.07em;
     margin-bottom: 2px;
     display: block;
-}
-@media (max-width: 900px) {
+  }
+
+  @media (max-width: 900px) {
     .bloc-card {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 18px 10vw;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 18px 10vw;
     }
+
     .bloc-card img {
-        margin-right: 0;
-        margin-bottom: 16px;
+      margin-right: 0;
+      margin-bottom: 16px;
     }
+
     .bloc-info {
-        gap: 10px 18px;
+      gap: 10px 18px;
     }
-}
-@media (max-width: 600px) {
+  }
+
+  @media (max-width: 600px) {
     .bloc-list {
-        gap: 14px;
+      gap: 14px;
     }
+
     .bloc-card {
-        min-width: 98vw;
-        max-width: 99vw;
-        padding: 18px 8vw 18px 8vw;
+      min-width: 98vw;
+      max-width: 99vw;
+      padding: 18px 8vw 18px 8vw;
     }
-}
+  }
 </style>
 
 <div class="historique-section">
   <h2>Historique de Nettoyage</h2>
   <div class="bloc-list">
-    {% for donation in donation %}
+    {% for service in service %}
     <div class="bloc-card">
-      <img src="{{ donation.photos.url }}" alt="Image">
+      <img src="{{ service.photos.url }}" alt="Image">
       <div class="bloc-info">
         <div>
           <label>Nom</label>
-          <span>{{ donation.name }}</span>
+          <span>{{ service.utilisateur.username }}</span>
         </div>
         <div>
-          <label>Email</label>
-          <span>{{ donation.email }}</span>
-        </div>
-        <div>
-          <label>Phone</label>
-          <span>{{ donation.phone }}</span>
-        </div>
-        <div>
-          <label>Adresse</label>
-          <span>{{ donation.address }}</span>
-        </div>
-        <div>
-          <label>Préférence</label>
-          <span>{{ donation.pickup_preference }}</span>
-        </div>
-        <div>
-          <label>Type</label>
-          <span>{{ donation.clothing_types }}</span>
-        </div>
-        <div>
-          <label>Condition</label>
-          <span>{{ donation.condition }}</span>
-        </div>
-        <div>
-          <label>Quantité</label>
-          <span>{{ donation.quantity }}</span>
-        </div>
-        <div>
-          <label>Description</label>
-          <span>{{ donation.description }}</span>
+          <label>Type de service</label>
+          <span>{{ service.type_service}}</span>
         </div>
         <div>
           <label>Service</label>
-          <span>{{ donation.service }}</span>
-        </div>
-        <div>
-          <label>Accord</label>
-          <span>{{ donation.consent }}</span>
-        </div>
-        <div>
-          <label>Date</label>
-          <span>{{ donation.date }}</span>
-        </div>
-        <div>
-          <label>Prix total</label>
-          <span>{{ donation.prix_total }}</span>
+          <span>{{ service.genre }}</span>
         </div>
         <div>
           <label>Statut</label>
-          <span>{{ donation.statut }}</span>
+          <span>{{ service.statut }}</span>
         </div>
         <div>
-          <label>Code Unique</label>
-          <span>{{ donation.code_unique }}</span>
+          <label>Date</label>
+          <span>{{ service.date_creation }}</span>
         </div>
+        <div>
+          <label>Couleur</label>
+          <span>{{ service.couleurs }}</span>
+        </div>
+        <div>
+          <label>Code service</label>
+          <span>{{ service.code_unique }}</span>
+        </div>
+        <div>
+          <label>Quantité</label>
+          <span>{{ service.quantite }}</span>
+        </div>
+        <div>
+          <label>Prix</label>
+          <span>{{ service.prix }}</span>
+        </div>
+        <div>
+          <label>Service</label>
+          <span>{{ service.description }}</span>
+        </div>
+
       </div>
     </div>
     {% endfor %}
   </div>
 </div>
 
-<div class="historique-section">
-  <h2>Historique de Repassage</h2>
-  <div class="bloc-list">
-    {% for repassage in repassage %}
-    <div class="bloc-card">
-      <img src="{{ repassage.image.url }}" alt="Image">
-      <div class="bloc-info">
-        <div>
-          <label>Nom</label>
-          <span>{{ repassage.name }}</span>
-        </div>
-        <div>
-          <label>Phone</label>
-          <span>{{ repassage.phone }}</span>
-        </div>
-        <div>
-          <label>Adresse</label>
-          <span>{{ repassage.address }}</span>
-        </div>
-        <div>
-          <label>Préférence</label>
-          <span>{{ repassage.pickup_preference }}</span>
-        </div>
-        <div>
-          <label>Type</label>
-          <span>{{ repassage.type_vetement }}</span>
-        </div>
-        <div>
-          <label>Quantité</label>
-          <span>{{ repassage.quantity }}</span>
-        </div>
-        <div>
-          <label>Description</label>
-          <span>{{ repassage.description }}</span>
-        </div>
-        <div>
-          <label>Service</label>
-          <span>{{ repassage.service }}</span>
-        </div>
-        <div>
-          <label>Date</label>
-          <span>{{ repassage.date }}</span>
-        </div>
-        <div>
-          <label>Prix total</label>
-          <span>{{ repassage.prix_total }}</span>
-        </div>
-        <div>
-          <label>Statut</label>
-          <span>{{ repassage.statut }}</span>
-        </div>
-        <div>
-          <label>Code Unique</label>
-          <span>{{ repassage.code_unique }}</span>
-        </div>
-      </div>
-    </div>
-    {% endfor %}
-  </div>
-</div>
-
-<div class="historique-section">
-  <h2>Historique de Blanchissage</h2>
-  <div class="bloc-list">
-    {% for blanchissage in blanchissage %}
-    <div class="bloc-card">
-      <img src="{{ blanchissage.image.url }}" alt="Image">
-      <div class="bloc-info">
-        <div>
-          <label>Nom</label>
-          <span>{{ blanchissage.name }}</span>
-        </div>
-        <div>
-          <label>Phone</label>
-          <span>{{ blanchissage.phone }}</span>
-        </div>
-        <div>
-          <label>Adresse</label>
-          <span>{{ blanchissage.address }}</span>
-        </div>
-        <div>
-          <label>Préférence</label>
-          <span>{{ blanchissage.pickup_preference }}</span>
-        </div>
-        <div>
-          <label>Type</label>
-          <span>{{ blanchissage.type_vetement }}</span>
-        </div>
-        <div>
-          <label>Quantité</label>
-          <span>{{ blanchissage.quantity }}</span>
-        </div>
-        <div>
-          <label>Description</label>
-          <span>{{ blanchissage.description }}</span>
-        </div>
-        <div>
-          <label>Service</label>
-          <span>{{ blanchissage.service }}</span>
-        </div>
-        <div>
-          <label>Date</label>
-          <span>{{ blanchissage.date }}</span>
-        </div>
-        <div>
-          <label>Prix total</label>
-          <span>{{ blanchissage.prix_total }}</span>
-        </div>
-        <div>
-          <label>Statut</label>
-          <span>{{ blanchissage.statut }}</span>
-        </div>
-        <div>
-          <label>Code Unique</label>
-          <span>{{ blanchissage.code_unique }}</span>
-        </div>
-      </div>
-    </div>
-    {% endfor %}
-  </div>
-</div>
 {% endblock %}

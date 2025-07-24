@@ -5,303 +5,362 @@
 {% block content %}
 
 
-<style>
-.form-container {
-    background: #fff;
-    max-width: 480px;
-    margin: 40px auto 32px auto;
-    padding: 36px 32px 28px 32px;
-    border-radius: 18px;
-    box-shadow: 0 8px 32px rgba(33,147,176,0.13), 0 1.5px 6px rgba(33,147,176,0.08);
-    transition: box-shadow 0.2s;
-    position: relative;
-}
-
-.form-container h2 {
-    text-align: center;
-    color: #ffffff;
-    margin-bottom: 28px;
-    font-size: 1.7em;
-    font-weight: 700;
-    letter-spacing: 1px;
-}
-
-.form-group {
-    margin-bottom: 22px;
-}
-
-.form-group label {
-    display: block;
-    margin-bottom: 7px;
-    color: #217dbb;
-    font-weight: 600;
-    font-size: 1.08em;
-    letter-spacing: 0.5px;
-}
-
-.form-group input,
-.form-group select,
-.form-group textarea {
-    width: 100%;
-    padding: 12px 14px;
-    border: 1.5px solid #e0eafc;
-    border-radius: 8px;
-    background: #f7fafd;
-    font-size: 1.08em;
-    color: #222;
-    transition: border 0.2s, box-shadow 0.2s;
-    outline: none;
-    margin-top: 2px;
-}
-
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
-    border: 1.5px solid #2193b0;
-    box-shadow: 0 0 0 2px #e0f7fa;
-    background: #e0f7fa;
-}
-
-button[type="submit"] {
-    width: 100%;
-    background: linear-gradient(90deg, #2193b0 0%, #6dd5ed 100%);
-    color: #fff;
-    border: none;
-    border-radius: 8px;
-    padding: 14px 0;
-    font-size: 1.15em;
-    font-weight: 700;
-    cursor: pointer;
-    box-shadow: 0 2px 8px rgba(33,147,176,0.10);
-    transition: background 0.2s, transform 0.15s;
-    margin-top: 10px;
-}
-
-button[type="submit"]:hover {
-    background: linear-gradient(90deg, #6dd5ed 0%, #2193b0 100%);
-    transform: scale(1.03);
-}
-
-.info, .success, .failure {
-    display: block;
-    margin-top: 18px;
-    padding: 10px 14px;
-    border-radius: 7px;
-    font-size: 1em;
-    text-align: center;
-}
-
-.info {
-    background: #e3f7fc;
-    color: #2193b0;
-}
-
-.success {
-    background: #e6f9ec;
-    color: #27ae60;
-}
-
-.failure {
-    background: #fdeaea;
-    color: #e74c3c;
-}
-
-.required {
-    color: #e74c3c;
-    font-weight: bold;
-}
-</style>
 
 
 <body>
+    <div class="container">
+        <header>
+            <h1>Netoyage de Vêtements</h1>
+            <!-- <p class="subtitle">Donnez une seconde vie à vos vêtements</p> -->
+        </header>
 
-    <div class="form-container">
-        <h2>Demande de Blanchissage</h2>
-        <form id="repassageForm" method="POST">
+        <main>
+            <div class="form-container">
+                <div class="progress-bar">
+                    <div class="progress-step active" data-step="1">
+                        <span class="step-number">1</span>
+                    </div>
+                    <div class="progress-line"></div>
+                    <div class="progress-step" data-step="2">
+                        <span class="step-number">2</span>
+                        <span class="step-text">Détails des Articles</span>
+                    </div>
+                    <div class="progress-line"></div>
+                    <div class="progress-step" data-step="3">
+                        <span class="step-number">3</span>
+                        <span class="step-text">Confirmation</span>
+                    </div>
+                </div>
 
-            {% csrf_token %}
+                <form id="donationForm" method="POST">
 
-            <div class="form-group">
-                <label for="nom">Nom complet</label>
-                <input type="text" id="nom" name="nom" required>
+                    {% csrf_token %}
+
+                    <!-- Step 1: Personal Information -->
+                    <div class="form-step" id="step1">
+                        <h2>Informations sur le Service</h2>
+
+                        <div class="form-group">
+                            <label for="email">Type de service <span class="required">*</span></label>
+                            <select name="type_service" id="">
+                                <option value="balnchissage">Blanchissage</option>
+                            </select>
+                            <div class="error-message" id="emailError"></div>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="pickup">Préférence de collecte <span class="required">*</span></label>
+                            <select id="pickup" name="pickup" required>
+                                <option value="">Sélectionnez une option</option>
+                                <option value="Normal + dépôt">Normal (Je déposerai les articles)</option>
+                                <option value="Express + collecte">Express (Je souhaite une collecte à domicile)</option>
+
+                            </select>
+                            <div class="error-message" id="pickupError"></div>
+                        </div>
+
+                        <div class="form-buttons">
+                            <button type="button" id="nextStep1" class="btn btn-primary">Continuer</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Clothing Details -->
+                    <div class="form-step hidden" id="step2">
+                        <h2>Détails des Articles</h2>
+
+                        <div class="form-group">
+                            <label>Type de vêtements (sélectionnez tous ceux qui s'appliquent) <span
+                                    class="required">*</span></label>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="type-shirts" name="clothingType" value="shirts">
+                                    <label for="type-shirts">T-shirts / Chemises</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="type-pants" name="clothingType" value="pants">
+                                    <label for="type-pants">Pantalons / Jeans</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="type-dresses" name="clothingType" value="dresses">
+                                    <label for="type-dresses">Robes / Jupes</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="type-sweaters" name="clothingType" value="sweaters">
+                                    <label for="type-sweaters">Pulls / Sweatshirts</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="type-jackets" name="clothingType" value="jackets">
+                                    <label for="type-jackets">Vestes / Manteaux</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="type-shoes" name="clothingType" value="shoes">
+                                    <label for="type-shoes">Chaussures</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="type-accessories" name="clothingType"
+                                        value="accessories">
+                                    <label for="type-accessories">Accessoires</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="type-other" name="clothingType" value="other">
+                                    <label for="type-other">Mixe</label>
+                                </div>
+                            </div>
+                            <div class="error-message" id="clothingTypeError"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="condition">État général des vêtements <span class="required">*</span></label>
+                            <select id="condition" name="condition" required>
+                                <option value="">Sélectionnez une option</option>
+                                <option value="new">Neuf (avec étiquettes)</option>
+                                <option value="likenew">Comme neuf (porté une fois ou deux)</option>
+                                <option value="good">Bon état (légères traces d'usure)</option>
+                                <option value="fair">État correct (usure visible mais portable)</option>
+                            </select>
+                            <div class="error-message" id="conditionError"></div>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="condition">Couleur général des vêtements <span class="required">*</span></label>
+                            <select id="condition" name="couleur" required>
+                                <option value="">Noir</option>
+                                <option value="new">Blanc</option>
+                                <option value="likenew">Bleu</option>
+                                <option value="good">Autre</option>
+                                <option value="fair">Mixe</option>
+                            </select>
+                            <div class="error-message" id="conditionError"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="quantity">Quantité approximative (nombre d'articles) <span
+                                    class="required">*</span></label>
+                            <input type="number" id="quantity" name="quantity" min="1" required>
+                            <div class="error-message" id="quantityError"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="description">Description supplémentaire (marques, tailles, etc.)</label>
+                            <textarea id="description" name="description" rows="3"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="photos">Photos des articles (optionnel)</label>
+                            <input type="file" id="photos" name="photos" accept="image/*" multiple class="file-input">
+                            <div class="file-preview" id="filePreview"></div>
+                        </div>
+
+
+                        <div class="form-buttons">
+                            <button type="button" id="prevStep2" class="btn btn-secondary">Retour</button>
+                            <button type="button" id="nextStep2" class="btn btn-primary">Continuer</button>
+                        </div>
+
+
+                    </div>
+
+                    <!-- Step 3: Confirmation -->
+                    <div class="form-step hidden" id="step3">
+                        <h2>Confirmation</h2>
+
+                        <div class="form-group checkbox-consent">
+                            <input type="checkbox" id="consent" name="consent" required>
+                            <label for="consent">J'accepte que mes données soient utilisées dans le cadre de cette
+                                donation <span class="required">*</span></label>
+                            <div class="error-message" id="consentError"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="quantite">Prix Total</label>
+                            <input type="text" id="priceSummary" class="price-summary" name="prix_total" redaonly>
+                        </div>
+
+
+
+                        <div class="form-buttons">
+                            <button type="button" id="prevStep3" class="btn btn-secondary">Retour</button>
+                            <button type="submit" id="submitForm" class="btn btn-primary">Confirmer le Lavage</button>
+                        </div>
+
+
+                    </div>
+                </form>
             </div>
-            <div class="form-group">
-                <label for="telephone">Téléphone</label>
-                <input type="tel" id="telephone" name="telephone" required placeholder="0612345678">
-            </div>
-            <div class="form-group">
-                <label for="adresse">Adresse de collecte</label>
-                <textarea id="adresse" name="adresse" rows="3" required></textarea>
-            </div>
-            <div class="form-group">
-                <label for="typeVetement">Type de vêtement</label>
-                <select id="typeVetement" name="typeVetement" required>
-                    <option value="">-- Sélectionnez --</option>
-                    <option value="Chemises">Chemises</option>
-                    <option value="Pantalons">Pantalons</option>
-                    <option value="Robes">Robes</option>
-                    <option value="Costumes">Costumes</option>
-                    <option value="Mixte">Mixte</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label for="quantite">Quantité</label>
-                <input type="number" id="quantite" name="quantite" min="1" required>
-            </div>
+        </main>
 
-            <div class="form-group">
-                <label for="service">Choisissez le service :</label>
-                <select id="service" name="service" required>
-                    <option value="">-- Sélectionner --</option>
-                    <option value="normal">Normal</option>
-                    <option value="express">Express</option>
-                </select>
+        <div id="successModal" class="modal">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <div class="success-icon">✓</div>
+                <h2>Merci pour votre donation !</h2>
+                <p>Nous avons bien reçu votre formulaire de donation. Un membre de notre équipe vous contactera
+                    prochainement pour organiser la suite.</p>
+                <p>Référence de donation: <span id="donationReference"></span></p>
+                <button class="btn btn-primary" id="closeModal">Fermer</button>
             </div>
-
-
-            <div class="form-group">
-                <label for="collecte">Préférence de collecte <span class="required">*</span></label>
-                <select id="collecte" name="pickup" required>
-                    <option value="">Sélectionnez une option</option>
-                    <option value="dépôt">Je déposerai les articles</option>
-                    <option value="collecte">Je souhaite une collecte à domicile</option>
-                </select>
-                <div class="error-message" id="pickupError"></div>
-            </div>
-
-            <div class="form-group">
-                <label for="description">Description</label>
-                <textarea id="description" name="description" rows="3"></textarea>
-            </div>
-
-            <div class="form-group">
-                <label for="quantite">Prix Total</label>
-                <input type="text" id="totalPrice" name="prix_total" value="Prix Total : 0 XAF" readonly>
-            </div>
-            
-
-
-            <button id="payButton" type="submit">Envoyer la demande</button>
-            <div class="success-message" id="successMessage">Votre demande a été envoyée avec succès !</div>
-        </form>
+        </div>
     </div>
 
+
     <script>
-        // Définir les prix de base par type de vêtement
-        const basePrices = {
-            "Chemises": 250,
-            "Pantalons": 500,
-            "Robes": 350,
-            "Costumes": 750,
-            "Mixte": 500
-        };
+        // Gestion des étapes du formulaire
+        const steps = Array.from(document.querySelectorAll(".form-step"));
+        const nextStep1 = document.getElementById("nextStep1");
+        const nextStep2 = document.getElementById("nextStep2");
+        const prevStep2 = document.getElementById("prevStep2");
+        const submitBtn = document.getElementById("submitDonation");
 
-        // Ecouter les changements sur les champs pour recalculer
-        document.querySelectorAll('#typeVetement, #quantite, #service, #collecte').forEach(element => {
-            element.addEventListener('change', calculateTotal);
-        });
+        const progressSteps = document.querySelectorAll(".progress-step");
 
-        function calculateTotal() {
-            const typeVetement = document.getElementById('typeVetement').value;
-            const quantite = parseInt(document.getElementById('quantite').value) || 1;
-            const service = document.getElementById('service').value;
-            const collecte = document.getElementById('collecte').value;
+        // Aller à l'étape suivante
+        function goToStep(stepIndex) {
+            steps.forEach((step, index) => {
+                if (index === stepIndex) {
+                    step.classList.add("active");
+                    step.classList.remove("hidden");
+                } else {
+                    step.classList.remove("active");
+                    step.classList.add("hidden");
+                }
+            });
 
-            if (!typeVetement || !service || !collecte) {
-                document.getElementById('totalPrice').textContent = "Prix Total : 0 XAF";
-                return;
-            }
-
-            let prixUnitaire = basePrices[typeVetement] || 0;
-
-            // Modifier le prix selon le service choisi
-            if (service === "express") {
-                prixUnitaire *= 1.5; // 50% plus cher pour express
-                prixUnitaire *= quantite
-            }
-
-            if (service === "normal") {
-                prixUnitaire *= 1; // 50% plus cher pour express
-                prixUnitaire *= quantite
-            }
-
-            // Modifier selon la préférence de collecte
-            if (collecte === "collecte") {
-                prixUnitaire += 1000; // 2€ supplémentaire pour domicile
-            }
-
-            const total = prixUnitaire += 350;
-
-            document.getElementById('totalPrice').value = `${total.toFixed(2)}`;
+            progressSteps.forEach((pstep, index) => {
+                if (index <= stepIndex) {
+                    pstep.classList.add("active");
+                } else {
+                    pstep.classList.remove("active");
+                }
+            });
         }
 
-        // Empêcher l'envoi réel du formulaire pour tester
-        document.getElementById('repassageForm').addEventListener('submit', function (event) {
-            // event.preventDefault();
-            document.getElementById('successMessage').style.display = 'block';
-        });
+        // Validation simple des champs requis de l'étape 1
+        function validateStep1() {
+            let isValid = true;
 
+            // const name = document.getElementById("name");
+            const pickup = document.getElementById("pickup");
 
-
-
-
-
-
-        const totalPriceElement = document.getElementById('totalPrice');
-        const prixTotalInput = document.getElementById('prix_total_input');
-
-        function getPrixTotal() {
-            const text = totalPriceElement.textContent;
-            const parts = text.split(':');
-            if (parts.length > 1) {
-                return parts[1].trim().split(' ')[0]; // Récupère la valeur numérique
+            if (pickup.value === "") {
+                isValid = false;
+                document.getElementById("pickupError").textContent = "Veuillez choisir une option.";
+            } else {
+                document.getElementById("pickupError").textContent = "";
             }
-            return '0';
+
+            return isValid;
         }
-        document.querySelector('form').addEventListener('submit', function () {
-            prixTotalInput.value = getPrixTotal();
+
+        // Bouton Continuer étape 1
+        nextStep1.addEventListener("click", () => {
+            if (validateStep1()) {
+                goToStep(1);
+            }
+        });
+
+        // Gestion du bouton Continuer étape 2 (à ajouter dans ton HTML si tu n'as pas fini)
+        document.addEventListener("click", (e) => {
+            if (e.target.id === "nextStep2") {
+                goToStep(2);
+            }
+        });
+
+        // Gestion du bouton Précédent étape 2
+        document.addEventListener("click", (e) => {
+            if (e.target.id === "prevStep2") {
+                goToStep(0);
+            }
         });
 
 
 
-        const paymentFeedback = document.getElementById('payment-feedback');
 
-        // Configuration de CamPay
-        campay.options({
-            payButtonId: "payButton", // Required - ID du bouton de paiement
-            description: "Paiement de votre commande", // Required - Description de la transaction
-            amount: "50", // Optional - Montant du paiement (modifiable)
-            currency: "XAF", // Required - Devise
-            externalReference: "REF-" + Date.now(), // Optional - Votre référence unique
-            redirectUrl: "", // Optional - URL de redirection après paiement
+
+
+
+        // Fermer la modal
+        document.addEventListener("click", (e) => {
+            if (e.target.classList.contains("close-modal") || e.target.id === "confirmationModal") {
+                document.getElementById("confirmationModal").style.display = "none";
+            }
         });
 
-        // Gestion du succès du paiement
-        campay.onSuccess = function (data) {
-            console.log("Paiement réussi :", data);
-            paymentFeedback.className = "success";
-            paymentFeedback.textContent = `Paiement réussi ! Référence : ${data.reference}, Status: ${data.status}`;
-        };
 
-        // Gestion de l'échec du paiement
-        campay.onFail = function (data) {
-            console.error("Paiement échoué :", data);
-            paymentFeedback.className = "failure";
-            paymentFeedback.textContent = `Paiement échoué. Référence : ${data.reference}, Status: ${data.status}`;
-        };
 
-        // Gestion de la fermeture du modal
-        campay.onModalClose = function (data) {
-            console.log("Modal fermé :", data);
-            paymentFeedback.className = "info";
-            paymentFeedback.textContent = `Paiement annulé. Status: ${data.status}`;
-        };
 
-        // Vous pouvez aussi déclencher le paiement en cliquant sur le bouton
-        document.getElementById('payButton').addEventListener('click', function () {
-            paymentFeedback.className = "info";
-            paymentFeedback.textContent = "Traitement en cours...";
-            campay.openPaymentModal(); // Déclenche l'ouverture du modal de paiement
+        function calculatePrice() {
+            let totalPrice = 0;
+            const clothingTypes = document.querySelectorAll('input[name="clothingType"]:checked');
+            const condition = document.getElementById("condition").value;
+            const quantity = parseInt(document.getElementById("quantity").value) || 0;
+            const pickupPreference = document.getElementById("pickup").value;
+            const type_service = document.querySelector('select[name="type_service"]').value;
+
+            // Prix de base par type de vêtement
+            const prices = {
+                shirts: 500,
+                pants: 700,
+                dresses: 600,
+                sweaters: 800,
+                jackets: 900,
+                shoes: 400,
+                accessories: 300,
+                other: 1000
+            };
+
+            // Coefficients pour l'état des vêtements
+            const conditionMultiplier = {
+                new: 1.2,
+                likenew: 1.1,
+                good: 1.0,
+                fair: 0.8
+            };
+
+            // Frais supplémentaires pour la préférence de collecte
+            let pickupCost = 0;
+            if (pickupPreference === "collecte") {
+                pickupCost = 2500;
+            }
+
+            // Multiplicateur pour le service choisi
+            let serviceMultiplier = 1.0;
+            if (type_service === "balnchissage") {
+                serviceMultiplier = 1.5;
+            }
+
+            // Calculer le prix total des vêtements sélectionnés
+            clothingTypes.forEach(type => {
+                const typePrice = prices[type.value] || 0;
+                totalPrice += typePrice;
+            });
+
+            // Appliquer le coefficient de l'état
+            totalPrice *= conditionMultiplier[condition] || 1;
+
+            // Multiplier par la quantité
+            totalPrice *= quantity;
+
+            // Ajouter les frais de collecte (une seule fois)
+            totalPrice += pickupCost;
+
+            // Appliquer le multiplicateur de service
+            totalPrice *= serviceMultiplier;
+
+            return totalPrice.toFixed(2);
+        }
+
+        // Fonction pour afficher le prix dans l'étape de confirmation
+        function displayPrice() {
+            const price = calculatePrice();
+            document.getElementById("priceSummary").value = `${price}`;
+        }
+
+        // Gestion de l'étape 3 (Confirmation)
+        document.getElementById("nextStep2").addEventListener("click", () => {
+            goToStep(2);
+            displayPrice(); // Afficher le prix lors du passage à l'étape 3
         });
     </script>
 

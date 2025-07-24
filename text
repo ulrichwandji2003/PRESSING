@@ -1,0 +1,1770 @@
+{% extends "base2.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+
+
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Netoyage de Vêtements</h1>
+            <!-- <p class="subtitle">Donnez une seconde vie à vos vêtements</p> -->
+        </header>
+
+        <main>
+            <div class="form-container">
+                <div class="progress-bar">
+                    <div class="progress-step active" data-step="1">
+                        <span class="step-number">1</span>
+                    </div>
+                    <div class="progress-line"></div>
+                    <div class="progress-step" data-step="2">
+                        <span class="step-number">2</span>
+                        <span class="step-text">Détails des Articles</span>
+                    </div>
+                    <div class="progress-line"></div>
+                    <div class="progress-step" data-step="3">
+                        <span class="step-number">3</span>
+                        <span class="step-text">Confirmation</span>
+                    </div>
+                </div>
+
+                <form id="donationForm" method="POST">
+
+                    {% csrf_token %}
+
+                    <!-- Step 1: Personal Information -->
+                    <div class="form-step" id="step1">
+                        <h2>Informations sur le Service</h2>
+
+                        <div class="form-group">
+                            <label for="name">Service <span class="required">*</span></label>
+                            <input type="text" id="name" name="service" value="Netoyage" redaonly>
+                            <div class="error-message" id="nameError"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Type de service <span class="required">*</span></label>
+                            <select name="type_service" id="">
+                                <option value="">Netoyage a eau </option>
+                                <option value="">Netoyage a sec</option>
+                            </select>
+                            <div class="error-message" id="emailError"></div>
+                        </div>
+
+                        <select name="service" id="">
+                            <option value="">Sélectionnez un Niveau</option>
+                            <option value="express">Express</option>
+                            <option value="normal">Normal</option>
+                        </select>
+
+                        <div class="form-group">
+                            <label for="pickup">Préférence de collecte <span class="required">*</span></label>
+                            <select id="pickup" name="pickup" required>
+                                <option value="">Sélectionnez une option</option>
+                                <option value="dépôt">Je déposerai les articles</option>
+                                <option value="collecte">Je souhaite une collecte à domicile</option>
+                            </select>
+                            <div class="error-message" id="pickupError"></div>
+                        </div>
+
+                        <div class="form-buttons">
+                            <button type="button" id="nextStep1" class="btn btn-primary">Continuer</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Clothing Details -->
+                    <div class="form-step hidden" id="step2">
+                        <h2>Détails des Articles</h2>
+
+                        <div class="form-group">
+                            <label>Type de vêtements (sélectionnez tous ceux qui s'appliquent) <span
+                                    class="required">*</span></label>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="type-shirts" name="clothingType" value="shirts">
+                                    <label for="type-shirts">T-shirts / Chemises</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="type-pants" name="clothingType" value="pants">
+                                    <label for="type-pants">Pantalons / Jeans</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="type-dresses" name="clothingType" value="dresses">
+                                    <label for="type-dresses">Robes / Jupes</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="type-sweaters" name="clothingType" value="sweaters">
+                                    <label for="type-sweaters">Pulls / Sweatshirts</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="type-jackets" name="clothingType" value="jackets">
+                                    <label for="type-jackets">Vestes / Manteaux</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="type-shoes" name="clothingType" value="shoes">
+                                    <label for="type-shoes">Chaussures</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="type-accessories" name="clothingType"
+                                        value="accessories">
+                                    <label for="type-accessories">Accessoires</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="type-other" name="clothingType" value="other">
+                                    <label for="type-other">Mixe</label>
+                                </div>
+                            </div>
+                            <div class="error-message" id="clothingTypeError"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="condition">État général des vêtements <span class="required">*</span></label>
+                            <select id="condition" name="condition" required>
+                                <option value="">Sélectionnez une option</option>
+                                <option value="new">Neuf (avec étiquettes)</option>
+                                <option value="likenew">Comme neuf (porté une fois ou deux)</option>
+                                <option value="good">Bon état (légères traces d'usure)</option>
+                                <option value="fair">État correct (usure visible mais portable)</option>
+                            </select>
+                            <div class="error-message" id="conditionError"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="quantity">Quantité approximative (nombre d'articles) <span
+                                    class="required">*</span></label>
+                            <input type="number" id="quantity" name="quantity" min="1" required>
+                            <div class="error-message" id="quantityError"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="description">Description supplémentaire (marques, tailles, etc.)</label>
+                            <textarea id="description" name="description" rows="3"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="photos">Photos des articles (optionnel)</label>
+                            <input type="file" id="photos" name="photos" accept="image/*" multiple class="file-input">
+                            <div class="file-preview" id="filePreview"></div>
+                        </div>
+
+
+                        <div class="form-buttons">
+                            <button type="button" id="prevStep2" class="btn btn-secondary">Retour</button>
+                            <button type="button" id="nextStep2" class="btn btn-primary">Continuer</button>
+                        </div>
+
+
+                    </div>
+
+                    <!-- Step 3: Confirmation -->
+                    <div class="form-step hidden" id="step3">
+                        <h2>Résumé et Confirmation</h2>
+
+                        <div class="confirmation-container">
+                            <div class="confirmation-section">
+                                <h3>Vos informations</h3>
+                                <div id="personalSummary" class="summary-content"></div>
+                            </div>
+
+                            <div class="confirmation-section">
+                                <h3>Détails des articles</h3>
+                                <div id="clothingSummary" class="summary-content"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-group checkbox-consent">
+                            <input type="checkbox" id="consent" name="consent" required>
+                            <label for="consent">J'accepte que mes données soient utilisées dans le cadre de cette
+                                donation <span class="required">*</span></label>
+                            <div class="error-message" id="consentError"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="quantite">Prix Total</label>
+                            <input type="text" id="priceSummary" class="price-summary" name="prix_total" redaonly>
+                        </div>
+                        
+                        
+
+                        <div class="form-buttons">
+                            <button type="button" id="prevStep3" class="btn btn-secondary">Retour</button>
+                            <button type="submit" id="submitForm" class="btn btn-primary">Confirmer le Lavage</button>
+                        </div>
+
+
+                    </div>
+                </form>
+            </div>
+        </main>
+
+        <div id="successModal" class="modal">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <div class="success-icon">✓</div>
+                <h2>Merci pour votre donation !</h2>
+                <p>Nous avons bien reçu votre formulaire de donation. Un membre de notre équipe vous contactera
+                    prochainement pour organiser la suite.</p>
+                <p>Référence de donation: <span id="donationReference"></span></p>
+                <button class="btn btn-primary" id="closeModal">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        // Gestion des étapes du formulaire
+        const steps = Array.from(document.querySelectorAll(".form-step"));
+        const nextStep1 = document.getElementById("nextStep1");
+        const nextStep2 = document.getElementById("nextStep2");
+        const prevStep2 = document.getElementById("prevStep2");
+        const submitBtn = document.getElementById("submitDonation");
+
+        const progressSteps = document.querySelectorAll(".progress-step");
+
+        // Aller à l'étape suivante
+        function goToStep(stepIndex) {
+            steps.forEach((step, index) => {
+                if (index === stepIndex) {
+                    step.classList.add("active");
+                    step.classList.remove("hidden");
+                } else {
+                    step.classList.remove("active");
+                    step.classList.add("hidden");
+                }
+            });
+
+            progressSteps.forEach((pstep, index) => {
+                if (index <= stepIndex) {
+                    pstep.classList.add("active");
+                } else {
+                    pstep.classList.remove("active");
+                }
+            });
+        }
+
+        // Validation simple des champs requis de l'étape 1
+        function validateStep1() {
+            let isValid = true;
+
+            const name = document.getElementById("name");
+            const email = document.getElementById("email");
+            const phone = document.getElementById("phone");
+            const address = document.getElementById("address");
+            const pickup = document.getElementById("pickup");
+
+            if (name.value.trim() === "") {
+                isValid = false;
+                document.getElementById("nameError").textContent = "Veuillez entrer votre nom.";
+            } else {
+                document.getElementById("nameError").textContent = "";
+            }
+
+            if (email.value.trim() === "") {
+                isValid = false;
+                document.getElementById("emailError").textContent = "Veuillez entrer votre email.";
+            } else {
+                document.getElementById("emailError").textContent = "";
+            }
+
+            if (phone.value.trim() === "") {
+                isValid = false;
+                document.getElementById("phoneError").textContent = "Veuillez entrer votre téléphone.";
+            } else {
+                document.getElementById("phoneError").textContent = "";
+            }
+
+            if (address.value.trim() === "") {
+                isValid = false;
+                document.getElementById("addressError").textContent = "Veuillez entrer votre adresse.";
+            } else {
+                document.getElementById("addressError").textContent = "";
+            }
+
+            if (pickup.value === "") {
+                isValid = false;
+                document.getElementById("pickupError").textContent = "Veuillez choisir une option.";
+            } else {
+                document.getElementById("pickupError").textContent = "";
+            }
+
+            return isValid;
+        }
+
+        // Bouton Continuer étape 1
+        nextStep1.addEventListener("click", () => {
+            if (validateStep1()) {
+                goToStep(1);
+            }
+        });
+
+        // Gestion du bouton Continuer étape 2 (à ajouter dans ton HTML si tu n'as pas fini)
+        document.addEventListener("click", (e) => {
+            if (e.target.id === "nextStep2") {
+                goToStep(2);
+            }
+        });
+
+        // Gestion du bouton Précédent étape 2
+        document.addEventListener("click", (e) => {
+            if (e.target.id === "prevStep2") {
+                goToStep(0);
+            }
+        });
+
+
+
+
+
+
+
+        // Fermer la modal
+        document.addEventListener("click", (e) => {
+            if (e.target.classList.contains("close-modal") || e.target.id === "confirmationModal") {
+                document.getElementById("confirmationModal").style.display = "none";
+            }
+        });
+
+
+
+
+        function calculatePrice() {
+            let totalPrice = 0;
+            const clothingTypes = document.querySelectorAll('input[name="clothingType"]:checked');
+            const condition = document.getElementById("condition").value;
+            const quantity = parseInt(document.getElementById("quantity").value);
+            const pickupPreference = document.getElementById("pickup").value;
+            const service = document.querySelector('#step2 select[name="service"]').value;
+
+            // Prix de base par type de vêtement
+            const prices = {
+                shirts: 500,
+                pants: 700,
+                dresses: 600, // Adjusted dress price
+                sweaters: 800, // Adjusted sweater price
+                jackets: 900,  // Adjusted jacket price
+                shoes: 400,    // Adjusted shoe price
+                accessories: 300, // Adjusted accessory price
+                other: 1000
+            };
+
+            // Coefficients pour l'état des vêtements
+            const conditionMultiplier = {
+                new: 1.2,
+                likenew: 1.1,
+                good: 1.0,
+                fair: 0.8
+            };
+
+            // Frais supplémentaires pour la préférence de collecte
+            let pickupCost = 0;
+            if (pickupPreference === "collecte") {
+                pickupCost = 1000; // Exemple de coût de collecte à domicile
+            }
+
+            // Multiplicateur pour le service choisi
+            let serviceMultiplier = 1.0;
+            if (service === "express") {
+                serviceMultiplier = 1.5; // Exemple de majoration pour le service premium
+            } else if (service === "normal") {
+                serviceMultiplier = 1.2; // Exemple de majoration pour le service express
+            }
+
+            // Calculer le prix total des vêtements sélectionnés
+            clothingTypes.forEach(type => {
+                const typePrice = prices[type.value] || 0; // Default to 0 if type not found
+                totalPrice += typePrice;
+            });
+
+            // Appliquer le coefficient de l'état
+            totalPrice *= conditionMultiplier[condition] || 1; // Default to 1 if condition not found
+
+            // Multiplier par la quantité
+            totalPrice *= quantity;
+
+            // Ajouter les frais de collecte
+            totalPrice += pickupCost; // Apply pickup cost per item
+
+            // Appliquer le multiplicateur de service
+            totalPrice *= serviceMultiplier;
+
+            return totalPrice.toFixed(2);
+        }
+
+        // Fonction pour afficher le prix dans l'étape de confirmation
+        function displayPrice() {
+            const price = calculatePrice();
+            document.getElementById("priceSummary").value = `${price}`;
+        }
+
+        // Gestion de l'étape 3 (Confirmation)
+        document.getElementById("nextStep2").addEventListener("click", () => {
+            goToStep(2);
+            displayPrice(); // Afficher le prix lors du passage à l'étape 3
+        });
+    </script>
+
+</body>
+
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+from django.db import models
+from django.contrib.auth.models import User
+
+
+
+
+class Donation(models.Model):
+    utilisateur = models.ForeignKey(User, on_delete=models.CASCADE)
+    name = models.CharField(max_length=50)
+    email = models.EmailField(max_length=20)
+    phone = models.CharField(max_length=12)
+    address = models.TextField()
+    pickup_preference = models.CharField(max_length=30, choices=[
+        ('dépôt', 'Je déposerai les articles'),
+        ('collecte', 'Je souhaite une collecte à domicile'),
+    ])
+    clothing_types = models.CharField(max_length=100)  # Store selected types as comma-separated string
+    condition = models.CharField(max_length=20, choices=[
+        ('new', 'Neuf (avec étiquettes)'),
+        ('likenew', 'Comme neuf (porté une fois ou deux)'),
+        ('good', 'Bon état (légères traces d\'usure)'),
+        ('fair', 'État correct (usure visible mais portable)'),
+    ])
+    quantity = models.IntegerField()
+    description = models.TextField(blank=True, null=True)
+    photos = models.FileField(upload_to='donation_photos/', blank=True, null=True) # Consider using a ManyToMany relation for multiple photos
+    service = models.CharField(max_length=10, choices=[
+        ('express', 'Express'),
+        ('normal', 'Normal'),
+    ])
+    consent = models.BooleanField()
+    date = models.DateField(auto_now_add=True)
+    prix_total = models.DecimalField(max_digits=20, decimal_places=2)
+    statut = models.CharField(max_length=20,default="En File d'Attente")
+    code_unique = models.CharField(max_length=5, default="RAS")
+
+    def __str__(self):
+        return f"Donation de {self.name} du {self.date.strftime('%d/%m/%Y') if self.date else ''}"
+
+
+
+
+class Repassage(models.Model):
+    utilisateur = models.ForeignKey(User, on_delete=models.CASCADE)
+    name = models.CharField(max_length=50)
+    phone = models.CharField(max_length=12)
+    address = models.TextField()
+    pickup_preference = models.CharField(max_length=50, choices=[
+        ('dépôt', 'Je déposerai les articles'),
+        ('collecte', 'Je souhaite une collecte à domicile'),
+    ])
+    type_Vetement = models.CharField(max_length=100)
+    quantity = models.IntegerField()
+    description = models.TextField(blank=True, null=True)
+    service = models.CharField(max_length=10, choices=[
+        ('express', 'Express'),
+        ('normal', 'Normal'),
+    ])
+    date = models.DateField(auto_now_add=True)
+    prix_total = models.DecimalField(max_digits=20, decimal_places=2)
+    statut = models.CharField(max_length=20,default="En File d'Attente")
+    code_unique = models.CharField(max_length=5,default="RAS")
+
+    def __str__(self):
+        return f"Repassage de {self.name} du {self.date.strftime('%d/%m/%Y') if self.date else ''}"
+    
+
+
+class Blanchissage(models.Model):
+    utilisateur = models.ForeignKey(User, on_delete=models.CASCADE)
+    name = models.CharField(max_length=50)
+    phone = models.CharField(max_length=12)
+    address = models.TextField()
+    pickup_preference = models.CharField(max_length=30, choices=[
+        ('dépôt', 'Je déposerai les articles'),
+        ('collecte', 'Je souhaite une collecte à domicile'),
+    ])
+    type_Vetement = models.CharField(max_length=100)
+    quantity = models.IntegerField()
+    description = models.TextField(blank=True, null=True)
+    service = models.CharField(max_length=10, choices=[
+        ('express', 'Express'),
+        ('normal', 'Normal'),
+    ])
+    # consent = models.BooleanField()
+    date = models.DateField(auto_now_add=True)
+    prix_total = models.DecimalField(max_digits=20, decimal_places=2)
+    statut = models.CharField(max_length=20,default="En File d'Attente")
+    code_unique = models.CharField(max_length=5, default="RAS")
+
+    def __str__(self):
+        return f"Repassage de {self.name} du {self.date.strftime('%d/%m/%Y') if self.date else ''}"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recruitment Dashboard</title>
+    <link rel="stylesheet" href="{% static 'css/repassage.css' %}">
+    <script src="../static/fontawesome/js/all.min.js"></script>
+    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"> -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        /* CSS RESET & Variables */
+        :root {
+            --primary-purple: #000000;
+            --secondary-orange: #FF8C00;
+            --background-light: #F7F8FC;
+            --card-background: #FFFFFF;
+            --text-dark: #333333;
+            --text-light: #FFFFFF;
+            --text-gray: #666666;
+            --border-light: #E0E0E0;
+            --chart-bar-color: #FFD4A2;
+            /* Lighter orange for bars */
+            --chart-bar-active: var(--primary-purple);
+            /* Purple for active bars */
+            --sidebar-width: 180px;
+            --sidebar-collapsed-width: 80px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        body {
+            background-color: var(--background-light);
+            display: flex;
+            min-height: 100vh;
+            color: var(--text-dark);
+            overflow-x: hidden;
+            /* Prevent horizontal scroll */
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--primary-purple);
+            padding: 10px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: fixed;
+            height: 100%;
+            left: 0;
+            top: 0;
+            transition: width 0.3s ease;
+            z-index: 1000;
+        }
+
+        .sidebar.collapsed {
+            width: var(--sidebar-collapsed-width);
+        }
+
+        .sidebar .user-profile {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 40px;
+            color: var(--text-light);
+            padding: 0 15px;
+            width: 100%;
+        }
+
+        .sidebar.collapsed .user-profile {
+            margin-bottom: 20px;
+        }
+
+        .sidebar .user-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #f0f0f0;
+            /* Placeholder */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+
+        .sidebar .user-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .sidebar.collapsed .user-avatar {
+            width: 40px;
+            height: 40px;
+        }
+
+        .sidebar .user-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .sidebar .user-role {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .sidebar.collapsed .user-name,
+        .sidebar.collapsed .user-role {
+            display: none;
+        }
+
+        .sidebar .sidebar-menu {
+            width: 100%;
+            flex-grow: 1;
+            /* Pushes logout to bottom */
+        }
+
+        .sidebar .sidebar-menu ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar .sidebar-menu ul li {
+            margin-bottom: 10px;
+        }
+
+        .sidebar .sidebar-menu ul li a {
+            display: flex;
+            align-items: center;
+            padding: 15px 25px;
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 16px;
+            transition: background-color 0.3s ease, border-radius 0.3s ease;
+            position: relative;
+        }
+
+        .sidebar.collapsed .sidebar-menu ul li a {
+            justify-content: center;
+            padding: 15px 0;
+        }
+
+        .sidebar .sidebar-menu ul li a:hover,
+        .sidebar .sidebar-menu ul li.active a {
+            background-color: var(--card-background);
+            color: var(--primary-purple);
+            border-radius: 10px 0 0 10px;
+        }
+
+        .sidebar .sidebar-menu ul li.active a::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 5px;
+            height: 100%;
+            background-color: var(--primary-purple);
+            border-radius: 5px;
+        }
+
+
+        .sidebar .sidebar-menu ul li a i {
+            margin-right: 15px;
+            font-size: 20px;
+            width: 25px;
+            text-align: center;
+        }
+
+        .sidebar.collapsed .sidebar-menu ul li a i {
+            margin-right: 0;
+        }
+
+        .sidebar.collapsed .sidebar-menu ul li a span {
+            display: none;
+        }
+
+        .sidebar .sidebar-menu ul li.active a .icon-label {
+            background-color: var(--secondary-orange);
+            color: var(--text-light);
+            font-size: 12px;
+            padding: 5px 10px;
+            border-radius: 5px;
+            margin-left: auto;
+        }
+
+        .sidebar.collapsed .sidebar-menu ul li.active a .icon-label {
+            display: none;
+        }
+
+        .sidebar .logout {
+            margin-top: 40px;
+            width: 100%;
+        }
+
+        .sidebar .logout a {
+            display: flex;
+            align-items: center;
+            padding: 25px 25px;
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+
+        .sidebar.collapsed .logout a {
+            justify-content: center;
+            padding: 10px 0;
+        }
+
+        .sidebar.collapsed .logout a span {
+            display: none;
+        }
+
+        .sidebar .logout a i {
+            margin-right: 15px;
+            font-size: 20px;
+            width: 25px;
+            text-align: center;
+        }
+
+        .sidebar.collapsed .logout a i {
+            margin-right: 0;
+        }
+
+        .sidebar .logout a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 10px 0 0 10px;
+        }
+
+
+        /* Main Content */
+        .main-content {
+            flex-grow: 1;
+            padding: 30px;
+            margin-left: var(--sidebar-width);
+            transition: margin-left 0.3s ease;
+        }
+
+        .main-content.shifted {
+            margin-left: var(--sidebar-collapsed-width);
+        }
+
+        /* Top Bar */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            position: fixed;
+            margin-top: -4%;
+            z-index: 1000;
+            background-color: #dcdcdc;
+            height: 70px;
+            border-radius: 10px;
+
+        }
+
+        .top-bar div {
+            margin: 50px;
+        }
+
+        .top-bar .dashboard-title {
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .top-bar .search-box {
+            display: flex;
+            align-items: center;
+            background-color: var(--card-background);
+            border-radius: 10px;
+            padding: 10px 15px;
+            box-shadow: 0 2px 5px red;
+        }
+
+        .top-bar .search-box input {
+            border: none;
+            outline: none;
+            padding: 5px 10px;
+            font-size: 16px;
+            width: 300px;
+        }
+
+        .top-bar .search-box i {
+            color: var(--text-gray);
+            margin-right: 10px;
+        }
+
+        .top-bar .date-language {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .top-bar .date-picker {
+            background-color: var(--card-background);
+            border-radius: 10px;
+            padding: 10px 15px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .top-bar .date-picker i {
+            color: var(--text-gray);
+            margin-right: 8px;
+        }
+
+        .top-bar .date-picker span {
+            font-weight: 500;
+        }
+
+
+        /* Dashboard Cards */
+        .dashboard-grid {
+            /* display: grid; */
+            grid-template-columns: 2fr 1fr;
+            /* Two columns: main content and sidebar (calendar, "You need to hire") */
+            gap: 30px;
+        }
+
+        .main-dashboard-area {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .greeting-card {
+            background-color: var(--card-background);
+            border-radius: 15px;
+            padding: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .greeting-card .text-content h2 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .greeting-card .text-content p {
+            font-size: 16px;
+            color: var(--text-gray);
+        }
+
+        .greeting-card .text-content p span {
+            color: var(--primary-purple);
+            font-weight: 600;
+        }
+
+        .greeting-card .illustration {
+            width: 250px;
+            height: 150px;
+            background-image: url('https://via.placeholder.com/250x150/f0f0f0?text=Illustration');
+            /* Placeholder */
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            position: relative;
+            right: -20px;
+            /* Adjust position */
+        }
+
+        .greeting-card .illustration img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+
+        .new-applicants-chart {
+            background-color: var(--card-background);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .recruitment-process {
+            background-color: var(--card-background);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .recruitment-process h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .recruitment-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .recruitment-table th,
+        .recruitment-table td {
+            padding: 15px 0;
+            text-align: left;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .recruitment-table th {
+            font-size: 14px;
+            color: var(--text-gray);
+            font-weight: 500;
+        }
+
+        .recruitment-table td {
+            font-size: 15px;
+            color: var(--text-dark);
+        }
+
+        .recruitment-table td .profile-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .recruitment-table td .profile-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background-color: #e0e0e0;
+            margin-right: 10px;
+            overflow: hidden;
+        }
+
+        .recruitment-table td .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+
+        .recruitment-table .status-badge {
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 13px;
+            font-weight: 500;
+            display: inline-block;
+        }
+
+        .status-badge.review {
+            background-color: rgba(255, 140, 0, 0.1);
+            /* secondary-orange with opacity */
+            color: var(--secondary-orange);
+        }
+
+        .status-badge.interview {
+            background-color: rgba(74, 58, 254, 0.1);
+            /* primary-purple with opacity */
+            color: var(--primary-purple);
+        }
+
+        .status-badge.task {
+            background-color: rgba(0, 128, 0, 0.1);
+            /* Green-like for task */
+            color: green;
+        }
+
+        .recruitment-table .actions button {
+            background: none;
+            border: none;
+            font-size: 18px;
+            color: var(--text-gray);
+            cursor: pointer;
+            padding: 0 5px;
+        }
+
+        /* Right Sidebar Content */
+        .right-sidebar-area {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .calendar-card {
+            background-color: var(--card-background);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            font-weight: 600;
+            font-size: 18px;
+            color: var(--text-dark);
+        }
+
+        .calendar-header .nav-arrows i {
+            cursor: pointer;
+            padding: 5px;
+            color: var(--text-gray);
+        }
+
+        .calendar-header .nav-arrows i:hover {
+            color: var(--primary-purple);
+        }
+
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+            text-align: center;
+        }
+
+        .calendar-grid .day-name {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-gray);
+        }
+
+        .calendar-grid .date {
+            width: 35px;
+            height: 35px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .calendar-grid .date.inactive {
+            color: var(--border-light);
+            /* Dates from previous/next month */
+        }
+
+        .calendar-grid .date.has-event {
+            position: relative;
+        }
+
+        .calendar-grid .date.has-event::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 5px;
+            height: 5px;
+            background-color: var(--primary-purple);
+            border-radius: 50%;
+        }
+
+        .calendar-grid .date.current-day {
+            background-color: var(--primary-purple);
+            color: var(--text-light);
+        }
+
+        .calendar-grid .date:not(.current-day):not(.inactive):hover {
+            background-color: var(--background-light);
+            color: var(--primary-purple);
+        }
+
+
+        .you-need-to-hire {
+            background-color: var(--card-background);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+            /* For the background illustration */
+        }
+
+        .you-need-to-hire h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .you-need-to-hire h3 a {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--primary-purple);
+            text-decoration: none;
+        }
+
+        .hire-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .hire-item:last-child {
+            border-bottom: none;
+        }
+
+        .hire-item i {
+            font-size: 24px;
+            color: var(--primary-purple);
+            margin-right: 15px;
+            width: 30px;
+            /* Fixed width for icons */
+            text-align: center;
+        }
+
+        .hire-item .text-content {
+            flex-grow: 1;
+        }
+
+        .hire-item .text-content h4 {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .hire-item .text-content p {
+            font-size: 14px;
+            color: var(--text-gray);
+        }
+
+        .hire-item .count {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--primary-purple);
+            margin-left: 15px;
+        }
+
+        .hire-item .arrow-icon {
+            font-size: 18px;
+            color: var(--text-gray);
+            margin-left: 10px;
+        }
+
+        .hire-item .arrow-icon:hover {
+            color: var(--primary-purple);
+        }
+
+
+        .you-need-to-hire .illustration-bottom {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 150px;
+            height: 150px;
+            background-image: url('https://via.placeholder.com/150x150/f0f0f0?text=Person+Laptop');
+            /* Placeholder */
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: bottom right;
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        .you-need-to-hire .illustration-bottom img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+
+        /* Overlay for mobile sidebar */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(21, 21, 21, 0.5);
+            z-index: 999;
+            display: none;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+                /* Stack columns on smaller screens */
+            }
+
+            .right-sidebar-area {
+                order: -1;
+                /* Move calendar/hire section to top on small screens */
+            }
+
+            .main-content {
+                padding: 20px;
+
+            }
+        }
+
+        @media (max-width: 992px) {
+            .sidebar {
+                width: var(--sidebar-collapsed-width);
+            }
+
+            .sidebar .user-name,
+            .sidebar .user-role,
+            .sidebar .sidebar-menu ul li a span,
+            .sidebar .sidebar-menu ul li.active a .icon-label,
+            .sidebar .logout a span {
+                display: none;
+            }
+
+            .sidebar .sidebar-menu ul li a {
+                justify-content: center;
+                padding: 15px 0;
+            }
+
+            .sidebar .sidebar-menu ul li a i {
+                margin-right: 0;
+            }
+
+            .sidebar .logout a {
+                justify-content: center;
+                padding: 15px 0;
+            }
+
+            .sidebar .logout a i {
+                margin-right: 0;
+            }
+
+            .main-content {
+                margin-left: var(--sidebar-collapsed-width);
+                padding: 20px;
+            }
+
+            .top-bar {
+                flex-wrap: wrap;
+                gap: 15px;
+                justify-content: center;
+            }
+
+            .top-bar .dashboard-title {
+                width: 100%;
+                text-align: center;
+                margin-bottom: 10px;
+            }
+
+            .top-bar .search-box input {
+                width: 200px;
+                /* Smaller input for search */
+            }
+
+            .greeting-card {
+                flex-direction: column;
+                text-align: center;
+                padding-bottom: 10px;
+                /* Adjust for illustration */
+            }
+
+            .greeting-card .illustration {
+                margin-top: 20px;
+                position: static;
+                /* Remove absolute positioning */
+                width: 200px;
+                height: 120px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 0;
+                /* Hidden by default */
+                overflow: hidden;
+                left: -250px;
+                /* Start off screen */
+                transition: left 0.3s ease;
+            }
+
+            .sidebar.active {
+                left: 0;
+                /* Slide in */
+                width: var(--sidebar-width);
+            }
+
+            .sidebar.active .user-name,
+            .sidebar.active .user-role,
+            .sidebar.active .sidebar-menu ul li a span,
+            .sidebar.active .sidebar-menu ul li.active a .icon-label,
+            .sidebar.active .logout a span {
+                display: block;
+            }
+
+            .sidebar.active .sidebar-menu ul li a {
+                justify-content: flex-start;
+                padding: 15px 25px;
+            }
+
+            .sidebar.active .sidebar-menu ul li a i {
+                margin-right: 15px;
+            }
+
+            .sidebar.active .logout a {
+                justify-content: flex-start;
+                padding: 15px 25px;
+            }
+
+            .sidebar.active .logout a i {
+                margin-right: 15px;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 15px;
+            }
+
+            .top-bar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .top-bar .dashboard-title {
+                text-align: left;
+                width: auto;
+            }
+
+            .top-bar .search-box,
+            .top-bar .date-language {
+                width: 100%;
+                margin-top: 15px;
+                justify-content: space-between;
+            }
+
+            .top-bar .search-box input {
+                width: calc(100% - 60px);
+                /* Adjust for icon */
+            }
+
+            .overlay.active {
+                display: block;
+            }
+
+            .recruitment-table th,
+            .recruitment-table td {
+                padding: 10px 0;
+                font-size: 13px;
+            }
+
+            .recruitment-table .profile-info {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .recruitment-table .profile-avatar {
+                margin-bottom: 5px;
+                margin-right: 0;
+            }
+
+            .recruitment-table .status-badge {
+                padding: 3px 8px;
+                font-size: 12px;
+            }
+
+            .recruitment-table .actions {
+                text-align: right;
+            }
+
+            .calendar-card,
+            .you-need-to-hire {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            .top-bar .search-box,
+            .top-bar .date-language {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .top-bar .date-picker,
+            .top-bar .language-selector {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .greeting-card {
+                padding: 20px;
+            }
+
+            .greeting-card .text-content h2 {
+                font-size: 20px;
+            }
+
+            .greeting-card .text-content p {
+                font-size: 14px;
+            }
+
+            .new-applicants-chart,
+            .recruitment-process {
+                padding: 20px;
+            }
+
+            .chart-bar {
+                width: 20px;
+                /* Smaller bars */
+            }
+
+            .chart-container .y-axis-labels {
+                font-size: 10px;
+            }
+
+            .chart-bar .label {
+                font-size: 10px;
+            }
+
+            .recruitment-table th,
+            .recruitment-table td {
+                font-size: 12px;
+            }
+        }
+
+        /* Hamburger menu for mobile */
+        .hamburger-menu {
+            display: none;
+            /* Hidden by default, shown on mobile */
+            font-size: 24px;
+            color: var(--primary-purple);
+            cursor: pointer;
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1001;
+            /* Above sidebar */
+            background-color: var(--card-background);
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .hamburger-menu {
+                display: block;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="hamburger-menu">
+        <i class="fas fa-bars"></i>
+    </div>
+
+    <aside class="sidebar">
+        <div class="user-profile">
+            <div class="user-avatar">
+                <img src="https://via.placeholder.com/60x60/FFDDC1/FF8C00?text=Jess" alt="Jess Avatar">
+            </div>
+            <span class="user-name">{{request.user}}</span>
+        </div>
+        <nav class="sidebar-menu">
+            <ul>
+                <li class="{% if request.resolver_match.url_name == 'dashboard_client' %}active{% endif %}">
+                    <a href="{% url 'dashboard_client' %}">
+                        <i class="fas fa-th-large" style="margin-right: 10px;"></i>
+                        <span>Dashboard</span>
+                        <!-- <span class="icon-label">9</span> -->
+                    </a>
+                </li>
+                <li class="{% if request.resolver_match.url_name == 'formulaire' %}active{% endif %}">
+                    <a href="{% url 'formulaire' %}">
+                        <i class="fas fa-soap" style="margin-right: 10px;"></i>
+                        <span>Netoyage</span>
+                    </a>
+                </li>
+                <li class="{% if request.resolver_match.url_name == 'repassage' %}active{% endif %}">
+                    <a href="{% url 'repassage' %}">
+                        <i class="fas fa-tshirt" style="margin-right: 10px;"></i>
+                        <span>Repassage</span>
+                    </a>
+                </li>
+                <li class="{% if request.resolver_match.url_name == 'blanchissage' %}active{% endif %}">
+                    <a href="{% url 'blanchissage' %}">
+                        <i class="fas fa-water" style="margin-right: 10px;"></i>
+                        <span>Blanchissage</span>
+                    </a>
+                </li>
+                <li class="{% if request.resolver_match.url_name == 'historique' %}active{% endif %}">
+                    <a href="{% url 'historique' %}">
+                        <i class="fas fa-calendar-alt" style="margin-right: 10px;"></i>
+                        <span>Historique</span>
+                    </a>
+                </li>
+                <li class="{% if request.resolver_match.url_name == 'messagerie' %}active{% endif %}">
+                    <a href="{% url 'messagerie' %}">
+                        <i class="fas fa-robot" style="margin-right: 10px;"></i>
+                        <span>ChatBot</span>
+                    </a>
+                </li>
+                <hr>
+                <li>
+                    <a href="{% url 'logout_user' %}">
+                        <i class="fas fa-sign-out-alt" style="margin-right: 10px;"></i>
+                        <span style="color: red;">Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <!-- <div class="logout">
+
+        </div> -->
+    </aside>
+
+    <div class="main-content">
+        <header class="top-bar">
+            <div class="dashboard-title">Dashboard</div>
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search">
+            </div>
+            <div class="date-language">
+                <div class="date-picker">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>October 12, 2020</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="dashboard-grid" style="margin-top: 30px;">
+            <div class="main-dashboard-area">
+                <section class="greeting-card">
+                    <div class="text-content">
+                        <h2>Hello {{request.user}}!</h2>
+                        <p>You have <span>9 new applicants</span> today! Review it!</p>
+                    </div>
+                    <div class="illustration">
+                        <img src="https://via.placeholder.com/250x150/FFDDC1/FF8C00?text=Person+Talking"
+                            alt="Illustration">
+                    </div>
+                </section>
+
+
+                <section class="recruitment-process">
+                    <h3>Recruitment Process</h3>
+                    <table class="recruitment-table">
+                        <thead>
+                            <tr>
+                                <th>Full Id</th>
+                                <th>Service</th>
+                                <th>Quantite</th>
+                                <th>Mode</th>
+                                <th>Date</th>
+                                <th>Prix</th>
+                                <th>Status</th>
+                                <th>Imprimer</th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <form action="" method="POST">
+
+                                {% for repass in repass %}
+                                <tr>
+                                    <td>
+                                        <span>{{repass.code_unique}}</span>
+                                    </td>
+                                    <td>{{repass.service}}</td>
+                                    <td>{{repass.quantity}}</td>
+                                    <td>{{repass.pickup_preference}}</td>
+                                    <td><span class="status-badge interview">{{repass.date}}</span></td>
+                                    <td><span class="status-badge interview">{{repass.prix_total}}</span></td>
+                                    <td><span class="status-badge interview">{{repass.statut}}</span></td>
+                                    <td>
+                                        <a href="{% url 'imprime_client' type='repass' pk=repass.pk %}">imprimer</a>
+                                    </td>
+                                </tr>
+
+                                {% endfor %}
+
+                                {% for blanch in blanch %}
+                                <tr>
+                                    <td>
+                                        <span>{{blanch.code_unique}}</span>
+                                    </td>
+
+                                    <td>{{blanch.service}}</td>
+                                    <td>{{blanch.quantity}}</td>
+                                    <td>{{blanch.pickup_preference}}</td>
+                                    <td><span class="status-badge interview">{{blanch.date}}</span></td>
+                                    <td><span class="status-badge interview">{{blanch.prix_total}} XAF</span></td>
+                                    <td><span class="status-badge interview">{{blanch.statut}}</span></td>
+                                    <td>
+                                        <a href="{% url 'imprime_client' type='blanch' pk=blanch.pk %}">imprimer</a>
+                                    </td>
+                                </tr>
+
+                                {% endfor %}
+
+                                {% for pro in pro %}
+                                <tr>
+                                    <td>
+                                        <span>{{pro.code_unique}}</span>
+                                    </td>
+
+                                    <td>{{pro.service}}</td>
+                                    <td>{{pro.quantity}}</td>
+                                    <td>{{pro.pickup_preference}}</td>
+                                    <td><span class="status-badge interview">{{pro.date}}</span></td>
+                                    <td><span class="status-badge interview">{{pro.prix_total}}</span></td>
+                                    <td><span class="status-badge interview">{{pro.statut}}</span></td>
+                                    <td>
+                                        <a href="{% url 'imprime_client' type='donation' pk=donation.pk %}">imprimer</a>
+                                    </td>
+                                </tr>
+
+                                {% endfor %}
+
+                            </form>
+
+                        </tbody>
+                    </table>
+                </section>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="overlay"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sidebar = document.querySelector('.sidebar');
+            const mainContent = document.querySelector('.main-content');
+            const hamburgerMenu = document.querySelector('.hamburger-menu');
+            const overlay = document.querySelector('.overlay');
+
+            // Toggle sidebar on small screens via hamburger menu
+            hamburgerMenu.addEventListener('click', () => {
+                sidebar.classList.toggle('active');
+                overlay.classList.toggle('active');
+            });
+
+            // Close sidebar when clicking outside (on overlay)
+            overlay.addEventListener('click', () => {
+                sidebar.classList.remove('active');
+                overlay.classList.remove('active');
+            });
+
+            // Handle "This Week" / "This Month" buttons
+            const timePeriodButtons = document.querySelectorAll('.chart-header .time-period button');
+            timePeriodButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    timePeriodButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    // In a real application, you'd update the chart data here
+                    console.log(`Time period changed to: ${button.textContent}`);
+                });
+            });
+
+            // Calendar date selection (basic example)
+            const calendarDates = document.querySelectorAll('.calendar-grid .date');
+            calendarDates.forEach(date => {
+                if (!date.classList.contains('inactive') && !date.classList.contains('current-day')) {
+                    date.addEventListener('click', () => {
+                        console.log(`Selected date: ${date.textContent}`);
+                        // You can add a 'selected' class and remove it from others here
+                        // For simplicity, just logging
+                    });
+                }
+            });
+
+            // Placeholder for sidebar collapse on larger screens
+            // This would typically be triggered by a button in the top bar
+            // For now, it's responsive CSS, but if you want a fixed toggle:
+            // const toggleSidebarButton = document.getElementById('toggleSidebar'); // Assuming you add one
+            // if (toggleSidebarButton) {
+            //     toggleSidebarButton.addEventListener('click', () => {
+            //         sidebar.classList.toggle('collapsed');
+            //         mainContent.classList.toggle('shifted');
+            //     });
+            // }
+
+            // Dynamic chart bar height (example - for a real chart, data would come from JS)
+            // The heights are already set via inline style for demonstration.
+            // If you wanted to calculate them:
+            // const chartBars = document.querySelectorAll('.chart-bar');
+            // const maxChartHeight = 200; // px
+            // const maxApplicants = 100; // max value on Y-axis
+            // chartBars.forEach(bar => {
+            //     // Example: if data was in a dataset attribute
+            //     // const applicants = parseInt(bar.dataset.applicants);
+            //     // const height = (applicants / maxApplicants) * maxChartHeight;
+            //     // bar.style.height = `${height}px`;
+            // });
+        });
+    </script>
+</body>
+
+</html>

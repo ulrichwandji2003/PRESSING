@@ -133,7 +133,7 @@
                     <tr>
                         <th>CODE</th>
                         <th>CLIENT</th>
-                        <th>TYPE</th>
+                        <th>Couleur</th>
                         <th>QUANTITE</th>
                         <th>PRIX</th>
                         <th>PREFERENCE</th>
@@ -146,12 +146,12 @@
                     {% for lessive in lessive %}
                     <tr>
                         <td>{{lessive.code_unique}}</td>
-                        <td>{{lessive.name}}</td>
-                        <td>{{lessive.clothing_types}}</td>
-                        <td>{{lessive.quantity}}</td>
-                        <td>{{lessive.prix_total}}</td>
-                        <td>{{lessive.service}}</td>
-                        <td>{{lessive.pickup_preference}}</td>
+                        <td>{{lessive.utilisateur.username}}</td>
+                        <td>{{lessive.couleurs}}</td>
+                        <td>{{lessive.quantite}}</td>
+                        <td>{{lessive.prix}}</td>
+                        <td>{{lessive.genre}}</td>
+                        <td>{{lessive.type_service}}</td>
                         <td class="action-buttons">
                             <select name="statut_{{ lessive.id }}">
                                     <option value="En File d'Attente" style="color: red;" {% if blanchire.statut == "En File d'Attente" %}selected{% endif %}>En File d'Attente</option>

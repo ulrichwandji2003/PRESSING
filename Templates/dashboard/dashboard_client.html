@@ -14,7 +14,7 @@
     <style>
         /* CSS RESET & Variables */
         :root {
-            --primary-purple: #000000;
+            --primary-purple: #222222;
             --secondary-orange: #FF8C00;
             --background-light: #F7F8FC;
             --card-background: #FFFFFF;
@@ -23,9 +23,7 @@
             --text-gray: #666666;
             --border-light: #E0E0E0;
             --chart-bar-color: #FFD4A2;
-            /* Lighter orange for bars */
             --chart-bar-active: var(--primary-purple);
-            /* Purple for active bars */
             --sidebar-width: 180px;
             --sidebar-collapsed-width: 80px;
         }
@@ -256,18 +254,19 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 30px;
+            margin-bottom: 20px;
             position: fixed;
-            margin-top: -4%;
+            margin-top: -6%;
             z-index: 1000;
-            background-color: #dcdcdc;
+            background-color: transparent;
             height: 70px;
             border-radius: 10px;
+            border: 1px solid rgb(0, 102, 255);
 
         }
 
         .top-bar div {
-            margin: 50px;
+            margin: 45px;
         }
 
         .top-bar .dashboard-title {
@@ -282,7 +281,7 @@
             background-color: var(--card-background);
             border-radius: 10px;
             padding: 10px 15px;
-            box-shadow: 0 2px 5px red;
+            box-shadow: 0 2px 5px rgb(22, 22, 22);
         }
 
         .top-bar .search-box input {
@@ -1038,21 +1037,20 @@
         </header>
 
         <div class="dashboard-grid" style="margin-top: 30px;">
-            <div class="main-dashboard-area">
-                <section class="greeting-card">
+            <div class="main-dashboard-area" >
+                <section class="greeting-card" style="background-color: #32adf9e8 !important;">
                     <div class="text-content">
                         <h2>Hello {{request.user}}!</h2>
-                        <p>You have <span>9 new applicants</span> today! Review it!</p>
+                        <p>Vos vêtements méritent ce qu'il y a de mieux. Bienvenue sur <span> Freshforld</span>, votre service de pressing en ligne.</p>
                     </div>
                     <div class="illustration">
-                        <img src="https://via.placeholder.com/250x150/FFDDC1/FF8C00?text=Person+Talking"
-                            alt="Illustration">
+                        
                     </div>
                 </section>
 
 
                 <section class="recruitment-process">
-                    <h3>Recruitment Process</h3>
+                    <h3>Demande de service</h3>
                     <table class="recruitment-table">
                         <thead>
                             <tr>
@@ -1070,61 +1068,25 @@
                         <tbody>
                             <form action="" method="POST">
 
-                                {% for repass in repass %}
-                                <tr>
-                                    <td>
-                                        <span>{{repass.code_unique}}</span>
-                                    </td>
-                                    <td>{{repass.service}}</td>
-                                    <td>{{repass.quantity}}</td>
-                                    <td>{{repass.pickup_preference}}</td>
-                                    <td><span class="status-badge interview">{{repass.date}}</span></td>
-                                    <td><span class="status-badge interview">{{repass.prix_total}}</span></td>
-                                    <td><span class="status-badge interview">{{repass.statut}}</span></td>
-                                    <td>
-                                        <a href="{% url 'imprime_client' type='repass' pk=repass.pk %}">imprimer</a>
-                                    </td>
-                                </tr>
-
-                                {% endfor %}
-
-                                {% for blanch in blanch %}
-                                <tr>
-                                    <td>
-                                        <span>{{blanch.code_unique}}</span>
-                                    </td>
-
-                                    <td>{{blanch.service}}</td>
-                                    <td>{{blanch.quantity}}</td>
-                                    <td>{{blanch.pickup_preference}}</td>
-                                    <td><span class="status-badge interview">{{blanch.date}}</span></td>
-                                    <td><span class="status-badge interview">{{blanch.prix_total}} XAF</span></td>
-                                    <td><span class="status-badge interview">{{blanch.statut}}</span></td>
-                                    <td>
-                                        <a href="{% url 'imprime_client' type='blanch' pk=blanch.pk %}">imprimer</a>
-                                    </td>
-                                </tr>
-
-                                {% endfor %}
-
                                 {% for pro in pro %}
                                 <tr>
                                     <td>
                                         <span>{{pro.code_unique}}</span>
                                     </td>
-
-                                    <td>{{pro.service}}</td>
-                                    <td>{{pro.quantity}}</td>
-                                    <td>{{pro.pickup_preference}}</td>
-                                    <td><span class="status-badge interview">{{pro.date}}</span></td>
-                                    <td><span class="status-badge interview">{{pro.prix_total}}</span></td>
+                                    <td>{{pro.type_service}}</td>
+                                    <td>{{pro.quantite}}</td>
+                                    <td>{{pro.genre}}</td>
+                                    <td><span class="status-badge interview">{{pro.date_creation}}</span></td>
+                                    <td><span class="status-badge interview">{{pro.prix}}</span></td>
                                     <td><span class="status-badge interview">{{pro.statut}}</span></td>
                                     <td>
-                                        <a href="{% url 'imprime_client' type='donation' pk=donation.pk %}">imprimer</a>
+                                        <a href="{% url 'imprime_client' type='pro' pk=pro.pk %}">imprimer</a>
                                     </td>
                                 </tr>
 
                                 {% endfor %}
+
+                                
 
                             </form>
 
