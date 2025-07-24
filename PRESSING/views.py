@@ -26,18 +26,8 @@ def dashboard(request):
 
     if 'recherche' in request.GET:
         recherche_term = request.GET['recherche']
-        service = Service.objects.filter(
-            Q(name__icontains=recherche_term) | 
-            Q(code_unique__icontains=recherche_term)
-        )
-        # repass = Repassage.objects.filter(
-        #     Q(name__icontains=recherche_term) | 
-        #     Q(code_unique__icontains=recherche_term)
-        # )
-        # blan = Blanchissage.objects.filter(
-        #     Q(name__icontains=recherche_term) |
-        #     Q(code_unique__icontains=recherche_term)
-        # )
+        service = Service.objects.filter(code_unique__icontains=recherche_term)
+        
     else:
         vetement = Vetement.objects.all()
         taritement = Traitement.objects.all()
@@ -438,12 +428,9 @@ def lessivage(request):
     
     if 'recherche' in request.GET:
         recherche_term = request.GET['recherche']
-        lessive = Service.objects.filter(
-            Q(name__icontains=recherche_term) |
-            Q(code_unique__icontains=recherche_term)
-        )
+        lessive = Service.objects.filter(code_unique__icontains=recherche_term)
     else:
-        lessive = Service.objects.filter(Q(type_service='Nettoyage à Sec') | Q(type_service='jean'))
+        lessive = Service.objects.filter(Q(type_service='nettoyage_sec') | Q(type_service='lavage'))
 
 
     context = {
@@ -466,10 +453,8 @@ def repass(request):
     
     if 'recherche' in request.GET:
         recherche_term = request.GET['recherche']
-        repassage = Service.objects.filter(
-            Q(name__icontains=recherche_term) |
-            Q(code_unique__icontains=recherche_term)
-        )
+        repassage = Service.objects.filter(code_unique__icontains=recherche_term)
+        
     else:
         repassage = Service.objects.filter(type_service='repassage')
 
@@ -492,10 +477,8 @@ def blanchir(request):
     
     if 'recherche' in request.GET:
         recherche_term = request.GET['recherche']
-        blanchire = Service.objects.filter(
-            Q(name__icontains=recherche_term) |
-            Q(code_unique__icontains=recherche_term)
-        )
+        blanchire = Service.objects.filter(code_unique__icontains=recherche_term)
+        
     else:
         blanchire = Service.objects.filter(type_service='blanchissage')
 
