@@ -527,30 +527,33 @@ from .models import Service
 from django.contrib.auth.models import User
 
 def detail_json(request, type, pk):
-    if type == "lavage":
-        obj = get_object_or_404(Service, pk=pk)
-    else:
-        return JsonResponse({'error': 'Type inconnu'}, status=400)
+    # if type == "lavage":
+    obj = get_object_or_404(Service, pk=pk)
+    # pop = User.objects.get(pk=obj.utilisateur.id)
+    user_email = getattr(obj.utilisateur, 'email', '') if obj.utilisateur else ''
+    user_phone = getattr(obj.utilisateur, 'phone', '') if obj.utilisateur else '' # Si le téléphone est dans le modèle User
+    user_name = getattr(obj.utilisateur, 'username', '') if obj.utilisateur else '' # Si le nom d'utilisateur est souhaité
 
     # Pour chaque champ, on vérifie s'il existe, sinon on met une valeur vide
     data = {
         'code_unique': getattr(obj, 'code_unique', ''),
-        'name': getattr(obj, 'name', ''),
+        'couleur': getattr(obj, 'couleur', ''),
         'type_service': getattr(obj, 'type_service', ''),
         'date_creation': str(getattr(obj, 'date_creation', '')),
-        'prix_total': float(getattr(obj, 'prix_total', 0)),
+        'prix': float(getattr(obj, 'prix', 0)),
         'statut': getattr(obj, 'statut', ''),
         'phone': getattr(obj, 'phone', ''),
-        'email': getattr(obj, 'email', ''),
-        'address': getattr(obj, 'address', ''),
+        'email': user_email,
+        # 'email_utilisateur': getattr(obj, 'user_email', ''),
+        'genre': getattr(obj, 'genre', ''),
         'pickup_preference': getattr(obj, 'pickup_preference', ''),
         'type_Vetement': getattr(obj, 'clothing_types', ''),
-        'quantity': getattr(obj, 'quantity', ''),
+        'quantite': getattr(obj, 'quantite', ''),
         'description': getattr(obj, 'description', ''),
         'utilisateur': str(getattr(obj, 'utilisateur', '')),
-        'consent': getattr(obj, 'consent', ''),
+        # 'consent': getattr(obj, 'consent', ''),
         'clothing_types': getattr(obj, 'clothing_types', ''),
-        'condition': getattr(obj, 'condition', ''),
+        # 'condition': getattr(obj, 'condition', ''),
     }
     return JsonResponse(data)
 
@@ -559,10 +562,10 @@ def detail_json(request, type, pk):
 def imprime(request, type, pk):
     if type == "lavage":
         obj = get_object_or_404(Service, pk=pk)
-    elif type == "repass":
-        obj = get_object_or_404(Repassage, pk=pk)
-    elif type == "blan":
-        obj = get_object_or_404(Blanchissage, pk=pk)
+    # elif type == "repass":
+    #     obj = get_object_or_404(Repassage, pk=pk)
+    # elif type == "blan":
+    #     obj = get_object_or_404(Blanchissage, pk=pk)
     else:
         obj = None
     return render(request, 'menu/imprime.html', {'commande': obj, 'type': type})

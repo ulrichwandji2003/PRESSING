@@ -22,7 +22,7 @@ class Service(models.Model):
     couleurs = models.CharField(max_length=255, blank=True, null=True, help_text="Ex: 'Toutes', 'Claires', 'Foncées'")
 
     def __str__(self):
-        return f"{self.code_unique} - {self.type_service} ({self.prix} €)"
+        return f"{self.code_unique} - {self.type_service} ({self.prix} XAF)"
 
 
 class Vetement(models.Model):

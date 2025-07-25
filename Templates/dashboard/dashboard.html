@@ -242,22 +242,20 @@
                     document.getElementById('detailContent').innerHTML = `
                     <h3>Détails de la commande</h3>
                     <p><strong>Code unique :</strong> ${data.code_unique || ''}</p>
-                    <p><strong>Nom :</strong> ${data.name || ''}</p>
-                    <p><strong>Service :</strong> ${data.service || ''}</p>
-                    <p><strong>Date :</strong> ${data.date || ''}</p>
-                    <p><strong>Prix :</strong> ${data.prix_total || ''} XAF</p>
+                    <p><strong>Nom :</strong> ${data.utilisateur || ''}</p>
+                    <p><strong>Service :</strong> ${data.type_service || ''}</p>
+                    <p><strong>Date :</strong> ${data.date_creation || ''}</p>
+                    <p><strong>Prix :</strong> ${data.prix || ''} XAF</p>
                     <p><strong>Statut :</strong> ${data.statut || ''}</p>
                     <p><strong>Tél :</strong> ${data.phone || ''}</p>
+                    <p><strong>Genre :</strong> ${data.genre || ''}</p>
                     <p><strong>Email :</strong> ${data.email || ''}</p>
                     <p><strong>Adresse :</strong> ${data.address || ''}</p>
                     <p><strong>Référence :</strong> ${data.pickup_preference || ''}</p>
-                    <p><strong>Type de vêtement :</strong> ${data.type_Vetement || ''}</p>
-                    <p><strong>Quantité :</strong> ${data.quantity || ''}</p>
+                    <p><strong>Type de vêtement :</strong> ${data.type_vetement || ''}</p>
+                    <p><strong>Quantité :</strong> ${data.quantite || ''}</p>
                     <p><strong>Description :</strong> ${data.description || ''}</p>
-                    <p><strong>Utilisateur :</strong> ${data.utilisateur || ''}</p>
-                    <p><strong>Consentir :</strong> ${data.consent || ''}</p>
                     <p><strong>État :</strong> ${data.clothing_types || ''}</p>
-                    <p><strong>Condition :</strong> ${data.condition || ''}</p>
                 `;
                     document.getElementById('cacheModal').style.display = 'block';
                 });
