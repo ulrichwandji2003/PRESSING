@@ -8,11 +8,11 @@ from django.contrib.auth.models import AbstractUser
 class Client(AbstractUser):
     
     user = models.OneToOneField(User, on_delete=models.CASCADE)
-    email = models.EmailField(unique=True)
-    phone = models.CharField(max_length=20, blank=True, null=True)
-    ville = models.CharField(max_length=50, blank=True, null=True)
-    quartier = models.CharField(max_length=50, blank=True, null=True)
-    rue = models.CharField(max_length=50, blank=True, null=True)
+    email = models.EmailField(unique=True, max_length=191)
+    phone = models.CharField(max_length=10, blank=True, null=True)
+    ville = models.CharField(max_length=10, blank=True, null=True)
+    quartier = models.CharField(max_length=10, blank=True, null=True)
+    rue = models.CharField(max_length=15, blank=True, null=True)
 
     groups = models.ManyToManyField(
         'auth.Group',

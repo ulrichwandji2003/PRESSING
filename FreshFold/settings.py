@@ -7,7 +7,7 @@ pymysql.install_as_MySQLdb()
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = 'django-insecure-kge!7m^hl54wi28%dd9hxqb2e5!_bp(*%%1-6$d)m$x)s*84_l'
+# SECRET_KEY = 'django-insecure-kge!7m^hl54wi28%dd9hxqb2e5!_bp(*%%1-6$d)m$x)s*84_l'
 
 DEBUG = True
 
@@ -32,10 +32,10 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'django.contrib.sites', 
     
-    'allauth',
-    'allauth.account',
-    'allauth.socialaccount',
-    'allauth.socialaccount.providers.google',
+    # 'allauth',
+    # 'allauth.account',
+    # 'allauth.socialaccount',
+    # 'allauth.socialaccount.providers.google',
      
 
 
@@ -99,20 +99,21 @@ DATABASES = {
 }
 
 
-# DATABASES = {
-#     'default': {
-#         'ENGINE': 'django.db.backends.mysql',
-#         'NAME': 'FreshFold',          # Nom de votre base
-#         'USER': 'root',        # Utilisateur MySQL
-#         'PASSWORD': '',
-#         'HOST': '127.0.0.1',          # Ou '127.0.0.1'
-#         'PORT': 3306,               # Port par défaut de MySQL
-#         'OPTIONS': {
-#             'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",  # Évite les avertissements
-#             'charset': 'utf8mb4',    # Encodage étendu (émojis, etc.)
-#         },
-#     }
-# }
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': 'freshfold',
+        'USER': 'root',
+        'PASSWORD': '',
+        'HOST': 'localhost',
+        'PORT': '3306',
+        'OPTIONS': {
+            'charset': 'utf8',
+            'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
+        },
+    }
+}
+
 
 
 AUTH_PASSWORD_VALIDATORS = [
@@ -135,51 +136,49 @@ AUTH_PASSWORD_VALIDATORS = [
 
 
 # Backend d'authentification pour allauth
-AUTHENTICATION_BACKENDS = (
-    # Required for admin panel login
-    'django.contrib.auth.backends.ModelBackend',
-    # allauth specific authentication methods, such as login by email
-    'allauth.account.auth_backends.AuthenticationBackend',
-)
+# AUTHENTICATION_BACKENDS = (
+#     # Required for admin panel login
+#     'django.contrib.auth.backends.ModelBackend',
+#     # allauth specific authentication methods, such as login by email
+#     # 'allauth.account.auth_backends.AuthenticationBackend',
+# )
 
 
-# ACCOUNT_AUTHENTICATION_METHOD = "username_email" # Permet la connexion par nom d'utilisateur ou email
-# ACCOUNT_EMAIL_REQUIRED = True # Exige un email
-ACCOUNT_USERNAME_REQUIRED = False # N'exige pas de nom d'utilisateur (peut être généré automatiquement)
-ACCOUNT_SIGNUP_PASSWORD_ENTER_TWICE = False # Pas besoin de retaper le mot de passe à l'inscription
-ACCOUNT_SESSION_REMEMBER = True # Permet de "se souvenir de moi"
-ACCOUNT_UNIQUE_EMAIL = True # Assure que les emails sont uniques
-SOCIALACCOUNT_AUTO_SIGNUP = True
-ACCOUNT_AUTHENTICATION_METHOD = "email"
-ACCOUNT_EMAIL_VERIFICATION = 'none'
-SOCIALACCOUNT_EMAIL_REQUIRED = False  # Ne force pas la saisie d'email
-ACCOUNT_EMAIL_REQUIRED = False
-
-
-
-LOGIN_REDIRECT_URL = '/pressing/dashboard_client' # URL de redirection après connexion réussie
-ACCOUNT_LOGOUT_REDIRECT_URL = '/' # URL de redirection après déconnexion réussie
+# # ACCOUNT_AUTHENTICATION_METHOD = "username_email" # Permet la connexion par nom d'utilisateur ou email
+# # ACCOUNT_EMAIL_REQUIRED = True # Exige un email
+# ACCOUNT_USERNAME_REQUIRED = False # N'exige pas de nom d'utilisateur (peut être généré automatiquement)
+# ACCOUNT_SIGNUP_PASSWORD_ENTER_TWICE = False # Pas besoin de retaper le mot de passe à l'inscription
+# ACCOUNT_SESSION_REMEMBER = True # Permet de "se souvenir de moi"
+# ACCOUNT_UNIQUE_EMAIL = True # Assure que les emails sont uniques
+# SOCIALACCOUNT_AUTO_SIGNUP = True
+# ACCOUNT_AUTHENTICATION_METHOD = "email"
+# ACCOUNT_EMAIL_VERIFICATION = 'none'
+# SOCIALACCOUNT_EMAIL_REQUIRED = False  # Ne force pas la saisie d'email
+# ACCOUNT_EMAIL_REQUIRED = False
+# ACCOUNT_EMAIL_MAX_LENGTH = 100
 
 
 
+# LOGIN_REDIRECT_URL = '/pressing/dashboard_client' # URL de redirection après connexion réussie
+# ACCOUNT_LOGOUT_REDIRECT_URL = '/' # URL de redirection après déconnexion réussie
 
-SOCIALACCOUNT_PROVIDERS = {
-    'google': {
-        'APP': {
-            'client_id': '214396274816-a3ll1sn5lui4faabn04dsc9hl0stkb0h.apps.googleusercontent.com',
-            'secret': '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',
-            'key': ''
-        },
-        'SCOPE': [
-            'profile',
-            'email',  # <--- Assurez-vous que 'email' est inclus ici
-        ],
-        'AUTH_PARAMS': {
-            'access_type': 'online',
-            'prompt': 'select_account',  # Force l'affichage direct du sélecteur de compte
-        }
-    }
-}
+
+
+
+# SOCIALACCOUNT_PROVIDERS = {
+#     'google': {
+#         'SCOPE': ['profile', 'email'],  # Assurez-vous que 'email' est inclus ici
+#         'APP': {
+#             'client_id': '214396274816-a3ll1sn5lui4faabn04dsc9hl0stkb0h.apps.googleusercontent.com',
+#             'secret': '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',
+#             'key': ''
+#         },
+#         'AUTH_PARAMS': {
+#             'access_type': 'online',
+#             'prompt': 'select_account',  # Force l'affichage direct du sélecteur de compte
+#         }
+#     }
+# }
 
 
 

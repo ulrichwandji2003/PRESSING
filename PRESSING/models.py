@@ -23,15 +23,15 @@ class Service(models.Model):
         ('repassage', 'Repassage Uniquement'),
         ('blanchissage', 'Blanchissage'),
     ]
-    type_service = models.CharField(max_length=50, choices=TYPE_SERVICE_CHOICES)
+    type_service = models.CharField(max_length=15, choices=TYPE_SERVICE_CHOICES)
     date_creation = models.DateField(auto_now_add=True)
-    statut = models.CharField(max_length=50, default='En File d Attente')
+    statut = models.CharField(max_length=10, default='En File d Attente')
     genre = models.CharField(max_length=50, blank=True, null=True)
     prix = models.DecimalField(max_digits=10, decimal_places=2)
     quantite = models.IntegerField(default=1) # Quantité minimum pour ce service
-    code_unique = models.CharField(max_length=100, unique=True)
+    code_unique = models.CharField(max_length=5, unique=True)
     description = models.TextField(blank=True, null=True)
-    couleurs = models.CharField(max_length=255, blank=True, null=True, help_text="Ex: 'Toutes', 'Claires', 'Foncées'")
+    couleurs = models.CharField(max_length=10, blank=True, null=True, help_text="Ex: 'Toutes', 'Claires', 'Foncées'")
 
     def __str__(self):
         return f"{self.code_unique} - {self.type_service} ({self.prix} XAF)"
@@ -48,7 +48,7 @@ class Traitement(models.Model):
     description = models.TextField(blank=True, null=True)
     image = models.ImageField(upload_to='traitement_images/', blank=True, null=True)
     date_enregistrement_traitement = models.DateTimeField(auto_now_add=True)
-    statut_traitement = models.CharField(max_length=50, default='En File d Attente')
+    statut_traitement = models.CharField(max_length=15, default='En File d Attente')
     notes_internes = models.TextField(blank=True, null=True)
 
     def __str__(self):

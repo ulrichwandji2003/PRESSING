@@ -1,4 +1,4 @@
-{% load socialaccount %}
+
 
 
 <!DOCTYPE html>
@@ -276,9 +276,9 @@
 
       </form><br>
 
-      <button class="create-bt" id="google-login"><i class="fab fa-google"
+      <!-- <button class="create-bt" id="google-login"><i class="fab fa-google"
           style="width: 20px; height: 20px; vertical-align: middle;margin-right: 10px;"></i>Connectez-vous avec
-        Google</button><br><br>
+        Google</button><br><br> -->
       <div class="login-link">Je n'est pas de compte? <span><a href="{% url 'inscription' %}">Crée un compte</a></span>
       </div>
     </div>
@@ -401,13 +401,6 @@
   </div>
 
 
-
-
-  <script>
-    document.getElementById("google-login").addEventListener("click", function () {
-      window.location.href = "{% provider_login_url 'google' %}";
-    });
-  </script>
 
   <script>
     document.getElementById('login-form').addEventListener('submit', function (e) {
