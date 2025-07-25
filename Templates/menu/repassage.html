@@ -148,12 +148,12 @@
                     {% for repassage in repassage %}
                     <tr>
                         <td>{{repassage.code_unique}}</td>
-                        <td>{{repassage.name}}</td>
-                        <td>{{repassage.type_Vetement}}</td>
-                        <td>{{repassage.quantity}}</td>
-                        <td>{{repassage.prix_total}}</td>
-                        <td>{{repassage.service}}</td>
-                        <td>{{repassage.pickup_preference}}</td>
+                        <td>{{repassage.utilisateur.username}}</td>
+                        <td>{{repassage.couleurs}}</td>
+                        <td>{{repassage.quantite}}</td>
+                        <td>{{repassage.prix}}</td>
+                        <td>{{repassage.genre}}</td>
+                        <td>{{repassage.type_service}}</td>
                         <td class="action-buttons">
                             <select name="statut_{{ repassage.id }}">
                                     <option value="En File d'Attente" style="color: red;" {% if repassage.statut == "En File d'Attente" %}selected{% endif %}>En File d'Attente</option>

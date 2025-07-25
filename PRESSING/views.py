@@ -20,7 +20,7 @@ def dashboard(request):
 
     dashboard = Client.objects.all()
     service = Service.objects.all()
-    blan = Traitement.objects.all()
+    traitement = Traitement.objects.all()
     lavage = Vetement.objects.all()
 
 
@@ -50,7 +50,7 @@ def dashboard(request):
         # 'dashboard' : dashboard,
         'nb_services' : nb_services,
         'service' : service,
-        'blan' : blan,
+        'traitement' : traitement,
         'lavage' : lavage,  
     }
     return render(request, "dashboard/dashboard.html",context)
@@ -59,7 +59,8 @@ def dashboard(request):
 @login_required
 def dashboard_client(request):
     if request.user.is_authenticated:
-        pro = Service.objects.filter(utilisateur=request.user)
+        client_instance = Client.objects.get(user=request.user)
+        pro = Service.objects.filter(utilisateur=client_instance)
         context = {
             'pro': pro,
         }
@@ -72,6 +73,13 @@ def dashboard_client(request):
 def formulaire(request):
 
     if request.method == 'POST':
+
+        try:
+            client_instance = Client.objects.get(user=request.user)
+        except Client.DoesNotExist:
+            messages.error(request, "Aucun profil client lié à cet utilisateur.")
+            return redirect('connexion')  # ou autre page
+
         type_service = request.POST.get("type_service")
         pickup = request.POST.get("pickup")
         clothing_types = request.POST.getlist("clothingType")
@@ -103,6 +111,7 @@ def formulaire(request):
         )
 
         traitement = Traitement(
+            utilisateur = client_instance,
             service=service,
             vetement=vetement,
             image=photos[0] if photos else None,
@@ -176,6 +185,13 @@ def formulaire(request):
 def repassage(request):
 
     if request.method == 'POST':
+
+        try:
+            client_instance = Client.objects.get(user=request.user)
+        except Client.DoesNotExist:
+            messages.error(request, "Aucun profil client lié à cet utilisateur.")
+            return redirect('connexion')  # ou autre page
+        
         type_service = request.POST.get("type_service")
         pickup = request.POST.get("pickup")
         clothing_types = request.POST.getlist("clothingType")
@@ -207,6 +223,7 @@ def repassage(request):
         )
 
         traitement = Traitement(
+            utilisateur = client_instance,
             service=service,
             vetement=vetement,
             image=photos[0] if photos else None,
@@ -282,6 +299,13 @@ def repassage(request):
 def blanchissage(request):
 
     if request.method == 'POST':
+
+        try:
+            client_instance = Client.objects.get(user=request.user)
+        except Client.DoesNotExist:
+            messages.error(request, "Aucun profil client lié à cet utilisateur.")
+            return redirect('connexion')  # ou autre page
+        
         type_service = request.POST.get("type_service")
         pickup = request.POST.get("pickup")
         clothing_types = request.POST.getlist("clothingType")
@@ -295,6 +319,7 @@ def blanchissage(request):
          
 
         service = Service( 
+            utilisateur = client_instance,
             genre=pickup,
             type_service=type_service,
             quantite=quantity,
@@ -312,6 +337,7 @@ def blanchissage(request):
         )
 
         traitement = Traitement(
+            utilisateur = client_instance,
             service=service,
             vetement=vetement,
             image=photos[0] if photos else None,
@@ -418,7 +444,7 @@ def lessivage(request):
     # SERVICE_TYPES = ['lavage', 'nettoyage_sec']
 
     if request.method == 'POST':
-        for lessive in Service.objects.all():
+        for lessive in Traitement.objects.all():
             statut_key = f"statut_{lessive.id}"
             nouveau_statut = request.POST.get(statut_key)
             if nouveau_statut and lessive.statut != nouveau_statut:
@@ -528,46 +554,50 @@ from django.contrib.auth.models import User
 
 def detail_json(request, type, pk):
     # if type == "lavage":
-    obj = get_object_or_404(Service, pk=pk)
+    obj = get_object_or_404(Traitement, pk=pk)
     # pop = User.objects.get(pk=obj.utilisateur.id)
     user_email = getattr(obj.utilisateur, 'email', '') if obj.utilisateur else ''
-    user_phone = getattr(obj.utilisateur, 'phone', '') if obj.utilisateur else '' # Si le téléphone est dans le modèle User
-    user_name = getattr(obj.utilisateur, 'username', '') if obj.utilisateur else '' # Si le nom d'utilisateur est souhaité
+    user_phone = getattr(obj.utilisateur, 'phone', '') if obj.utilisateur else '' 
+    user_name = getattr(obj.utilisateur, 'username', '') if obj.utilisateur else '' 
+    code_unique = getattr(obj.service, 'code_unique', '') if obj.service else ''
+    service = getattr(obj.service, 'type_service', '') if obj.service else '' 
+    date = getattr(obj.service, 'date_creation', '') if obj.service else '' 
+    prix = getattr(obj.service, 'prix', '') if obj.service else ''
+    statut = getattr(obj.service, 'statut', '') if obj.service else '' 
+    genre = getattr(obj.service, 'genre', '') if obj.service else '' 
+    type_vetement = getattr(obj.vetement, 'type_vetement', '') if obj.vetement else ''
+    description = getattr(obj.service, 'description', '') if obj.service else ''  
 
     # Pour chaque champ, on vérifie s'il existe, sinon on met une valeur vide
     data = {
-        'code_unique': getattr(obj, 'code_unique', ''),
+        'code_unique': code_unique,
         'couleur': getattr(obj, 'couleur', ''),
-        'type_service': getattr(obj, 'type_service', ''),
-        'date_creation': str(getattr(obj, 'date_creation', '')),
-        'prix': float(getattr(obj, 'prix', 0)),
-        'statut': getattr(obj, 'statut', ''),
+        'type_service': service,
+        'date_creation': date,
+        'prix': prix,
+        'statut': statut,
         'phone': getattr(obj, 'phone', ''),
         'email': user_email,
-        # 'email_utilisateur': getattr(obj, 'user_email', ''),
-        'genre': getattr(obj, 'genre', ''),
+        'phone': user_phone,
+        'username': user_name,
+        'genre': genre,
         'pickup_preference': getattr(obj, 'pickup_preference', ''),
-        'type_Vetement': getattr(obj, 'clothing_types', ''),
+        'type_vetement': type_vetement,
         'quantite': getattr(obj, 'quantite', ''),
-        'description': getattr(obj, 'description', ''),
+        'description': description,
         'utilisateur': str(getattr(obj, 'utilisateur', '')),
-        # 'consent': getattr(obj, 'consent', ''),
         'clothing_types': getattr(obj, 'clothing_types', ''),
-        # 'condition': getattr(obj, 'condition', ''),
+
     }
     return JsonResponse(data)
 
 
 
 def imprime(request, type, pk):
-    if type == "lavage":
-        obj = get_object_or_404(Service, pk=pk)
-    # elif type == "repass":
-    #     obj = get_object_or_404(Repassage, pk=pk)
-    # elif type == "blan":
-    #     obj = get_object_or_404(Blanchissage, pk=pk)
-    else:
-        obj = None
+    
+    obj = get_object_or_404(Traitement, pk=pk)
+
+
     return render(request, 'menu/imprime.html', {'commande': obj, 'type': type})
 
 

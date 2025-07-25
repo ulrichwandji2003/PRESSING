@@ -60,8 +60,8 @@
             <!-- En-tête avec logo et titre -->
             <div class="bacc"
                 style="background: #2c3e50 !important; color: white; padding: 20px; border-radius: 8px; margin-bottom: 30px; text-align: center;">
-                <h1 style="margin: 0; font-size: 28px; letter-spacing: 1px;">FACTURE #{{ commande.code_unique }}</h1>
-                <p style="margin: 5px 0 0; opacity: 0.9;">Date: {{commande.date }}</p>
+                <h1 style="margin: 0; font-size: 28px; letter-spacing: 1px;">FACTURE #{{commande.service.code_unique}}</h1>
+                <p style="margin: 5px 0 0; opacity: 0.9;">Date: {{service.date }}</p>
             </div>
 
             <!-- Deux colonnes pour les informations principales -->
@@ -72,16 +72,14 @@
                     <h3 style="color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 8px; margin-top: 0;">
                         INFORMATIONS CLIENT</h3>
                     <p style="margin: 8px 0;"><span style="display: inline-block; width: 100px; color: #7f8c8d;">Nom:</span>
-                        <strong>{{commande.name }}</strong>
+                        <strong>{{commande.utilisateur.username }}</strong>
                     </p>
                     <p style="margin: 8px 0;"><span style="display: inline-block; width: 100px; color: #7f8c8d;">Tél:</span>
-                        {{commande.phone}}</p>
+                        {{commande.utilisateur.phone}}</p>
                     <p style="margin: 8px 0;"><span
-                            style="display: inline-block; width: 100px; color: #7f8c8d;">Email:</span>
-                        {{commande.email}}</p>
-                    <p style="margin: 8px 0;"><span
-                            style="display: inline-block; width: 100px; color: #7f8c8d;">Adresse:</span>
-                        {{commande.address}}</p>
+                            style="display: inline-block; width: 100px; color: #7f8c8d;">Quartier:</span>
+                        {{commande.utilisateur.quartier}} <span
+                            style="display: inline-block; width: 100px; color: #7f8c8d;">Rue:</span>{{commande.utilisateur.rue}}</p>  
                 </div>
 
                 <!-- Colonne commande -->
@@ -92,17 +90,15 @@
                         COMMANDE</h3>
                     <p style="margin: 8px 0;"><span
                             style="display: inline-block; width: 120px; color: #7f8c8d;">Service:</span>
-                        <strong style="color: #e74c3c;">{{commande.service}}</strong>
+                        <strong style="color: #e74c3c;">{{commande.service.type_service}}</strong>
                     </p>
                     <p style="margin: 8px 0;"><span
                             style="display: inline-block; width: 120px; color: #7f8c8d;">Statut:</span>
                         <span
-                            style="background: #2ecc71; color: white; padding: 3px 8px; border-radius: 12px; font-size: 12px;">{{commande.statut }}</span>
+                            style="background: #2ecc71; color: white; padding: 3px 8px; border-radius: 12px; font-size: 12px;">{{commande.service.statut }}</span>
                     </p>
                     <p style="margin: 8px 0;"><span
-                            style="display: inline-block; width: 120px; color: #7f8c8d;">Référence:</span> {{commande.pickup_preference}}</p>
-                    <p style="margin: 8px 0;"><span
-                            style="display: inline-block; width: 120px; color: #7f8c8d;">Utilisateur:</span> {{commande.utilisateur.username}}</p>
+                            style="display: inline-block; width: 120px; color: #7f8c8d;">Référence:</span> {{commande.service.genre}}</p>
                 </div>
             </div>
 
@@ -114,10 +110,10 @@
 
                 <div style="margin: 15px 0;">
                     <p style="margin: 10px 0; padding: 10px; background: #f8f9fa; border-left: 4px solid #3498db;">
-                        <strong>Type:</strong> {{commande.clothing_types|default:"Non spécifié"}}
-                        <span style="float: right;"><strong>Qté:</strong> {{commande.quantity|default:"1"}}</span>
+                        <strong>Type:</strong> {{commande.vetement.type_vetement|default:"Non spécifié"}}
+                        <span style="float: right;"><strong>Qté:</strong> {{commande.service.quantite|default:"1"}}</span>
                     </p>
-                    <p style="margin: 10px 0; padding: 10px;"><strong>Description:</strong> {{commande.description|default:"Aucune description fournie"}}</p>
+                    <p style="margin: 10px 0; padding: 10px;"><strong>Description:</strong> {{commande.service.description|default:"Aucune description fournie"}}</p>
                 </div>
             </div>
 
@@ -133,7 +129,7 @@
                 <div
                     style="flex: 1; background: #2c3e50; color: white; padding: 20px; border-radius: 8px; text-align: right;">
                     <h3 style="margin-top: 0;">TOTAL  PAYER</h3>
-                    <p style="font-size: 24px; margin: 15px 0; color: #f1c40f;">{{ commande.prix_total }} XAF</p>
+                    <p style="font-size: 24px; margin: 15px 0; color: #f1c40f;">{{ commande.service.prix }} XAF</p>
                     <p style="font-size: 12px; opacity: 0.8;">TVA incluse si applicable</p>
                 </div>
             </div>

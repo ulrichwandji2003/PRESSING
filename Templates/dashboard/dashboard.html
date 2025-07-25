@@ -212,14 +212,14 @@
             </tr>
         </thead>
         <tbody>
-            {% for service in service %}
-            <tr class="openCacheBtn" data-pk="{{ service.pk }}" data-type="service">
-                <td>{{service.code_unique}}</td>
-                <td>{{service.utilisateur.username}}</td>
-                <td>{{service.type_service}}</td>
-                <td>{{service.date_creation}}</td>
-                <td>{{service.prix}} XAF</td>
-                <td><span class="status completed">{{service.statut}}</span></td>
+            {% for traitement in traitement %}
+            <tr class="openCacheBtn" data-pk="{{ traitement.pk }}" data-type="traitement">
+                <td>{{traitement.service.code_unique}}</td>
+                <td>{{traitement.utilisateur.username}}</td>
+                <td>{{traitement.service.type_service}}</td>
+                <td>{{traitement.service.date_creation}}</td>
+                <td>{{traitement.service.prix}} XAF</td>
+                <td><span class="status completed">{{traitement.service.statut}}</span></td>
             </tr>
             {% endfor %}
 
@@ -250,12 +250,11 @@
                     <p><strong>Tél :</strong> ${data.phone || ''}</p>
                     <p><strong>Genre :</strong> ${data.genre || ''}</p>
                     <p><strong>Email :</strong> ${data.email || ''}</p>
-                    <p><strong>Adresse :</strong> ${data.address || ''}</p>
-                    <p><strong>Référence :</strong> ${data.pickup_preference || ''}</p>
+
                     <p><strong>Type de vêtement :</strong> ${data.type_vetement || ''}</p>
                     <p><strong>Quantité :</strong> ${data.quantite || ''}</p>
                     <p><strong>Description :</strong> ${data.description || ''}</p>
-                    <p><strong>État :</strong> ${data.clothing_types || ''}</p>
+                    
                 `;
                     document.getElementById('cacheModal').style.display = 'block';
                 });

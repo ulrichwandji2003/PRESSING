@@ -1,10 +1,22 @@
 from django.db import models
 from django.contrib.auth.models import User
+from AUTH.models import Client
+
+
+
+
+class Vetement(models.Model):
+    type_vetement = models.CharField(max_length=100)
+    libelle = models.CharField(max_length=255, blank=True, null=True)
+
+    def __str__(self):
+        return f"{self.type_vetement} ({self.libelle if self.libelle else 'N/A'})"
+    
 
 
 class Service(models.Model):
     
-    utilisateur = models.ForeignKey(User, on_delete=models.CASCADE, related_name='services')
+    utilisateur = models.ForeignKey(Client, on_delete=models.CASCADE, related_name='services')
     TYPE_SERVICE_CHOICES = [
         ('lavage', 'Lavage Simple'),
         ('nettoyage_sec', 'Nettoyage à Sec'),
@@ -23,19 +35,11 @@ class Service(models.Model):
 
     def __str__(self):
         return f"{self.code_unique} - {self.type_service} ({self.prix} XAF)"
-
-
-class Vetement(models.Model):
-    type_vetement = models.CharField(max_length=100)
-    libelle = models.CharField(max_length=255, blank=True, null=True)
-
-    def __str__(self):
-        return f"{self.type_vetement} ({self.libelle if self.libelle else 'N/A'})"
-
-
+    
 
 class Traitement(models.Model):
 
+    utilisateur = models.ForeignKey(Client, on_delete=models.CASCADE, related_name='traitement')
     service = models.ForeignKey(Service, on_delete=models.CASCADE, related_name='traitements')
     vetement = models.ForeignKey(Vetement, on_delete=models.CASCADE, related_name='traitements')
     quantite = models.IntegerField(default=1)

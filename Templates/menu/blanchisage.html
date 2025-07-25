@@ -146,12 +146,12 @@
                     {% for blanchire in blanchire %}
                     <tr>
                         <td>{{blanchire.code_unique}}</td>
-                        <td>{{blanchire.name}}</td>
-                        <td>{{blanchire.type_Vetement}}</td>
-                        <td>{{blanchire.quantity}}</td>
-                        <td>{{blanchire.prix_total}}</td>
-                        <td>{{blanchire.service}}</td>
-                        <td>{{blanchire.pickup_preference}}</td>
+                        <td>{{blanchire.utilisateur.username}}</td>
+                        <td>{{blanchire.couleurs}}</td>
+                        <td>{{blanchire.quantite}}</td>
+                        <td>{{blanchire.prix}}</td>
+                        <td>{{blanchire.genre}}</td>
+                        <td>{{blanchire.type_service}}</td>
                         <td class="action-buttons">
                             <select name="statut_{{ blanchire.id }}">
                                     <option value="En File d'Attente" style="color: red;" {% if blanchire.statut == "En File d'Attente" %}selected{% endif %}>En File d'Attente</option>

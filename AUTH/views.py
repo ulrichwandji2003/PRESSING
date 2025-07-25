@@ -19,9 +19,16 @@ def inscription(request):
         if Client.objects.filter(email=email).exists():
             messages.error(request, "Cet email est déjà utilisé.")
             return render(request, "couverture/inscription.html")
-        print(fullname, email, password)
+        
+        
+        user= User.objects.create_user(
+            email=email,
+            username=fullname,
+            password=password,
+        )
   
-        Client.objects.create(
+        client=Client.objects.create(
+            user=user,
             email=email,
             phone=phone,
             ville=ville,
@@ -30,11 +37,7 @@ def inscription(request):
             password=password,
             username=fullname,
         )
-        User.objects.create_user(
-            email=email,
-            username=fullname,
-            password=password,
-        )
+        
         messages.success(request, "Inscription réussie ! Vous pouvez maintenant vous connecter.")
         return redirect('connexion')
 
