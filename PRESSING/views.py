@@ -59,8 +59,8 @@ def dashboard(request):
 @login_required
 def dashboard_client(request):
     if request.user.is_authenticated:
-        client_instance = Client.objects.get(user=request.user)
-        pro = Service.objects.filter(utilisateur=client_instance)
+        client_instance = Client.objects.get(username=request.user)
+        pro = Traitement.objects.filter(utilisateur=client_instance)
         context = {
             'pro': pro,
         }
@@ -416,7 +416,8 @@ def suivie(request):
 @login_required
 def historique(request):
         
-    service = Service.objects.filter(utilisateur=request.user)
+    client_instance = Client.objects.get(username=request.user)
+    service = Traitement.objects.filter(utilisateur=client_instance)
 
     context = {
         'service' : service,

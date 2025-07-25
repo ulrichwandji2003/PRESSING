@@ -256,7 +256,7 @@
             align-items: center;
             margin-bottom: 20px;
             position: fixed;
-            margin-top: -6%;
+            margin-top: -5%;
             z-index: 1000;
             background-color: transparent;
             height: 70px;
@@ -1071,14 +1071,14 @@
                                 {% for pro in pro %}
                                 <tr>
                                     <td>
-                                        <span>{{pro.code_unique}}</span>
+                                        <span>{{pro.service.code_unique}}</span>
                                     </td>
-                                    <td>{{pro.type_service}}</td>
+                                    <td>{{pro.service.type_service}}</td>
                                     <td>{{pro.quantite}}</td>
-                                    <td>{{pro.genre}}</td>
-                                    <td><span class="status-badge interview">{{pro.date_creation}}</span></td>
-                                    <td><span class="status-badge interview">{{pro.prix}}</span></td>
-                                    <td><span class="status-badge interview">{{pro.statut}}</span></td>
+                                    <td>{{pro.service.genre}}</td>
+                                    <td><span class="status-badge interview">{{pro.service.date_creation}}</span></td>
+                                    <td><span class="status-badge interview">{{pro.service.prix}}</span></td>
+                                    <td><span class="status-badge interview">{{pro.service.statut}}</span></td>
                                     <td>
                                         <a href="{% url 'imprime_client' type='pro' pk=pro.pk %}">imprimer</a>
                                     </td>
